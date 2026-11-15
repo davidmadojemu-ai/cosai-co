@@ -104,10 +104,10 @@ function ContactPage() {
                     placeholder="How can we help?"
                     value={form.message}
                     onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                    className={cn(fieldCls, "resize-none", errors.message && "border-orange")}
-                    aria-invalid={!!errors.message}
+                    className={cn(fieldCls, "resize-none", errors["message"] && "border-orange")}
+                    aria-invalid={!!errors["message"]}
                   />
-                  {errors.message && <p className="mt-2 text-sm text-orange">{errors.message}</p>}
+                  {errors["message"] && <p className="mt-2 text-sm text-orange">{errors["message"]}</p>}
                 </div>
                 {m.isError && <p className="text-sm text-orange">We couldn't send your message. Please try again.</p>}
                 <button

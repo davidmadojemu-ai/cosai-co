@@ -12,7 +12,7 @@ export function WorkspaceDemo() {
   const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-10%" });
-  const stage: StageId = STUDIO_ORDER[i];
+  const stage: StageId = STUDIO_ORDER[i] ?? "script";
 
   useEffect(() => {
     if (paused || !inView) return;

@@ -20,7 +20,7 @@ export function Workflow() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 60%"] });
   const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const step = STEPS[active];
+  const step = STEPS[active] ?? STEPS[0]!;
 
   return (
     <section id="how-it-works" className="relative border-t border-hairline py-24 md:py-32">
