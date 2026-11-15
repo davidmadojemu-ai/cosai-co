@@ -20,7 +20,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-display text-8xl text-volt">404</h1>
+        <h1 className="text-display text-8xl text-orange">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Plan, script, voice, visualise, edit and export videos in one connected AI workspace for creators.",
       },
       { name: "author", content: "CreatorOS AI" },
-      { name: "theme-color", content: "#101114" },
+      { name: "theme-color", content: "#7DD3FC" },
       { property: "og:site_name", content: "CreatorOS AI" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

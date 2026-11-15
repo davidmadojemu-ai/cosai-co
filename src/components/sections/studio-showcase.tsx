@@ -12,7 +12,7 @@ export function StudioShowcase({ headline = true }: { headline?: boolean }) {
 
   return (
     <section id="studios" className="relative border-t border-hairline py-24 md:py-32">
-      <div className="pointer-events-none absolute right-0 top-1/3 h-[480px] w-[480px] glow-glacier" aria-hidden="true" />
+      <div className="pointer-events-none absolute right-0 top-1/3 h-[480px] w-[480px] glow-lilac" aria-hidden="true" />
       <div className="container-page relative">
         {headline && (
           <Reveal className="mb-14 max-w-3xl md:mb-20">
@@ -41,7 +41,7 @@ export function StudioShowcase({ headline = true }: { headline?: boolean }) {
                     className="group flex w-full items-start gap-4 py-5 text-left"
                     aria-pressed={on}
                   >
-                    <span className={cn("mt-1 font-mono text-xs", on ? "text-volt" : "text-subtle")}>0{i + 1}</span>
+                    <span className={cn("mt-1 font-mono text-xs", on ? "text-orange" : "text-subtle")}>0{i + 1}</span>
                     <span className="min-w-0 flex-1">
                       <span
                         className={cn(
@@ -73,7 +73,7 @@ export function StudioShowcase({ headline = true }: { headline?: boolean }) {
           </ol>
 
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="overflow-hidden rounded-3xl border border-hairline-strong bg-surface shadow-window">
+            <div className="theme-dark overflow-hidden rounded-3xl border border-hairline-strong bg-surface shadow-window">
               <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
                 <span className="flex items-center gap-2 text-sm font-medium">
                   <S.icon className="h-4 w-4 text-orange" /> {S.name}

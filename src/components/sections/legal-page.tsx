@@ -6,7 +6,7 @@ export function LegalPage({ title, sections }: { title: string; sections: { h: s
   return (
     <>
       <PageHero eyebrow="Legal" title={title}>
-        <span className="inline-flex rounded-full border border-signal/40 bg-signal/10 px-3 py-1 text-xs text-signal">
+        <span className="inline-flex rounded-full border border-signal bg-signal/30 px-3 py-1 text-xs text-foreground">
           Draft — to be reviewed and finalised before launch
         </span>
       </PageHero>

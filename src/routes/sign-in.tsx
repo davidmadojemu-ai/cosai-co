@@ -24,7 +24,7 @@ function SignInPage() {
       <div className="pointer-events-none absolute inset-0 glow-hero" aria-hidden="true" />
       <div className="container-page relative flex flex-col items-center text-center">
         <div className="w-full max-w-lg rounded-3xl border border-hairline-strong bg-surface p-8 md:p-12">
-          <CosaiMark className="mx-auto h-10 text-glacier" />
+          <CosaiMark className="mx-auto h-10 text-foreground" />
           <h1 className="mt-8 font-display text-4xl font-extrabold tracking-tight">Accounts open at launch.</h1>
           <p className="mt-4 text-muted-foreground">
             Sign-in isn't available yet. Join the waitlist and we'll email you the moment your workspace is ready.

@@ -17,9 +17,9 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         hero: "rounded-full bg-orange font-semibold text-matte shadow-glow-orange hover:-translate-y-0.5 hover:bg-signal transition-all duration-300",
-        pill: "rounded-full bg-glacier font-semibold text-matte hover:bg-volt transition-colors duration-300",
+        pill: "rounded-full bg-foreground font-semibold text-background hover:bg-orange hover:text-matte transition-colors duration-300",
         "outline-pill":
-          "rounded-full border border-hairline-strong bg-transparent font-medium text-foreground hover:border-glacier hover:bg-surface-2 transition-colors duration-300",
+          "rounded-full border border-hairline-strong bg-transparent font-medium text-foreground hover:border-foreground hover:bg-surface transition-colors duration-300",
         "dark-pill": "rounded-full bg-matte font-semibold text-butter hover:bg-surface-2 transition-colors duration-300",
       },
       size: {

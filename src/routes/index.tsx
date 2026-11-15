@@ -7,6 +7,7 @@ import { Hero } from "@/components/sections/hero";
 import { Pricing } from "@/components/sections/pricing";
 import { StudioShowcase } from "@/components/sections/studio-showcase";
 import { Testimonials } from "@/components/sections/testimonials";
+import { SocialDistribution } from "@/components/sections/social-distribution";
 import { Waitlist } from "@/components/sections/waitlist";
 import { Workflow } from "@/components/sections/workflow";
 import { waitlistCountQuery } from "@/lib/waitlist.functions";
@@ -40,6 +41,7 @@ function Index() {
       <Ecosystem />
       <StudioShowcase />
       <Workflow />
+      <SocialDistribution />
       <Benefits />
       <FeaturesList />
       <Testimonials />

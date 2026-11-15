@@ -1,11 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 
 import { CosaiMark } from "@/components/brand/logo";
 import { AnimatedNumber } from "@/components/site/animated-number";
 import { Reveal } from "@/components/site/reveal";
-import { waitlistCountQuery } from "@/lib/waitlist.functions";
-import { Countdown } from "./countdown";
+import { useWaitlistCount } from "@/hooks/use-waitlist-count";
 import { WaitlistForm } from "./waitlist-form";
 
 /** Glowing ring behind the waitlist, drawn only in brand colours. */
@@ -46,31 +44,29 @@ function GlowRing() {
 }
 
 export function Waitlist({ source = "home" }: { source?: string }) {
-  const { data } = useQuery(waitlistCountQuery);
+  const count = useWaitlistCount();
   return (
     <section id="waitlist" className="relative overflow-hidden border-t border-hairline py-28 md:py-40">
       <div className="container-page relative">
         <div className="relative mx-auto flex max-w-3xl flex-col items-center py-16 text-center md:py-24">
           <GlowRing />
           <Reveal className="relative flex flex-col items-center">
-            <CosaiMark className="mb-6 h-8 text-glacier" />
+            <CosaiMark className="mb-6 h-8 text-foreground" />
             <h2 className="text-display text-[clamp(2.4rem,6.5vw,4.8rem)]">
-              Join the future of
-              <br /> creating — early.
+              Be Among the First
+              <br /> to Experience COSAi.
             </h2>
             <p className="mt-5 max-w-md text-muted-foreground">
-              Get early access to CreatorOS AI and help shape the operating system for creators.
+              Your next chapter as a creator starts here. Join the waitlist and get ready to experience a more
+              connected way to create.
             </p>
-          </Reveal>
-          <Reveal delay={0.1} className="relative mt-10">
-            <Countdown />
           </Reveal>
           <Reveal delay={0.15} className="relative mt-8 flex items-center gap-2 text-sm text-muted-foreground">
             <Users className="h-4 w-4" />
-            {data ? (
+            {count !== null ? (
               <span>
-                <AnimatedNumber value={data.count} className="font-semibold text-foreground" />{" "}
-                {data.count === 1 ? "creator has" : "creators have"} already joined
+                <AnimatedNumber value={count} className="font-semibold text-foreground" />{" "}
+                {count === 1 ? "creator has" : "creators have"} already joined
               </span>
             ) : (
               <span>Early access list</span>

@@ -16,7 +16,7 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-hairline bg-matte">
+    <footer className="relative overflow-hidden theme-dark border-t border-hairline bg-background">
       <div className="container-page py-14">
         <div className="grid gap-10 md:grid-cols-[auto_1fr_auto] md:items-center">
           <Link to="/" className="text-glacier" aria-label="CreatorOS AI home">

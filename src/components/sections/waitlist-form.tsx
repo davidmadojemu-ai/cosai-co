@@ -74,8 +74,8 @@ export function WaitlistForm({ source = "website", className }: { source?: strin
           >
             <div
               className={cn(
-                "flex flex-col gap-2 rounded-3xl border bg-matte/70 p-1.5 backdrop-blur sm:flex-row sm:rounded-full",
-                error ? "border-orange" : "border-hairline-strong focus-within:border-glacier",
+                "flex flex-col gap-2 rounded-3xl border bg-surface p-1.5 shadow-soft sm:flex-row sm:rounded-full",
+                error ? "border-orange" : "border-hairline-strong focus-within:border-foreground",
               )}
             >
               <label htmlFor={`wl-${source}`} className="sr-only">
@@ -86,7 +86,7 @@ export function WaitlistForm({ source = "website", className }: { source?: strin
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                placeholder="you@yourchannel.com"
+                placeholder="@youremail.com"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);

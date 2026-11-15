@@ -23,7 +23,7 @@ export function WorkspaceDemo() {
   return (
     <div
       ref={ref}
-      className="relative overflow-hidden rounded-3xl border border-hairline-strong bg-surface shadow-window"
+      className="theme-dark relative overflow-hidden rounded-3xl border border-hairline-strong bg-surface shadow-window"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

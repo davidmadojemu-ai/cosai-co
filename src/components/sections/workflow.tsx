@@ -58,7 +58,7 @@ export function Workflow() {
                     <span
                       className={cn(
                         "relative z-10 mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 transition-all duration-300 md:mt-0 md:h-[15px] md:w-[15px]",
-                        on ? "scale-125 border-volt bg-volt" : "border-hairline-strong bg-matte group-hover:border-glacier",
+                        on ? "scale-125 border-volt bg-volt" : "border-hairline-strong bg-background group-hover:border-foreground",
                       )}
                     />
                     <span className="min-w-0">
@@ -90,7 +90,7 @@ export function Workflow() {
               transition={{ duration: 0.35 }}
               className="flex flex-col justify-center"
             >
-              <span className="font-mono text-xs text-volt">0{active + 1} — {STAGES[step.id].name}</span>
+              <span className="font-mono text-xs text-orange">0{active + 1} — {STAGES[step.id].name}</span>
               <h3 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">{step.label}</h3>
               <p className="mt-3 text-muted-foreground">{step.text}</p>
               <div className="mt-6 flex gap-2">
@@ -98,21 +98,21 @@ export function Workflow() {
                   type="button"
                   onClick={() => setActive((a) => Math.max(0, a - 1))}
                   disabled={active === 0}
-                  className="rounded-full border border-hairline-strong px-4 py-2 text-sm transition-colors hover:border-glacier disabled:opacity-40"
+                  className="rounded-full border border-hairline-strong px-4 py-2 text-sm transition-colors hover:border-foreground disabled:opacity-40"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setActive((a) => (a + 1) % STEPS.length)}
-                  className="rounded-full bg-glacier px-4 py-2 text-sm font-semibold text-matte transition-colors hover:bg-volt"
+                  className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors hover:bg-orange hover:text-matte"
                 >
                   {active === STEPS.length - 1 ? "Start again" : "Next step"}
                 </button>
               </div>
             </motion.div>
           </AnimatePresence>
-          <div className="min-h-[320px] rounded-2xl border border-hairline bg-matte p-5">
+          <div className="min-h-[320px] theme-dark rounded-2xl border border-hairline bg-background p-5 shadow-window">
             <AnimatePresence mode="wait">
               <motion.div
                 key={step.id}

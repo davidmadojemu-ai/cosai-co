@@ -25,7 +25,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const fieldCls =
-  "w-full rounded-2xl border border-hairline-strong bg-matte px-5 py-3.5 text-foreground placeholder:text-subtle focus:border-glacier focus:outline-none";
+  "w-full rounded-2xl border border-hairline-strong bg-surface px-5 py-3.5 text-foreground placeholder:text-subtle focus:border-foreground focus:outline-none";
 
 function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });

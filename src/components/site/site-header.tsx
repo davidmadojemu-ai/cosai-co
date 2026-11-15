@@ -33,12 +33,12 @@ export function SiteHeader() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-all duration-500",
           scrolled || open
-            ? "border-hairline bg-matte/80 backdrop-blur-xl"
+            ? "border-hairline bg-background/80 backdrop-blur-xl"
             : "border-transparent bg-transparent",
         )}
       >
         <div className="container-page grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
-          <Link to="/" className="flex min-w-0 items-center text-glacier" aria-label="CreatorOS AI home">
+          <Link to="/" className="flex min-w-0 items-center text-foreground" aria-label="CreatorOS AI home">
             <CosaiLogo className="h-6 md:h-7" />
           </Link>
 
@@ -49,6 +49,7 @@ export function SiteHeader() {
                 to={l.to}
                 className="group relative rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 activeProps={{ className: "text-foreground" }}
+                activeOptions={{ exact: l.to === "/" }}
               >
                 {l.label}
                 <span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-volt transition-transform duration-300 group-hover:scale-x-100" />
@@ -64,9 +65,7 @@ export function SiteHeader() {
               Sign In
             </Link>
             <Button asChild variant="pill" size="pill" className="hidden h-10 sm:inline-flex">
-              <Link to="/" hash="waitlist">
-                Get Early Access
-              </Link>
+              <Link to="/sign-up">Get Started</Link>
             </Button>
             <button
               type="button"
@@ -84,7 +83,7 @@ export function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 bg-matte pt-20 lg:hidden"
+            className="fixed inset-0 z-40 bg-background pt-20 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -117,8 +116,8 @@ export function SiteHeader() {
                 transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
               >
                 <Button asChild variant="hero" size="xl" className="w-full">
-                  <Link to="/" hash="waitlist" onClick={() => setOpen(false)}>
-                    Get Early Access
+                  <Link to="/sign-up" onClick={() => setOpen(false)}>
+                    Get Started
                   </Link>
                 </Button>
               </motion.div>

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/creator-tools")({
 function CreatorToolsPage() {
   return (
     <>
-      <PageHero eyebrow="Creator tools" title={<>Seven studios. <span className="text-volt">One workspace.</span></>}>
+      <PageHero eyebrow="Creator tools" title={<>Seven studios. <span className="highlight-volt">One workspace.</span></>}>
         Explore each CreatorOS studio and see how they share one project — from the first line of script to the final
         export.
       </PageHero>

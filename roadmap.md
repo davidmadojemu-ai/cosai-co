@@ -1,16 +1,21 @@
-# CreatorOS AI redesign roadmap
+# CreatorOS AI roadmap
 
-- [ ] Design system (7-colour palette, fonts, animations)
-- [ ] Header + mobile nav, footer
-- [ ] Home: hero + animated workspace demo, live waitlist counter
-- [ ] Connected tools diagram (CapCut, Google Flow, OpenAI, Humanizer, ElevenLabs) — scroll animated
-- [ ] Product showcase (7 studios, interactive)
-- [ ] Features page (10 features, available vs upcoming)
-- [ ] How it works (Idea → Export)
-- [ ] Benefits
-- [ ] Pricing (labelled placeholders)
-- [ ] Waitlist (validation, duplicates, success animation, real counter, countdown)
-- [ ] Testimonials (labelled placeholders)
-- [ ] About, Contact (stored messages), Privacy, Terms, Sign In (→ waitlist)
-- [ ] Verify desktop + mobile, waitlist end-to-end
-- [ ] Blocked: launch date for countdown (waiting on user)
+## Done (dark v1)
+- [x] Design system, header/footer, hero, showcase, features, workflow, benefits, pricing placeholders, waitlist, testimonials placeholders, pages
+
+## Master brief v2 (12:10 UTC Nov 15)
+- [ ] Social distribution: COSAi → YouTube / TikTok / Instagram / Facebook, radial, official colours
+- [ ] Switch to light-first theme (white/light neutral surfaces allowed + 7 brand colours)
+- [ ] Nav: Home, Features, Ecosystem, Pricing, About, Sign In, Get Started (sticky)
+- [ ] Hero copy update ("Plan, create and grow…"), CTAs Get Started + Explore COSAi, 3D floating UI
+- [ ] Circular ecosystem: COSAi centre + 11 tools (CapCut, Google Flow, OpenAI, Claude, Humanizer, ElevenLabs, Higgsfield, Kling, Runway, Luma, Hailuo), orbit rings, pulses, hover
+- [ ] Showcase as 7 connected stages (plan, script, voice, visuals/video, edit, publish, grow)
+- [ ] Features: 9 capabilities (incl. workflow automation, publishing, productivity)
+- [ ] Workflow: IDEA → SCRIPT → VOICEOVER → VISUALS → VIDEO → PUBLISH → GROW
+- [ ] Benefits copy update
+- [ ] Waitlist copy: "Be Among the First to Experience COSAi.", placeholder "@youremail.com", counter refresh
+- [ ] Countdown: fixed launch timestamp = start + 102d 2h 20m 20s; "WE'RE LIVE!" at zero
+- [ ] "Accounts open at launch" 3D section
+- [ ] Real auth: split-screen 3D sign-in / sign-up / forgot / reset, Google, dashboard redirect
+- [ ] Footer refresh (brand description, product links, contact, copyright)
+- [ ] Verify desktop + mobile, waitlist + auth end-to-end

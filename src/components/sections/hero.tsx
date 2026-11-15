@@ -1,13 +1,92 @@
 import { Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowRight, AudioLines, Check, FileText, Sparkles } from "lucide-react";
+import { useRef } from "react";
 
+import { SocialLogo } from "@/components/brand/social-logos";
+import { ToolMark } from "@/components/brand/tool-logos";
 import { Button } from "@/components/ui/button";
 import { AnimatedNumber } from "@/components/site/animated-number";
 import { EASE } from "@/components/site/reveal";
-import { waitlistCountQuery } from "@/lib/waitlist.functions";
+import { useWaitlistCount } from "@/hooks/use-waitlist-count";
 import { WorkspaceDemo } from "./workspace-demo";
+
+/** Floating interface chips around the hero window (illustrative UI, not live data). */
+const CHIPS = [
+  { pos: "left-[-2%] top-[14%] md:left-[-6%]", z: 90, delay: 0, icon: FileText, title: "Script ready", sub: "Hook · outline · draft" },
+  { pos: "right-[-2%] top-[6%] md:right-[-7%]", z: 120, delay: -2, icon: AudioLines, title: "Voiceover", sub: "Rendering take 2" },
+  { pos: "left-[4%] bottom-[8%] md:left-[-4%]", z: 70, delay: -3.5, icon: Sparkles, title: "Scenes generated", sub: "12 of 12" },
+] as const;
+
+function HeroStage() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const rotateX = useTransform(scrollYProgress, [0.15, 0.5], [16, 0]);
+  const scale = useTransform(scrollYProgress, [0.15, 0.5], [0.94, 1]);
+
+  return (
+    <div ref={ref} className="relative mx-auto mt-16 max-w-5xl text-left [perspective:1800px] md:mt-20">
+      <div className="pointer-events-none absolute -inset-x-24 -top-24 bottom-0 glow-lilac opacity-80" aria-hidden="true" />
+      <motion.div style={{ rotateX, scale }} className="preserve-3d relative origin-bottom">
+        <WorkspaceDemo />
+        {CHIPS.map((c, i) => (
+          <motion.div
+            key={c.title}
+            initial={{ opacity: 0, y: 24, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 1.1 + i * 0.15 }}
+            className={`absolute hidden sm:block ${c.pos}`}
+            style={{ z: c.z }}
+          >
+            <div
+              className="flex items-center gap-3 rounded-2xl border border-hairline bg-surface/90 px-4 py-3 shadow-bubble backdrop-blur animate-bob"
+              style={{ animationDelay: `${c.delay}s` }}
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-glacier/40 text-foreground">
+                <c.icon className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="flex items-center gap-1.5 text-sm font-semibold">
+                  {c.title} <Check className="h-3.5 w-3.5 text-orange" />
+                </span>
+                <span className="block text-xs text-muted-foreground">{c.sub}</span>
+              </span>
+            </div>
+          </motion.div>
+        ))}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: EASE, delay: 1.6 }}
+          className="absolute bottom-[14%] right-[-1%] hidden md:right-[-5%] md:block"
+          style={{ z: 140 }}
+        >
+          <div className="flex items-center gap-2 rounded-full border border-hairline bg-surface/90 py-2 pl-2 pr-4 shadow-bubble backdrop-blur animate-bob [animation-delay:-1s]">
+            <span className="flex -space-x-2">
+              {(["youtube", "tiktok", "instagram"] as const).map((id) => (
+                <span key={id} className={`flex h-8 w-8 items-center justify-center rounded-full border border-hairline ${id === "tiktok" ? "theme-dark bg-background" : "bg-surface"}`}>
+                  <SocialLogo id={id} className="h-4 w-4" />
+                </span>
+              ))}
+            </span>
+            <span className="text-xs font-semibold">Ready for every feed</span>
+          </div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: EASE, delay: 1.8 }}
+          className="absolute -top-6 left-[38%] hidden lg:block"
+          style={{ z: 160 }}
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline bg-surface shadow-bubble animate-bob [animation-delay:-4s]">
+            <ToolMark id="elevenlabs" className="h-5 w-5 text-foreground" />
+          </span>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
 
 const FORMATS = [
   "YouTube long-form",
@@ -25,7 +104,7 @@ const FORMATS = [
 ];
 
 export function Hero() {
-  const { data } = useQuery(waitlistCountQuery);
+  const count = useWaitlistCount();
 
   return (
     <section className="relative overflow-hidden pt-28 md:pt-36">
@@ -37,9 +116,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-matte/60 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur"
+          className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface/70 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur"
         >
-          <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-volt" />
+          <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-orange" />
           Early access · now open
         </motion.div>
 
@@ -59,7 +138,7 @@ export function Hero() {
             transition={{ duration: 0.9, ease: EASE, delay: 0.18 }}
           >
             <span className="text-muted-foreground">One </span>
-            <span className="text-volt">AI Operating System.</span>
+            <span className="highlight-volt">AI Operating System.</span>
           </motion.span>
         </h1>
 
@@ -69,8 +148,8 @@ export function Hero() {
           transition={{ duration: 0.8, ease: EASE, delay: 0.32 }}
           className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
         >
-          From ideas and scripts to voiceovers, visuals and finished videos. Everything creators need to plan,
-          create and grow, connected in one intelligent workspace.
+          Plan, create and grow your content business with scripts, voiceovers, visuals and finished videos — all in
+          one connected workspace.
         </motion.p>
 
         <motion.div
@@ -80,13 +159,13 @@ export function Hero() {
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
-            <Link to="/" hash="waitlist">
-              Join the Waitlist <ArrowRight />
+            <Link to="/sign-up">
+              Get Started <ArrowRight />
             </Link>
           </Button>
           <Button asChild variant="outline-pill" size="xl" className="w-full sm:w-auto">
-            <Link to="/creator-tools">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange" /> Explore CreatorOS AI
+            <Link to="/ecosystem">
+              <span className="h-1.5 w-1.5 rounded-full bg-orange" /> Explore COSAi
             </Link>
           </Button>
         </motion.div>
@@ -98,25 +177,17 @@ export function Hero() {
           className="mt-6 text-sm text-muted-foreground"
         >
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-orange align-middle" />
-          {data ? (
+          {count !== null ? (
             <>
-              <AnimatedNumber value={data.count} className="font-semibold text-foreground" /> creators on the
-              early-access list
+              <AnimatedNumber value={count} className="font-semibold text-foreground" />{" "}
+              {count === 1 ? "creator" : "creators"} on the early-access list
             </>
           ) : (
-            <>Be one of the first creators in</>
+            <>Early access list now open</>
           )}
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 60, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.1, ease: EASE, delay: 0.5 }}
-          className="relative mx-auto mt-16 max-w-5xl text-left md:mt-20"
-        >
-          <div className="pointer-events-none absolute -inset-x-20 -top-20 bottom-0 glow-soft" aria-hidden="true" />
-          <WorkspaceDemo />
-        </motion.div>
+        <HeroStage />
       </div>
 
       <div className="relative mt-20 space-y-3 overflow-hidden mask-fade-x md:mt-24" aria-hidden="true">

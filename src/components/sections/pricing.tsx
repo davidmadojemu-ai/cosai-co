@@ -88,7 +88,7 @@ export function Pricing({ headline = true }: { headline?: boolean }) {
         <div className="mx-auto mb-10 flex max-w-3xl flex-col items-center gap-5">
           <div
             role="note"
-            className="rounded-full border border-signal/40 bg-signal/10 px-4 py-2 text-center text-xs text-signal"
+            className="rounded-full border border-signal bg-signal/30 px-4 py-2 text-center text-xs text-foreground"
           >
             Placeholder pricing — final prices and credit allowances will be announced at launch.
           </div>
@@ -140,7 +140,7 @@ export function Pricing({ headline = true }: { headline?: boolean }) {
                 <ul className="space-y-3 text-sm">
                   {p.points.map((pt) => (
                     <li key={pt} className="flex gap-3">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-volt" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                       {pt}
                     </li>
                   ))}
@@ -158,7 +158,7 @@ export function Pricing({ headline = true }: { headline?: boolean }) {
         <Reveal className="mt-10 rounded-3xl border border-hairline-strong bg-surface p-7 md:p-10">
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-center">
             <div>
-              <Coins className="h-7 w-7 text-signal" />
+              <Coins className="h-7 w-7 text-orange" />
               <h3 className="mt-4 font-display text-2xl font-bold">Credit packages</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Top up whenever you need more generations — on any plan.

@@ -36,10 +36,10 @@ export function StatusBadge({ status }: { status: FeatureStatus }) {
     <span
       className={cn(
         "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider",
-        status === "launch" ? "border-glacier/40 text-glacier" : "border-lilac/40 text-lilac",
+        status === "launch" ? "border-glacier bg-glacier/25 text-foreground" : "border-lilac bg-lilac/30 text-foreground",
       )}
     >
-      <span className={cn("h-1.5 w-1.5 rounded-full", status === "launch" ? "bg-glacier" : "bg-lilac")} />
+      <span className={cn("h-1.5 w-1.5 rounded-full", status === "launch" ? "bg-orange" : "bg-matte/50")} />
       {status === "launch" ? "At launch" : "Planned"}
     </span>
   );

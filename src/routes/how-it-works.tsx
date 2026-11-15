@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Benefits } from "@/components/sections/benefits";
 import { PageHero } from "@/components/sections/page-hero";
+import { SocialDistribution } from "@/components/sections/social-distribution";
 import { Waitlist } from "@/components/sections/waitlist";
 import { Workflow } from "@/components/sections/workflow";
 
@@ -26,6 +27,7 @@ function HowItWorksPage() {
         Six steps, one project. Click through each stage to see what CreatorOS does for you.
       </PageHero>
       <Workflow />
+      <SocialDistribution />
       <Benefits />
       <Waitlist source="how-it-works" />
     </>
