@@ -1,0 +1,70 @@
+import { Link } from "@tanstack/react-router";
+
+import { CosaiLogo, CosaiMark } from "@/components/brand/logo";
+import { SOCIAL_LINKS } from "@/lib/site";
+import { SocialIcon } from "./social-icons";
+
+const FOOTER_LINKS = [
+  { to: "/about", label: "About" },
+  { to: "/features", label: "Features" },
+  { to: "/creator-tools", label: "Creator Tools" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/contact", label: "Contact" },
+  { to: "/privacy", label: "Privacy Policy" },
+  { to: "/terms", label: "Terms of Service" },
+] as const;
+
+export function SiteFooter() {
+  return (
+    <footer className="relative overflow-hidden border-t border-hairline bg-matte">
+      <div className="container-page py-14">
+        <div className="grid gap-10 md:grid-cols-[auto_1fr_auto] md:items-center">
+          <Link to="/" className="text-glacier" aria-label="CreatorOS AI home">
+            <CosaiLogo className="h-7" />
+          </Link>
+          <nav className="flex flex-wrap gap-x-6 gap-y-3 md:justify-center" aria-label="Footer">
+            {FOOTER_LINKS.map((l) => (
+              <Link key={l.to} to={l.to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            {SOCIAL_LINKS.map((s) =>
+              s.href ? (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-muted-foreground transition-colors hover:border-glacier hover:text-foreground"
+                >
+                  <SocialIcon icon={s.icon} className="h-4 w-4" />
+                </a>
+              ) : (
+                <span
+                  key={s.label}
+                  title={`${s.label} — coming soon`}
+                  aria-label={`${s.label} (coming soon)`}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-subtle"
+                >
+                  <SocialIcon icon={s.icon} className="h-4 w-4" />
+                </span>
+              ),
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="pointer-events-none select-none px-4 text-surface-2" aria-hidden="true">
+        <CosaiMark className="mx-auto -mb-[6vw] h-auto w-full max-w-6xl" />
+      </div>
+      <div className="relative border-t border-hairline">
+        <p className="container-page py-6 text-center text-xs text-subtle">
+          © {new Date().getFullYear()} CreatorOS AI. All product names and logos shown are trademarks of their
+          respective owners.
+        </p>
+      </div>
+    </footer>
+  );
+}

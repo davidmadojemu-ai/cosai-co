@@ -1,23 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Benefits } from "@/components/sections/benefits";
+import { Ecosystem } from "@/components/sections/ecosystem";
+import { FeaturesList } from "@/components/sections/features-list";
+import { Hero } from "@/components/sections/hero";
+import { Pricing } from "@/components/sections/pricing";
+import { StudioShowcase } from "@/components/sections/studio-showcase";
+import { Testimonials } from "@/components/sections/testimonials";
+import { Waitlist } from "@/components/sections/waitlist";
+import { Workflow } from "@/components/sections/workflow";
+import { waitlistCountQuery } from "@/lib/waitlist.functions";
+
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.prefetchQuery(waitlistCountQuery),
+  head: () => ({
+    meta: [
+      { title: "CreatorOS AI — Your Entire Creator Business. One AI Operating System." },
+      {
+        name: "description",
+        content:
+          "From ideas and scripts to voiceovers, visuals and finished videos — plan, create and grow in one intelligent creator workspace.",
+      },
+      { property: "og:title", content: "CreatorOS AI — One AI Operating System for Creators" },
+      {
+        property: "og:description",
+        content: "Scripts, voice, visuals, video, editing, sound and export — connected in one workspace. Join the waitlist.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <Ecosystem />
+      <StudioShowcase />
+      <Workflow />
+      <Benefits />
+      <FeaturesList />
+      <Testimonials />
+      <Pricing />
+      <Waitlist source="home" />
+    </>
   );
 }

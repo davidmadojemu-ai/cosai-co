@@ -1,0 +1,49 @@
+import { createServerFn } from "@tanstack/react-start";
+import { queryOptions } from "@tanstack/react-query";
+
+import { supabase } from "@/integrations/supabase/client";
+import { contactInputSchema, waitlistInputSchema, type WaitlistResult } from "./waitlist-schema";
+
+export const joinWaitlist = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => waitlistInputSchema.parse(data))
+  .handler(async ({ data }): Promise<WaitlistResult> => {
+    const { data: status, error } = await supabase.rpc("join_waitlist", {
+      _email: data.email,
+      _source: data.source,
+    });
+    if (error) {
+      console.error("join_waitlist failed", error.message);
+      throw new Error("We couldn't add you right now. Please try again.");
+    }
+    return { status: status === "exists" ? "exists" : "joined" };
+  });
+
+export const getWaitlistCount = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await supabase.rpc("waitlist_count");
+  if (error) {
+    console.error("waitlist_count failed", error.message);
+    throw new Error("Count unavailable");
+  }
+  return { count: Number(data ?? 0) };
+});
+
+export const waitlistCountQuery = queryOptions({
+  queryKey: ["waitlist-count"],
+  queryFn: () => getWaitlistCount(),
+  staleTime: 30_000,
+});
+
+export const sendContactMessage = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => contactInputSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { error } = await supabase.rpc("submit_contact_message", {
+      _name: data.name,
+      _email: data.email,
+      _message: data.message,
+    });
+    if (error) {
+      console.error("submit_contact_message failed", error.message);
+      throw new Error("We couldn't send your message. Please try again.");
+    }
+    return { ok: true };
+  });
