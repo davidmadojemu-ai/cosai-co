@@ -45,8 +45,8 @@ export async function externalJoin(
   if (existing.error) throw new Error(`lookup: ${existing.error.message}`);
   if (existing.data && existing.data.length > 0) return "exists";
   // full_name is required by the existing table; the form only asks for an email, so it stays empty.
-  const row: Record<string, string> = { [emailColumn]: email, [nameColumn]: "" };
-  if (createdAt) row["created_at"] = createdAt;
+  const row: { email: string; full_name: string; created_at?: string } = { [emailColumn]: email, [nameColumn]: "" };
+  if (createdAt) row.created_at = createdAt;
   const ins = await db.from(table).insert(row);
   if (ins.error) {
     if (ins.error.code === "23505") return "exists";
