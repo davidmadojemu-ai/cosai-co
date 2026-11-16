@@ -5,7 +5,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * Its URL and service-role key live only in server secrets; the key never reaches the browser.
  * Table/column names match the owner's existing schema — confirm before changing.
  */
-export const EXTERNAL_WAITLIST = { table: "waitlist", emailColumn: "email" } as const;
+export const EXTERNAL_WAITLIST = { table: "waitlist", emailColumn: "email", nameColumn: "full_name" } as const;
 
 let cached: SupabaseClient | null | undefined;
 
@@ -34,13 +34,20 @@ function escapeLike(v: string) {
   return v.replace(/[\\%_]/g, (c) => `\\${c}`);
 }
 
-export async function externalJoin(db: SupabaseClient, email: string): Promise<"joined" | "exists"> {
-  const { table, emailColumn } = EXTERNAL_WAITLIST;
+export async function externalJoin(
+  db: SupabaseClient,
+  email: string,
+  createdAt?: string,
+): Promise<"joined" | "exists"> {
+  const { table, emailColumn, nameColumn } = EXTERNAL_WAITLIST;
   // Case-insensitive duplicate check so older mixed-case records still count.
   const existing = await db.from(table).select(emailColumn).ilike(emailColumn, escapeLike(email)).limit(1);
   if (existing.error) throw new Error(`lookup: ${existing.error.message}`);
   if (existing.data && existing.data.length > 0) return "exists";
-  const ins = await db.from(table).insert({ [emailColumn]: email });
+  // full_name is required by the existing table; the form only asks for an email, so it stays empty.
+  const row: Record<string, string> = { [emailColumn]: email, [nameColumn]: "" };
+  if (createdAt) row["created_at"] = createdAt;
+  const ins = await db.from(table).insert(row);
   if (ins.error) {
     if (ins.error.code === "23505") return "exists";
     throw new Error(`insert: ${ins.error.message}`);
