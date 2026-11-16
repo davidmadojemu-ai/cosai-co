@@ -63,7 +63,7 @@ export function HubCenter({ inView, className, caption }: { inView: boolean; cla
         <span aria-hidden="true" className="absolute inset-[-10%] rounded-full border border-glacier/60" />
         <div className="relative flex aspect-square w-[clamp(6.5rem,20vw,10.5rem)] flex-col items-center justify-center rounded-full border border-hairline bg-surface shadow-bubble">
           <CosaiLogo className="h-[clamp(1.4rem,4.4vw,2.3rem)] text-foreground" />
-          {caption && (
+          {caption && caption.toLowerCase() !== "creative hub" && (
             <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-subtle md:text-[10px]">{caption}</span>
           )}
         </div>

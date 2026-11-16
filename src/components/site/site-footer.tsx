@@ -17,8 +17,8 @@ const FOOTER_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden theme-dark border-t border-hairline bg-background">
-      <div className="container-page py-14">
-        <div className="grid gap-10 md:grid-cols-[auto_1fr_auto] md:items-center">
+      <div className="container-page py-8">
+        <div className="grid gap-6 md:grid-cols-[auto_1fr_auto] md:items-center">
           <Link to="/" className="text-glacier" aria-label="CreatorOS AI home">
             <CosaiLogo className="h-7" />
           </Link>
@@ -56,11 +56,8 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="pointer-events-none select-none px-4 text-surface-2" aria-hidden="true">
-        <CosaiMark className="mx-auto -mb-[6vw] h-auto w-full max-w-6xl" />
-      </div>
       <div className="relative border-t border-hairline">
-        <p className="container-page py-6 text-center text-xs text-subtle">
+        <p className="container-page py-4 text-center text-xs text-subtle">
           © {new Date().getFullYear()} CreatorOS AI. All product names and logos shown are trademarks of their
           respective owners.
         </p>

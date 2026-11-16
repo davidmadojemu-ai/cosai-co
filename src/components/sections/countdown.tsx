@@ -33,7 +33,7 @@ function Digit({ value }: { value: string }) {
   );
 }
 
-/** Launch countdown to the fixed LAUNCH_DATE. Shows "WE'RE LIVE!" once it reaches zero. */
+/** Launch countdown to the existing fixed timestamp; never resets on a visit. */
 export function Countdown({ size = "md", className }: { size?: "md" | "xl"; className?: string }) {
   const target = LAUNCH_DATE ? new Date(LAUNCH_DATE).getTime() : null;
   const [now, setNow] = useState<number | null>(null);
@@ -41,7 +41,11 @@ export function Countdown({ size = "md", className }: { size?: "md" | "xl"; clas
   useEffect(() => {
     if (!target) return;
     setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
+    const id = setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      if (current >= target) clearInterval(id);
+    }, 1000);
     return () => clearInterval(id);
   }, [target]);
 
@@ -50,10 +54,10 @@ export function Countdown({ size = "md", className }: { size?: "md" | "xl"; clas
       <motion.p
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className={cn("text-display text-[clamp(3rem,10vw,8rem)] text-orange", className)}
+        className={cn("max-w-4xl text-center font-display text-3xl font-bold text-orange md:text-5xl", className)}
         role="status"
       >
-        WE'RE LIVE!
+        THE PLATFORM IS SCHEDULED FOR LAUNCH.
       </motion.p>
     );
   }

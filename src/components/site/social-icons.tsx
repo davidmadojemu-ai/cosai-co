@@ -1,6 +1,8 @@
-export function SocialIcon({ icon, className }: { icon: "x" | "youtube" | "instagram" | "tiktok"; className?: string }) {
+export function SocialIcon({ icon, className }: { icon: "x" | "youtube" | "instagram" | "tiktok" | "email"; className?: string }) {
   const p = { className, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true } as const;
   switch (icon) {
+    case "email":
+      return <svg {...p} fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg>;
     case "x":
       return (
         <svg {...p}>

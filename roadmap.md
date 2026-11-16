@@ -1,5 +1,15 @@
 # CreatorOS AI roadmap
 
+## Current refinements
+- [ ] Automatic and persistent Light / Dark / System themes
+- [ ] Real assistant with animated water-drop entry point
+- [ ] Relevant YouTube and Roblox studio examples; choreographed editor/export previews
+- [ ] Minimal logo lockup and vertical social publishing sequence
+- [ ] Separate Video Analytics capability with honest data limitations
+- [ ] Preserve waitlist data and fixed launch date; update countdown end state
+- [ ] Compact footer with official email; social URLs pending owner
+- [ ] Desktop/mobile and functional verification
+
 ## Done (dark v1)
 - [x] Design system, header/footer, hero, showcase, features, workflow, benefits, pricing placeholders, waitlist, testimonials placeholders, pages
 

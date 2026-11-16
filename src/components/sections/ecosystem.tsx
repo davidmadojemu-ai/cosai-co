@@ -167,7 +167,7 @@ function Orbit() {
           </div>
         ))}
 
-        <HubCenter inView={inView} caption="creative hub" />
+        <HubCenter inView={inView} />
       </motion.div>
     </div>
   );

@@ -1,5 +1,6 @@
 import {
   AudioLines,
+  ChartNoAxesCombined,
   CalendarDays,
   Clapperboard,
   Download,
@@ -29,6 +30,7 @@ export const FEATURES: { icon: LucideIcon; title: string; desc: string; status: 
   { icon: CalendarDays, title: "Content Planning", desc: "Plan ideas, series and publishing in one calendar.", status: "planned" },
   { icon: LayoutTemplate, title: "Thumbnail Creation", desc: "Design click-worthy thumbnails from your video's best moments.", status: "planned" },
   { icon: Search, title: "SEO Assistance", desc: "Titles, descriptions and tags shaped for discovery.", status: "planned" },
+  { icon: ChartNoAxesCombined, title: "Video Analytics", desc: "Understand channel health, potential restrictions, monetisation eligibility and copyright concerns. Separate verified YouTube data (where official access permits), your supplied information and AI guidance. Guidance cannot reveal every flag or reverse YouTube decisions.", status: "planned" },
 ];
 
 export function StatusBadge({ status }: { status: FeatureStatus }) {

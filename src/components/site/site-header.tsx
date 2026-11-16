@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { CosaiLogo } from "@/components/brand/logo";
+import { ThemeControl } from "./theme-control";
 import { Button } from "@/components/ui/button";
 import { NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center justify-end gap-2">
+            <ThemeControl />
             <Link
               to="/sign-in"
               className="hidden rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
@@ -67,7 +69,9 @@ export function SiteHeader() {
             <Button asChild variant="pill" size="pill" className="hidden h-10 sm:inline-flex">
               <Link to="/sign-up">Get Started</Link>
             </Button>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               type="button"
               onClick={() => setOpen((o) => !o)}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-foreground lg:hidden"
@@ -75,7 +79,7 @@ export function SiteHeader() {
               aria-expanded={open}
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+            </Button>
           </div>
         </div>
       </header>
