@@ -51,7 +51,7 @@ export function StatusBadge({ status }: { status: FeatureStatus }) {
 export function FeaturesList({ title = "What CreatorOS does for you." }: { title?: string }) {
   return (
     <section id="features" className="relative border-t border-hairline py-24 md:py-32">
-      <div className="pointer-events-none absolute left-1/2 top-24 h-[520px] w-[720px] -translate-x-1/2 glow-soft" aria-hidden="true" />
+      <div className="pointer-events-none absolute left-1/2 top-24 h-[520px] w-[min(720px,100vw)] -translate-x-1/2 glow-soft" aria-hidden="true" />
       <div className="container-page relative">
         <Reveal className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
           <p className="eyebrow mb-4">Features & creator tools</p>

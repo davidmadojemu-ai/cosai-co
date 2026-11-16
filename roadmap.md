@@ -1,5 +1,14 @@
 # CreatorOS AI roadmap
 
+## Final improvements (Nov 16)
+- [x] Countdown restored in waitlist section (fixed deadline kept)
+- [x] Social publishing diagram left-aligned
+- [x] Animated 3D sign-in / sign-up pages
+- [x] Mobile sideways-scroll fix; appearance label fix
+- [ ] Existing Supabase as waitlist source of truth — blocked: owner's project URL + service-role key, then confirm table/columns and copy 3 Cloud signups across
+- [ ] Admin email on new signup — blocked: confirm admin address and how old notifications were sent (Supabase-side trigger/webhook vs. new sender domain)
+- [ ] Real YouTube videos in Video Generator / Video Editor — player built; blocked: owner's approved YouTube URLs
+
 ## Current refinements
 - [ ] Automatic and persistent Light / Dark / System themes
 - [ ] Real assistant with animated water-drop entry point

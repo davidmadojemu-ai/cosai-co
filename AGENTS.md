@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Waitlist reads/writes go through `src/lib/waitlist.server.ts`, which uses the owner's existing Supabase project via server-only secrets `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY`; the Lovable Cloud RPCs are only a fallback while those are unset. Why: the owner's project is the source of truth for registrations.
+- Showcase YouTube videos are configured only in `src/lib/showcase-videos.ts`; empty slots fall back to the interface preview. Why: only owner-approved third-party videos may be shown, never labelled as COSAi output.

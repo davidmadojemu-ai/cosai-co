@@ -12,7 +12,44 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { YouTubePlayer } from "@/components/site/youtube-player";
+import { EDITING_VIDEOS, VIDEO_GENERATION_VIDEO } from "@/lib/showcase-videos";
 import { cn } from "@/lib/utils";
+
+function ExampleNote() {
+  return <p className="font-mono text-[10px] text-subtle">Third-party example on YouTube · not made with COSAi</p>;
+}
+
+function EditingExamples() {
+  const [i, setI] = useState(0);
+  const v = EDITING_VIDEOS[i] ?? EDITING_VIDEOS[0];
+  if (!v) return null;
+  return (
+    <div className="flex flex-col gap-2">
+      {EDITING_VIDEOS.length > 1 && (
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Editing examples">
+          {EDITING_VIDEOS.map((e, j) => (
+            <button
+              key={e.id}
+              type="button"
+              role="tab"
+              aria-selected={j === i}
+              onClick={() => setI(j)}
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-[11px] transition-colors",
+                j === i ? "border-orange bg-orange text-matte" : "border-hairline text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {e.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <YouTubePlayer key={v.id} videoId={v.id} title={v.title} />
+      <ExampleNote />
+    </div>
+  );
+}
 
 export type StageId = "idea" | "script" | "voice" | "visual" | "video" | "editor" | "music" | "export";
 
@@ -265,6 +302,14 @@ function VisualStage({ active }: { active: boolean }) {
 }
 
 function VideoStage() {
+  if (VIDEO_GENERATION_VIDEO) {
+    return (
+      <div className="flex h-full flex-col gap-3">
+        <YouTubePlayer videoId={VIDEO_GENERATION_VIDEO.id} title={VIDEO_GENERATION_VIDEO.title} />
+        <ExampleNote />
+      </div>
+    );
+  }
   return (
     <div className="flex h-full flex-col gap-3">
       <div className="relative aspect-video overflow-hidden rounded-xl border border-hairline bg-lilac">
@@ -312,13 +357,13 @@ function EditorStage() {
   ] as const;
   return (
     <div className="flex h-full flex-col gap-3">
-      <div className="relative aspect-[16/7] overflow-hidden rounded-xl border border-hairline bg-butter">
+      {EDITING_VIDEOS.length > 0 ? <EditingExamples /> : <div className="relative aspect-[16/7] overflow-hidden rounded-xl border border-hairline bg-butter">
         <div className="absolute bottom-0 left-[10%] h-[70%] w-[30%] rounded-t-full bg-matte" />
         <div className="absolute right-[12%] top-[20%] h-[30%] aspect-square rounded-full bg-orange" />
         <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-matte px-2 py-0.5 text-[11px] font-semibold text-butter">
           the system that did it
         </span>
-      </div>
+      </div>}
       <div className="relative space-y-1.5">
         {tracks.map((t) => (
           <div key={t.label} className="flex items-center gap-2">

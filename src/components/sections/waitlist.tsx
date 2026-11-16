@@ -4,6 +4,7 @@ import { CosaiMark } from "@/components/brand/logo";
 import { AnimatedNumber } from "@/components/site/animated-number";
 import { Reveal } from "@/components/site/reveal";
 import { useWaitlistCount } from "@/hooks/use-waitlist-count";
+import { Countdown } from "./countdown";
 import { WaitlistForm } from "./waitlist-form";
 
 /** Glowing ring behind the waitlist, drawn only in brand colours. */
@@ -61,7 +62,11 @@ export function Waitlist({ source = "home" }: { source?: string }) {
               connected way to create.
             </p>
           </Reveal>
-          <Reveal delay={0.15} className="relative mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="relative mt-10 flex w-full flex-col items-center">
+            <p className="eyebrow mb-5">Launching in</p>
+            <Countdown size="xl" />
+          </div>
+          <Reveal delay={0.15} className="relative mt-10 flex items-center gap-2 text-sm text-muted-foreground">
             <Users className="h-4 w-4" />
             {count !== null ? (
               <span>

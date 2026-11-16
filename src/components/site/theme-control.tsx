@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Moon, Sun, Monitor } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { parseTheme, resolveTheme, THEME_STORAGE_KEY, type ThemePreference } from "@/lib/theme";
 
 const ThemeContext = createContext({ preference: "system" as ThemePreference, setPreference: (_value: ThemePreference) => {} });
@@ -33,7 +33,7 @@ export function ThemeControl() {
   const Icon = preference === "system" ? Monitor : preference === "dark" ? Moon : Sun;
   return <Select value={preference} onValueChange={(v) => setPreference(parseTheme(v))}>
     <SelectTrigger aria-label="Appearance" title="Appearance" className="h-10 w-14 shrink-0 border-hairline px-2 sm:w-28">
-      <Icon className="h-4 w-4" /><span className="hidden sm:inline"><SelectValue /></span>
+      <Icon className="h-4 w-4" /><em className="hidden not-italic sm:inline">{preference === "system" ? "System" : preference === "dark" ? "Dark" : "Light"}</em>
     </SelectTrigger>
     <SelectContent><SelectItem value="light">Light</SelectItem><SelectItem value="dark">Dark</SelectItem><SelectItem value="system">System Default</SelectItem></SelectContent>
   </Select>;
