@@ -35,7 +35,17 @@ function loadYouTubeApi(): Promise<YTNamespace> {
  * YouTube embed that loads only when near the viewport, autoplays muted and inline, pauses when
  * scrolled away and resumes on return (unless the viewer paused it). Full controls incl. unmute.
  */
-export function YouTubePlayer({ videoId, title, className }: { videoId: string; title: string; className?: string }) {
+export function YouTubePlayer({
+  videoId,
+  title,
+  vertical = false,
+  className,
+}: {
+  videoId: string;
+  title: string;
+  vertical?: boolean | undefined;
+  className?: string;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const mount = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
@@ -116,7 +126,11 @@ export function YouTubePlayer({ videoId, title, className }: { videoId: string; 
   return (
     <div
       ref={wrap}
-      className={cn("relative aspect-video overflow-hidden rounded-2xl border border-hairline bg-background shadow-window", className)}
+      className={cn(
+        "relative overflow-hidden rounded-2xl border border-hairline bg-background shadow-window",
+        vertical ? "mx-auto aspect-[9/16] h-[440px] max-h-[70vh] max-w-full" : "aspect-video w-full",
+        className,
+      )}
     >
       <div ref={mount} className="absolute inset-0 [&_iframe]:h-full [&_iframe]:w-full" title={title} />
       {!ready && (

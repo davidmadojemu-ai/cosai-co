@@ -6,8 +6,8 @@
 - [x] Animated 3D sign-in / sign-up pages
 - [x] Mobile sideways-scroll fix; appearance label fix
 - [x] Existing Supabase as waitlist source of truth (table `waitlist`, 17 rows kept; 3 site signups were already there)
-- [ ] Admin email on new signup — blocked: confirm admin address and how old notifications were sent (Supabase-side trigger/webhook vs. new sender domain)
-- [ ] Real YouTube videos in Video Generator / Video Editor — player built; blocked: owner's approved YouTube URLs
+- [x] Admin email on new signup — handled by the owner's Supabase-side setup (fires on every insert into `waitlist`)
+- [x] Real YouTube videos in Video Generator / Video Editor (owner-supplied links)
 
 ## Current refinements
 - [ ] Automatic and persistent Light / Dark / System themes

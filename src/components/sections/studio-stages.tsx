@@ -45,7 +45,7 @@ function EditingExamples() {
           ))}
         </div>
       )}
-      <YouTubePlayer key={v.id} videoId={v.id} title={v.title} />
+      <YouTubePlayer key={v.id} videoId={v.id} title={v.title} vertical={v.vertical} />
       <ExampleNote />
     </div>
   );
@@ -305,7 +305,11 @@ function VideoStage() {
   if (VIDEO_GENERATION_VIDEO) {
     return (
       <div className="flex h-full flex-col gap-3">
-        <YouTubePlayer videoId={VIDEO_GENERATION_VIDEO.id} title={VIDEO_GENERATION_VIDEO.title} />
+        <YouTubePlayer
+          videoId={VIDEO_GENERATION_VIDEO.id}
+          title={VIDEO_GENERATION_VIDEO.title}
+          vertical={VIDEO_GENERATION_VIDEO.vertical}
+        />
         <ExampleNote />
       </div>
     );
