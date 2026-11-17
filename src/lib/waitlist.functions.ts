@@ -7,15 +7,18 @@ import { contactInputSchema, waitlistInputSchema, type WaitlistResult } from "./
 export const joinWaitlist = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => waitlistInputSchema.parse(data))
   .handler(async ({ data }): Promise<WaitlistResult> => {
-    const { externalWaitlistClient, externalJoin } = await import("./waitlist.server");
+    const { externalWaitlistClient, externalJoin, notifySignupFormSubmit } = await import("./waitlist.server");
     const external = externalWaitlistClient();
     if (external) {
+      let status: WaitlistResult["status"];
       try {
-        return { status: await externalJoin(external, data.email) };
+        status = await externalJoin(external, data.email);
       } catch (e) {
         console.error("external waitlist join failed", e instanceof Error ? e.message : e);
         throw new Error("We couldn't add you right now. Please try again.");
       }
+      if (status === "joined") await notifySignupFormSubmit(data.email, data.source);
+      return { status };
     }
     const { data: status, error } = await supabase.rpc("join_waitlist", {
       _email: data.email,
@@ -25,7 +28,9 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       console.error("join_waitlist failed", error.message);
       throw new Error("We couldn't add you right now. Please try again.");
     }
-    return { status: status === "exists" ? "exists" : "joined" };
+    const result: WaitlistResult["status"] = status === "exists" ? "exists" : "joined";
+    if (result === "joined") await notifySignupFormSubmit(data.email, data.source);
+    return { status: result };
   });
 
 export const getWaitlistCount = createServerFn({ method: "GET" }).handler(async () => {

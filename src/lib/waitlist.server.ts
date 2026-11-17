@@ -60,3 +60,45 @@ export async function externalCount(db: SupabaseClient): Promise<number> {
   if (error) throw new Error(error.message);
   return count ?? 0;
 }
+
+/**
+ * FormSubmit alert to the owner after a successful NEW signup only (never for repeats or failures).
+ * Sent from the server so the visitor never leaves the page. It runs alongside the owner's own
+ * Supabase-side alert, which stays in place. A failed alert never fails the signup.
+ */
+export const SIGNUP_ALERT_EMAIL = "creatorosaisupport@gmail.com";
+const SITE_ORIGIN = "https://creator-cos-ai.lovable.app";
+
+export async function notifySignupFormSubmit(email: string, source: string): Promise<boolean> {
+  const when = new Date();
+  const time = `${when.toISOString().replace("T", " ").slice(0, 19)} UTC`;
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${SIGNUP_ALERT_EMAIL}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Origin: SITE_ORIGIN,
+        Referer: `${SITE_ORIGIN}/`,
+      },
+      body: JSON.stringify({
+        name: "COSAi waitlist",
+        email,
+        message: `New waitlist signup: ${email} — ${time} (from: ${source})`,
+        signed_up_at: time,
+        source,
+        _subject: "New COSAi waitlist signup",
+        _template: "table",
+        _captcha: "false",
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const body = (await res.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
+    const ok = res.ok && (body?.success === true || body?.success === "true");
+    if (!ok) console.error("formsubmit alert not accepted", res.status, body?.message ?? "");
+    return ok;
+  } catch (e) {
+    console.error("formsubmit alert failed", e instanceof Error ? e.message : e);
+    return false;
+  }
+}
