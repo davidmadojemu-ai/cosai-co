@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
-import flowMark from "@/assets/logos/google-flow-mark.png.asset.json";
-import hailuoMark from "@/assets/logos/hailuo-mark.png.asset.json";
-import higgsfieldMark from "@/assets/logos/higgsfield-mark.png.asset.json";
-import humanizerMark from "@/assets/logos/humanizer-mark.png.asset.json";
-import klingMark from "@/assets/logos/kling-mark.png.asset.json";
-import runwayMark from "@/assets/logos/runway-mark.png.asset.json";
+import flowMark from "@/assets/logos/google-flow-mark.png";
+import hailuoMark from "@/assets/logos/hailuo-mark.png";
+import higgsfieldMark from "@/assets/logos/higgsfield-mark.png";
+import humanizerMark from "@/assets/logos/humanizer-mark.png";
+import klingMark from "@/assets/logos/kling-mark.png";
+import runwayMark from "@/assets/logos/runway-mark.png";
 import { CAPCUT_PATH, CLAUDE_PATH, ELEVENLABS_PATH, OPENAI_PATH } from "./logo-paths";
 
 export type ToolId =
@@ -41,11 +41,11 @@ export const TOOLS: Tool[] = [
 export const CORE_TOOLS = TOOLS.filter((t) => ["capcut", "flow", "openai", "humanizer", "elevenlabs"].includes(t.id));
 
 const IMAGE_MARKS: Partial<Record<ToolId, string>> = {
-  flow: flowMark.url,
-  higgsfield: higgsfieldMark.url,
-  kling: klingMark.url,
-  runway: runwayMark.url,
-  hailuo: hailuoMark.url,
+  flow: flowMark,
+  higgsfield: higgsfieldMark,
+  kling: klingMark,
+  runway: runwayMark,
+  hailuo: hailuoMark,
 };
 
 /** Official tool marks. Monochrome marks inherit `currentColor`; app-icon marks keep their own artwork. */
@@ -104,8 +104,8 @@ export function ToolMark({ id, className }: { id: ToolId; className?: string }) 
           aria-hidden="true"
           className={cn(base, "inline-block bg-current")}
           style={{
-            maskImage: `url(${humanizerMark.url})`,
-            WebkitMaskImage: `url(${humanizerMark.url})`,
+            maskImage: `url(${humanizerMark})`,
+            WebkitMaskImage: `url(${humanizerMark})`,
             maskSize: "contain",
             WebkitMaskSize: "contain",
             maskRepeat: "no-repeat",
