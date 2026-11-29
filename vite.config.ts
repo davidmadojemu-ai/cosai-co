@@ -8,20 +8,9 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { loadEnv } from "vite";
-
-// Keep the Clerk secret out of Vite's public environment prefixes; only the server middleware
-// reads this development-only define.
-const mode = process.env["NODE_ENV"] ?? "development";
-const environment = loadEnv(mode, process.cwd(), "");
-const developmentClerkSecret = mode === "development" ? environment["CLERK_SECRET_KEY"] : undefined;
 
 export default defineConfig({
   vite: {
-    envPrefix: ["VITE_", "NEXT_PUBLIC_"],
-    ...(developmentClerkSecret
-      ? { define: { "import.meta.env.CLERK_SECRET_KEY": JSON.stringify(developmentClerkSecret) } }
-      : {}),
     server: {
       allowedHosts: ["sb-1mynhw7adets.vercel.run"],
     },

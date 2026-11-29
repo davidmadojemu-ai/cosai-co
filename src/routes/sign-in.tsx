@@ -1,16 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { OwnerSignInForm } from "@/components/site/owner-sign-in-form";
+import { AuthShell } from "@/components/site/auth-shell";
 
 export const Route = createFileRoute("/sign-in")({
   head: () => ({
     meta: [
-      { title: "Owner Sign In — CreatorOS AI" },
-      { name: "description", content: "Sign in to the private CreatorOS AI owner console." },
-      { property: "og:title", content: "Owner sign in — CreatorOS AI" },
-      { property: "og:description", content: "Secure access to the COSAi owner console." },
+      { title: "Sign In — CreatorOS AI" },
+      { name: "description", content: "CreatorOS AI accounts open at launch. Join the waitlist to get early access." },
+      { property: "og:title", content: "Sign in to CreatorOS AI" },
+      { property: "og:description", content: "Accounts open at launch — join the early-access waitlist." },
       { property: "og:type", content: "website" },
-      { name: "robots", content: "noindex, nofollow" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
     ],
   }),
   component: SignInPage,
@@ -18,21 +19,10 @@ export const Route = createFileRoute("/sign-in")({
 
 function SignInPage() {
   return (
-    <section className="min-h-[calc(100vh-4rem)] bg-background px-4 py-10 text-foreground sm:py-16">
-      <div className="container-page mx-auto flex min-h-[70vh] max-w-5xl flex-col items-center justify-center gap-8">
-        <div className="w-full max-w-md">
-          <Link to="/" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
-            Back to COSAi
-          </Link>
-          <div className="mt-5 rounded-3xl border border-hairline-strong bg-surface p-3 shadow-soft sm:p-5">
-            <OwnerSignInForm />
-          </div>
-          <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">
-            Private access is re-checked on the server against the verified owner email. Public
-            account registration remains closed.
-          </p>
-        </div>
-      </div>
-    </section>
+    <AuthShell
+      source="sign-in"
+      title="Accounts open at launch."
+      intro="Sign-in isn't available yet. Join the waitlist and we'll email you the moment your workspace is ready."
+    />
   );
 }

@@ -1,4 +1,3 @@
-import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -141,28 +140,18 @@ function RootComponent() {
     (basePath) => pathname === basePath || pathname.startsWith(`${basePath}/`),
   );
 
-  const clerkEnvironment = import.meta.env as ImportMetaEnv & {
-    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: string;
-  };
-
   return (
-    <ClerkProvider
-      publishableKey={clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
-      signInUrl="/sign-in"
-      signUpUrl="/sign-up"
-    >
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <SmoothScroll />
-          {!isPrivateEnvironment && <SiteHeader />}
-          <main className={isPrivateEnvironment ? "min-h-screen" : undefined}>
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-          </main>
-          {!isPrivateEnvironment && <SiteFooter />}
-          {!isPrivateEnvironment && <AiCompanion />}
-        </ThemeProvider>
-      </QueryClientProvider>
-    </ClerkProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <SmoothScroll />
+        {!isPrivateEnvironment && <SiteHeader />}
+        <main className={isPrivateEnvironment ? "min-h-screen" : undefined}>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        {!isPrivateEnvironment && <SiteFooter />}
+        {!isPrivateEnvironment && <AiCompanion />}
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }
