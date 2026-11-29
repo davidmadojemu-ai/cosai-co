@@ -34,7 +34,7 @@ export async function createContactMessage(data: ContactInput) {
 }
 
 export const SIGNUP_ALERT_EMAIL = "creatorosaisupport@gmail.com";
-const SITE_ORIGIN = "https://creator-cos-ai.lovable.app";
+const SITE_ORIGIN = "https://cosai-co.vercel.app";
 
 export async function notifySignupFormSubmit(email: string, source: string): Promise<boolean> {
   const when = new Date();
