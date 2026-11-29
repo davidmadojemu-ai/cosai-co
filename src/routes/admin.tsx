@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PrivateEnvironmentGate } from "@/components/site/private-environment-gate";
+import { CommandCentreShell } from "@/components/admin/command-centre-shell";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -8,7 +8,7 @@ export const Route = createFileRoute("/admin")({
       { title: "Owner Console — COSAi" },
       {
         name: "description",
-        content: "Locked COSAi operations preview. Administrator authorization is not configured.",
+        content: "Verified owner console for COSAi waitlist and contact records.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],
@@ -17,5 +17,5 @@ export const Route = createFileRoute("/admin")({
 });
 
 function OwnerConsolePage() {
-  return <PrivateEnvironmentGate environment="owner" />;
+  return <CommandCentreShell />;
 }
