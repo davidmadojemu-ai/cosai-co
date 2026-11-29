@@ -39,7 +39,11 @@ export function SiteHeader() {
         )}
       >
         <div className="container-page grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
-          <Link to="/" className="flex min-w-0 items-center text-foreground" aria-label="CreatorOS AI home">
+          <Link
+            to="/"
+            className="flex min-w-0 items-center text-foreground"
+            aria-label="CreatorOS AI home"
+          >
             <CosaiLogo className="h-6 md:h-7" />
           </Link>
 
@@ -67,7 +71,9 @@ export function SiteHeader() {
               Sign In
             </Link>
             <Button asChild variant="pill" size="pill" className="hidden h-10 sm:inline-flex">
-              <Link to="/sign-up">Get Started</Link>
+              <Link to="/" hash="waitlist">
+                Join the waitlist
+              </Link>
             </Button>
             <Button
               variant="ghost"
@@ -120,8 +126,8 @@ export function SiteHeader() {
                 transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
               >
                 <Button asChild variant="hero" size="xl" className="w-full">
-                  <Link to="/sign-up" onClick={() => setOpen(false)}>
-                    Get Started
+                  <Link to="/" hash="waitlist" onClick={() => setOpen(false)}>
+                    Join the waitlist
                   </Link>
                 </Button>
               </motion.div>

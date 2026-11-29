@@ -407,10 +407,10 @@ footer.theme-dark {
   animation: bob 7s ease-in-out infinite;
 }
 .companion-shine { position: absolute; left: 17%; top: 13%; width: 23%; height: 12%; border-radius: 50%; transform: rotate(-30deg); background: var(--paper); opacity: .7; filter: blur(1px); }
-.companion-eye { width: 8px; height: 13px; border-radius: 50%; background: var(--matte); animation: companion-blink 6.8s infinite; }
-.companion-mouth { position: absolute; bottom: 24%; left: 44%; width: 12%; height: 7%; border: 2px solid var(--matte); border-top: 0; border-radius: 0 0 50% 50%; }
+.companion-eye { width: 4px; height: 7px; border-radius: 50%; background: var(--matte); animation: companion-blink 6.8s infinite; }
+.companion-mouth { position: absolute; bottom: 24%; left: 44%; width: 12%; height: 7%; border: 1px solid var(--matte); border-top: 0; border-radius: 0 0 50% 50%; }
 .companion-mouth.happy { height: 11%; background: var(--matte); }
-.companion-mouth.thinking { width: 5%; height: 5%; left: 47%; border-radius: 50%; border-top: 2px solid var(--matte); }
+.companion-mouth.thinking { width: 5%; height: 5%; left: 47%; border-radius: 50%; border-top: 1px solid var(--matte); }
 @keyframes companion-blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.08); } }
 .chat-markdown p { margin-bottom: .7em; }
 .chat-markdown ul, .chat-markdown ol { padding-left: 1.4em; margin-block: .6em; list-style: revert; }
