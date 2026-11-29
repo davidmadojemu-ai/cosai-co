@@ -406,6 +406,22 @@ footer.theme-dark {
   border: 1px solid color-mix(in oklab, var(--glacier) 40%, var(--paper));
   animation: bob 7s ease-in-out infinite;
 }
+.companion-listening {
+  animation: companion-listen-pulse 1.2s ease-in-out infinite;
+}
+.assistant-waveform-bar {
+  background: var(--glacier);
+  transform-origin: bottom;
+  animation: companion-wave .7s ease-in-out infinite alternate;
+}
+@keyframes companion-listen-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--glacier) 42%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--glacier) 0%, transparent); }
+}
+@keyframes companion-wave {
+  from { transform: scaleY(.35); opacity: .55; }
+  to { transform: scaleY(1); opacity: 1; }
+}
 .companion-shine { position: absolute; left: 17%; top: 13%; width: 23%; height: 12%; border-radius: 50%; transform: rotate(-30deg); background: var(--paper); opacity: .7; filter: blur(1px); }
 .companion-eye { width: 4px; height: 7px; border-radius: 50%; background: var(--matte); animation: companion-blink 6.8s infinite; }
 .companion-mouth { position: absolute; bottom: 24%; left: 44%; width: 12%; height: 7%; border: 1px solid var(--matte); border-top: 0; border-radius: 0 0 50% 50%; }
