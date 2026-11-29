@@ -24,7 +24,11 @@ export function SiteFooter() {
           </Link>
           <nav className="flex flex-wrap gap-x-6 gap-y-3 md:justify-center" aria-label="Footer">
             {FOOTER_LINKS.map((l) => (
-              <Link key={l.to} to={l.to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <Link
+                key={l.to}
+                to={l.to}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
                 {l.label}
               </Link>
             ))}
@@ -35,9 +39,13 @@ export function SiteFooter() {
                 <a
                   key={s.label}
                   href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
+                  target={s.icon === "email" ? undefined : "_blank"}
+                  rel={s.icon === "email" ? undefined : "noopener noreferrer"}
+                  aria-label={
+                    s.icon === "email"
+                      ? "Email creatorosaisupport@gmail.com"
+                      : `Visit ${s.label} profile`
+                  }
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-muted-foreground transition-colors hover:border-glacier hover:text-foreground"
                 >
                   <SocialIcon icon={s.icon} className="h-4 w-4" />
@@ -45,6 +53,7 @@ export function SiteFooter() {
               ) : (
                 <span
                   key={s.label}
+                  role="img"
                   title={`${s.label} — coming soon`}
                   aria-label={`${s.label} (coming soon)`}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-subtle"
@@ -58,8 +67,8 @@ export function SiteFooter() {
       </div>
       <div className="relative border-t border-hairline">
         <p className="container-page py-4 text-center text-xs text-subtle">
-          © {new Date().getFullYear()} CreatorOS AI. All product names and logos shown are trademarks of their
-          respective owners.
+          © {new Date().getFullYear()} CreatorOS AI. All product names and logos shown are
+          trademarks of their respective owners.
         </p>
       </div>
     </footer>
