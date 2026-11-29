@@ -65,8 +65,22 @@ function ContactPage() {
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-volt text-matte">
                   <Check className="h-7 w-7" strokeWidth={3} />
                 </span>
-                <p className="font-display text-2xl font-bold">Message sent.</p>
-                <p className="text-muted-foreground">Thanks — we'll reply to {form.email}.</p>
+                <p className="font-display text-2xl font-bold">Message received.</p>
+                {m.data.emailNotified ? (
+                  <p className="text-muted-foreground">Thanks — we'll reply to {form.email}.</p>
+                ) : (
+                  <p className="text-muted-foreground">
+                    Your message is saved, but the email alert could not be sent. Please contact us
+                    directly at{" "}
+                    <a
+                      href="mailto:creatorosaisupport@gmail.com"
+                      className="text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+                    >
+                      creatorosaisupport@gmail.com
+                    </a>
+                    .
+                  </p>
+                )}
               </motion.div>
             ) : (
               <motion.form key="f" onSubmit={onSubmit} noValidate className="space-y-5">

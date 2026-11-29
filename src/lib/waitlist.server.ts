@@ -75,3 +75,43 @@ export async function notifySignupFormSubmit(email: string, source: string): Pro
     return false;
   }
 }
+
+export async function notifyContactFormSubmit(data: {
+  name: string;
+  email: string;
+  message: string;
+}): Promise<boolean> {
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${SIGNUP_ALERT_EMAIL}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Origin: SITE_ORIGIN,
+        Referer: `${SITE_ORIGIN}/contact`,
+      },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        _replyto: data.email,
+        message: data.message,
+        _subject: `New COSAi contact message from ${data.name}`,
+        _template: "table",
+        _captcha: "false",
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const body = (await res.json().catch(() => null)) as {
+      success?: string | boolean;
+      message?: string;
+    } | null;
+    const ok = res.ok && (body?.success === true || body?.success === "true");
+    if (!ok) {
+      console.error("formsubmit contact alert not accepted", res.status, body?.message ?? "");
+    }
+    return ok;
+  } catch (e) {
+    console.error("formsubmit contact alert failed", e instanceof Error ? e.message : e);
+    return false;
+  }
+}
