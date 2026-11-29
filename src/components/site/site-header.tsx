@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { CosaiLogo } from "@/components/brand/logo";
 import { ThemeControl } from "./theme-control";
@@ -13,6 +13,8 @@ import { EASE } from "./reveal";
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
@@ -25,7 +27,41 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+
+    const panel = menuPanelRef.current;
+    const focusableElements = panel?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    const firstFocusable = focusableElements?.[0];
+    const lastFocusable = focusableElements?.[focusableElements.length - 1];
+    const previousOverflow = document.documentElement.style.overflow;
+
+    firstFocusable?.focus();
+    document.documentElement.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        menuTriggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !firstFocusable || !lastFocusable) return;
+      if (event.shiftKey && document.activeElement === firstFocusable) {
+        event.preventDefault();
+        lastFocusable.focus();
+      } else if (!event.shiftKey && document.activeElement === lastFocusable) {
+        event.preventDefault();
+        firstFocusable.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
   return (
@@ -34,7 +70,7 @@ export function SiteHeader() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-all duration-500",
           scrolled || open
-            ? "border-hairline bg-background/80 backdrop-blur-xl"
+            ? "border-hairline bg-background/95 backdrop-blur-xl"
             : "border-transparent bg-transparent",
         )}
       >
@@ -52,9 +88,9 @@ export function SiteHeader() {
               <Link
                 key={l.to}
                 to={l.to}
-                className="group relative rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="group relative inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 activeProps={{ className: "text-foreground" }}
-                activeOptions={{ exact: l.to === "/" }}
+                activeOptions={{ exact: true }}
               >
                 {l.label}
                 <span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-volt transition-transform duration-300 group-hover:scale-x-100" />
@@ -66,23 +102,25 @@ export function SiteHeader() {
             <ThemeControl />
             <Link
               to="/sign-in"
-              className="hidden rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+              className="hidden min-h-11 items-center rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
             >
               Sign In
             </Link>
-            <Button asChild variant="pill" size="pill" className="hidden h-10 sm:inline-flex">
+            <Button asChild variant="pill" size="pill" className="hidden sm:inline-flex">
               <Link to="/" hash="waitlist">
                 Join the waitlist
               </Link>
             </Button>
             <Button
+              ref={menuTriggerRef}
               variant="ghost"
               size="icon"
               type="button"
               onClick={() => setOpen((o) => !o)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-foreground lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-hairline text-foreground lg:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls={open ? "mobile-navigation" : undefined}
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </Button>
@@ -93,6 +131,11 @@ export function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={menuPanelRef}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             className="fixed inset-0 z-40 bg-background pt-20 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

@@ -7,7 +7,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 18,
   className,
   ...rest
 }: { children: ReactNode; delay?: number; y?: number; className?: string } & Omit<
@@ -19,7 +19,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      transition={{ duration: 0.55, ease: EASE, delay }}
       className={className}
       {...rest}
     >
@@ -29,7 +29,15 @@ export function Reveal({
 }
 
 /** Splits a headline into words that rise in sequence. */
-export function RevealWords({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+export function RevealWords({
+  text,
+  className,
+  delay = 0,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+}) {
   const words = text.split(" ");
   return (
     <span className={className}>

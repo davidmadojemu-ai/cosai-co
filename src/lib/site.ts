@@ -6,9 +6,8 @@
 export const LAUNCH_DATE: string | null = "2027-02-25T14:33:53Z";
 
 export const NAV_LINKS = [
-  { to: "/", label: "Home" },
   { to: "/features", label: "Features" },
-  { to: "/ecosystem", label: "Ecosystem" },
+  { to: "/how-it-works", label: "How it works" },
   { to: "/pricing", label: "Pricing" },
   { to: "/about", label: "About" },
 ] as const;
