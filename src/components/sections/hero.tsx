@@ -146,7 +146,7 @@ export function Hero() {
 
       <div className="container-page relative text-center">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
           className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface/70 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur"
@@ -158,7 +158,7 @@ export function Hero() {
         <h1 className="text-display mx-auto max-w-5xl text-[clamp(2.6rem,8vw,6.6rem)]">
           <motion.span
             className="block"
-            initial={{ opacity: 0, y: 40 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}
           >
@@ -166,7 +166,7 @@ export function Hero() {
           </motion.span>
           <motion.span
             className="block"
-            initial={{ opacity: 0, y: 40 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.18 }}
           >
@@ -176,7 +176,7 @@ export function Hero() {
         </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.32 }}
           className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
@@ -186,7 +186,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.44 }}
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
@@ -204,7 +204,7 @@ export function Hero() {
         </motion.div>
 
         <motion.p
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
           className="mt-6 text-sm text-muted-foreground"
