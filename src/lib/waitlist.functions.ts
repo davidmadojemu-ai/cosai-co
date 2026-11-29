@@ -70,5 +70,7 @@ export const sendContactMessage = createServerFn({ method: "POST" })
       console.error("submit_contact_message failed", error.message);
       throw new Error("We couldn't send your message. Please try again.");
     }
-    return { ok: true };
+    const { notifyContactFormSubmit } = await import("./waitlist.server");
+    const emailNotified = await notifyContactFormSubmit(data);
+    return { ok: true, emailNotified };
   });
