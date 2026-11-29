@@ -8,7 +8,7 @@ export const Route = createFileRoute("/admin")({
       { title: "Owner Console — COSAi" },
       {
         name: "description",
-        content: "Owner console access is not enabled in this preview.",
+        content: "Locked COSAi operations preview. Administrator authorization is not configured.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],
