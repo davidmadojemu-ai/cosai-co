@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { CommandCentreShell } from "@/components/admin/command-centre-shell";
 
 type Environment = "creator" | "owner";
 
@@ -87,6 +88,8 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
 };
 
 export function PrivateEnvironmentGate({ environment }: { environment: Environment }) {
+  if (environment === "owner") return <CommandCentreShell />;
+
   const content = ENVIRONMENTS[environment];
 
   return (
