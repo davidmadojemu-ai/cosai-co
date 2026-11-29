@@ -24,3 +24,5 @@ export const contactInputSchema = z.object({
     .min(10, { message: "Tell us a little more (10+ characters)" })
     .max(2000, { message: "Keep it under 2000 characters" }),
 });
+
+export type ContactInput = z.infer<typeof contactInputSchema>;
