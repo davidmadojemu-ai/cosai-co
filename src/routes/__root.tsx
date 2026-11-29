@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -89,7 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "CreatorOS AI — The AI Operating System for Creators" },
       {
         name: "description",
-        content: "Plan, script, voice, visualise, edit and export videos in one connected AI workspace for creators.",
+        content:
+          "Plan, script, voice, visualise, edit and export videos in one connected AI workspace for creators.",
       },
       { name: "author", content: "CreatorOS AI" },
       { name: "theme-color", content: "#7DD3FC" },
@@ -133,18 +135,22 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isPrivateEnvironment = ["/workspace", "/admin"].some(
+    (basePath) => pathname === basePath || pathname.startsWith(`${basePath}/`),
+  );
 
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-      <SmoothScroll />
-      <SiteHeader />
-      <main>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-      </main>
-      <SiteFooter />
-      <AiCompanion />
+        <SmoothScroll />
+        {!isPrivateEnvironment && <SiteHeader />}
+        <main className={isPrivateEnvironment ? "min-h-screen" : undefined}>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        {!isPrivateEnvironment && <SiteFooter />}
+        {!isPrivateEnvironment && <AiCompanion />}
       </ThemeProvider>
     </QueryClientProvider>
   );
