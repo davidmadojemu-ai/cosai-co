@@ -13,9 +13,30 @@ import { WorkspaceDemo } from "./workspace-demo";
 
 /** Floating interface chips around the hero window (illustrative UI, not live data). */
 const CHIPS = [
-  { pos: "left-[-2%] top-[14%] md:left-[-6%]", z: 90, delay: 0, icon: FileText, title: "Script ready", sub: "Hook · outline · draft" },
-  { pos: "right-[-2%] top-[6%] md:right-[-7%]", z: 120, delay: -2, icon: AudioLines, title: "Voiceover", sub: "Rendering take 2" },
-  { pos: "left-[4%] bottom-[8%] md:left-[-4%]", z: 70, delay: -3.5, icon: Sparkles, title: "Scenes generated", sub: "12 of 12" },
+  {
+    pos: "left-[-2%] top-[14%] md:left-[-6%]",
+    z: 90,
+    delay: 0,
+    icon: FileText,
+    title: "Script ready",
+    sub: "Hook · outline · draft",
+  },
+  {
+    pos: "right-[-2%] top-[6%] md:right-[-7%]",
+    z: 120,
+    delay: -2,
+    icon: AudioLines,
+    title: "Voiceover",
+    sub: "Rendering take 2",
+  },
+  {
+    pos: "left-[4%] bottom-[8%] md:left-[-4%]",
+    z: 70,
+    delay: -3.5,
+    icon: Sparkles,
+    title: "Scenes generated",
+    sub: "12 of 12",
+  },
 ] as const;
 
 function HeroStage() {
@@ -25,8 +46,14 @@ function HeroStage() {
   const scale = useTransform(scrollYProgress, [0.15, 0.5], [0.94, 1]);
 
   return (
-    <div ref={ref} className="relative mx-auto mt-16 max-w-5xl text-left [perspective:1800px] md:mt-20">
-      <div className="pointer-events-none absolute -inset-x-24 -top-24 bottom-0 glow-lilac opacity-80" aria-hidden="true" />
+    <div
+      ref={ref}
+      className="relative mx-auto mt-16 max-w-5xl text-left [perspective:1800px] md:mt-20"
+    >
+      <div
+        className="pointer-events-none absolute -inset-x-24 -top-24 bottom-0 glow-lilac opacity-80"
+        aria-hidden="true"
+      />
       <motion.div style={{ rotateX, scale }} className="preserve-3d relative origin-bottom">
         <WorkspaceDemo />
         {CHIPS.map((c, i) => (
@@ -35,7 +62,7 @@ function HeroStage() {
             initial={{ opacity: 0, y: 24, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, ease: EASE, delay: 1.1 + i * 0.15 }}
-            className={`absolute hidden sm:block ${c.pos}`}
+            className={`pointer-events-none absolute hidden sm:block ${c.pos}`}
             style={{ z: c.z }}
           >
             <div
@@ -58,13 +85,16 @@ function HeroStage() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 1.6 }}
-          className="absolute bottom-[14%] right-[-1%] hidden md:right-[-5%] md:block"
+          className="pointer-events-none absolute bottom-[14%] right-[-1%] hidden md:right-[-5%] md:block"
           style={{ z: 140 }}
         >
           <div className="flex items-center gap-2 rounded-full border border-hairline bg-surface/90 py-2 pl-2 pr-4 shadow-bubble backdrop-blur animate-bob [animation-delay:-1s]">
             <span className="flex -space-x-2">
               {(["youtube", "tiktok", "instagram"] as const).map((id) => (
-                <span key={id} className={`flex h-8 w-8 items-center justify-center rounded-full border border-hairline ${id === "tiktok" ? "theme-dark bg-background" : "bg-surface"}`}>
+                <span
+                  key={id}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border border-hairline ${id === "tiktok" ? "theme-dark bg-background" : "bg-surface"}`}
+                >
                   <SocialLogo id={id} className="h-4 w-4" />
                 </span>
               ))}
@@ -76,7 +106,7 @@ function HeroStage() {
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: EASE, delay: 1.8 }}
-          className="absolute -top-6 left-[38%] hidden lg:block"
+          className="pointer-events-none absolute -top-6 left-[38%] hidden lg:block"
           style={{ z: 160 }}
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline bg-surface shadow-bubble animate-bob [animation-delay:-4s]">
@@ -109,7 +139,10 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden pt-28 md:pt-36">
       <div className="pointer-events-none absolute inset-0 glow-hero" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[720px] grid-lines opacity-40 mask-fade-b" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[720px] grid-lines opacity-40 mask-fade-b"
+        aria-hidden="true"
+      />
 
       <div className="container-page relative text-center">
         <motion.div
@@ -119,7 +152,7 @@ export function Hero() {
           className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface/70 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur"
         >
           <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-orange" />
-          Early access · now open
+          Waitlist open · account access at launch
         </motion.div>
 
         <h1 className="text-display mx-auto max-w-5xl text-[clamp(2.6rem,8vw,6.6rem)]">
@@ -148,8 +181,8 @@ export function Hero() {
           transition={{ duration: 0.8, ease: EASE, delay: 0.32 }}
           className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
         >
-          Plan, create and grow your content business with scripts, voiceovers, visuals and finished videos — all in
-          one connected workspace.
+          COSAi is bringing scripts, voiceovers, visuals and video generation into one creator-first
+          workspace—so your next idea has a clear path from concept to content.
         </motion.p>
 
         <motion.div
@@ -159,8 +192,8 @@ export function Hero() {
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
-            <Link to="/sign-up">
-              Get Started <ArrowRight />
+            <Link to="/" hash="waitlist">
+              Join the waitlist <ArrowRight />
             </Link>
           </Button>
           <Button asChild variant="outline-pill" size="xl" className="w-full sm:w-auto">
@@ -183,16 +216,24 @@ export function Hero() {
               {count === 1 ? "creator" : "creators"} on the early-access list
             </>
           ) : (
-            <>Early access list now open</>
+            <>Join the waitlist for launch updates</>
           )}
         </motion.p>
 
         <HeroStage />
       </div>
 
-      <div className="relative mt-20 space-y-3 overflow-hidden mask-fade-x md:mt-24" aria-hidden="true">
+      <div
+        className="relative mt-20 space-y-3 overflow-hidden mask-fade-x md:mt-24"
+        aria-hidden="true"
+      >
         {[0, 1].map((row) => (
-          <div key={row} className={row ? "flex w-max animate-marquee-reverse gap-3" : "flex w-max animate-marquee gap-3"}>
+          <div
+            key={row}
+            className={
+              row ? "flex w-max animate-marquee-reverse gap-3" : "flex w-max animate-marquee gap-3"
+            }
+          >
             {[...FORMATS, ...FORMATS].map((f, i) => (
               <span
                 key={i}
