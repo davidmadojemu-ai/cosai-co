@@ -101,9 +101,7 @@ export function SiteHeader() {
           <div className="flex items-center justify-end gap-2">
             <ThemeControl />
             <Button asChild variant="pill" size="pill" className="hidden sm:inline-flex">
-              <Link to="/" hash="waitlist">
-                Join the waitlist
-              </Link>
+              <Link to="/sign-up">Join the waitlist</Link>
             </Button>
             <Button
               ref={menuTriggerRef}
@@ -163,7 +161,7 @@ export function SiteHeader() {
                 transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
               >
                 <Button asChild variant="hero" size="xl" className="w-full">
-                  <Link to="/" hash="waitlist" onClick={() => setOpen(false)}>
+                  <Link to="/sign-up" onClick={() => setOpen(false)}>
                     Join the waitlist
                   </Link>
                 </Button>
