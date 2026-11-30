@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { MotionConfig } from "motion/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -129,6 +130,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <Analytics />
         <Scripts />
       </body>
     </html>
