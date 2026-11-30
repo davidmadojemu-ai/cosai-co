@@ -100,12 +100,6 @@ export function SiteHeader() {
 
           <div className="flex items-center justify-end gap-2">
             <ThemeControl />
-            <Link
-              to="/sign-in"
-              className="hidden min-h-11 items-center rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-            >
-              Sign In
-            </Link>
             <Button asChild variant="pill" size="pill" className="hidden sm:inline-flex">
               <Link to="/" hash="waitlist">
                 Join the waitlist
@@ -144,7 +138,7 @@ export function SiteHeader() {
           >
             <div className="container-page flex h-full flex-col pb-10">
               <nav className="flex flex-col" aria-label="Mobile">
-                {[...NAV_LINKS, { to: "/sign-in", label: "Sign In" } as const].map((l, i) => (
+                {NAV_LINKS.map((l, i) => (
                   <motion.div
                     key={l.to}
                     initial={{ opacity: 0, y: 24 }}
