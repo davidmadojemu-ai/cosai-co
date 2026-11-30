@@ -134,7 +134,7 @@ const FORMATS = [
 ];
 
 export function Hero() {
-  const count = useWaitlistCount();
+  const { count, status } = useWaitlistCount();
 
   return (
     <section className="relative overflow-hidden pt-28 md:pt-36">
@@ -210,7 +210,7 @@ export function Hero() {
           className="mt-6 text-sm text-muted-foreground"
         >
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-orange align-middle" />
-          {count !== null ? (
+          {status === "ready" ? (
             <>
               <AnimatedNumber value={count} className="font-semibold text-foreground" />{" "}
               {count === 1 ? "creator" : "creators"} on the early-access list

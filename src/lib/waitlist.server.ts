@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import { supabase } from "@/integrations/supabase/client";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { contactMessages } from "./db.schema";
 import { db } from "./db.server";
 import type { ContactInput } from "./waitlist-schema";
@@ -62,11 +63,25 @@ export async function externalJoin(
 }
 
 export async function externalCount(client: SupabaseClient): Promise<number> {
-  const { count, error } = await client
-    .from(EXTERNAL_WAITLIST.table)
-    .select("*", { count: "exact", head: true });
-  if (error) throw new Error(`Waitlist count failed: ${error.message}`);
-  return count ?? 0;
+  const emails = new Set<string>();
+  const pageSize = 1_000;
+
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await client
+      .from(EXTERNAL_WAITLIST.table)
+      .select(EXTERNAL_WAITLIST.emailColumn)
+      .order(EXTERNAL_WAITLIST.emailColumn, { ascending: true })
+      .range(offset, offset + pageSize - 1);
+
+    if (error) throw new Error(`Waitlist count failed: ${error.message}`);
+
+    for (const row of data ?? []) {
+      const email = row[EXTERNAL_WAITLIST.emailColumn];
+      if (typeof email === "string" && email.trim()) emails.add(email.trim().toLowerCase());
+    }
+
+    if (!data || data.length < pageSize) return emails.size;
+  }
 }
 
 export async function joinWaitlistInSupabase(
@@ -88,9 +103,11 @@ export async function getWaitlistCountFromSupabase(): Promise<number> {
   const external = externalWaitlistClient();
   if (external) return externalCount(external);
 
-  const { data, error } = await supabase.rpc("waitlist_count");
+  const { count, error } = await supabaseAdmin
+    .from("waitlist_signups")
+    .select("id", { count: "exact", head: true });
   if (error) throw new Error(error.message);
-  return Number(data ?? 0);
+  return count ?? 0;
 }
 
 export async function createContactMessage(data: ContactInput) {

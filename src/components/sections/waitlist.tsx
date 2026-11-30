@@ -45,9 +45,12 @@ function GlowRing() {
 }
 
 export function Waitlist({ source = "home" }: { source?: string }) {
-  const count = useWaitlistCount();
+  const { count, status } = useWaitlistCount();
   return (
-    <section id="waitlist" className="relative overflow-hidden border-t border-hairline py-28 md:py-40">
+    <section
+      id="waitlist"
+      className="relative overflow-hidden border-t border-hairline py-28 md:py-40"
+    >
       <div className="container-page relative">
         <div className="relative mx-auto flex max-w-3xl flex-col items-center py-16 text-center md:py-24">
           <GlowRing />
@@ -58,23 +61,31 @@ export function Waitlist({ source = "home" }: { source?: string }) {
               <br /> to Experience COSAi.
             </h2>
             <p className="mt-5 max-w-md text-muted-foreground">
-              Your next chapter as a creator starts here. Join the waitlist and get ready to experience a more
-              connected way to create.
+              Your next chapter as a creator starts here. Join the waitlist and get ready to
+              experience a more connected way to create.
             </p>
           </Reveal>
           <div className="relative mt-10 flex w-full flex-col items-center">
             <p className="eyebrow mb-5">Launching in</p>
             <Countdown size="xl" />
           </div>
-          <Reveal delay={0.15} className="relative mt-10 flex items-center gap-2 text-sm text-muted-foreground">
-            <Users className="h-4 w-4" />
-            {count !== null ? (
+          <Reveal
+            delay={0.15}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="relative mt-10 flex min-h-5 items-center gap-2 text-sm text-muted-foreground"
+          >
+            <Users className="h-4 w-4" aria-hidden="true" />
+            {status === "ready" ? (
               <span>
                 <AnimatedNumber value={count} className="font-semibold text-foreground" />{" "}
                 {count === 1 ? "creator has" : "creators have"} already joined
               </span>
+            ) : status === "error" ? (
+              <span>Waitlist count temporarily unavailable</span>
             ) : (
-              <span>Early access list</span>
+              <span>Loading waitlist count…</span>
             )}
           </Reveal>
           <Reveal delay={0.2} className="relative mt-6 flex w-full justify-center">

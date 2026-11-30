@@ -1,9 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { rpcMock } = vi.hoisted(() => ({ rpcMock: vi.fn() }));
+const { rpcMock, adminFromMock, adminSelectMock } = vi.hoisted(() => ({
+  rpcMock: vi.fn(),
+  adminFromMock: vi.fn(),
+  adminSelectMock: vi.fn(),
+}));
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { rpc: rpcMock },
+}));
+
+vi.mock("@/integrations/supabase/client.server", () => ({
+  supabaseAdmin: { from: adminFromMock },
 }));
 
 vi.mock("./db.server", () => ({
@@ -20,6 +28,9 @@ import {
 describe("public Supabase waitlist access", () => {
   beforeEach(() => {
     rpcMock.mockReset();
+    adminFromMock.mockReset();
+    adminSelectMock.mockReset();
+    adminFromMock.mockReturnValue({ select: adminSelectMock });
   });
 
   it("adds new signups through the existing join_waitlist RPC", async () => {
@@ -46,20 +57,27 @@ describe("public Supabase waitlist access", () => {
     );
   });
 
-  it("reads the waitlist count from the existing RPC", async () => {
-    rpcMock.mockResolvedValue({ data: 42, error: null });
+  it("reads only the exact waitlist count through the server-only Supabase client", async () => {
+    adminSelectMock.mockResolvedValue({ count: 42, error: null });
 
     await expect(getWaitlistCountFromSupabase()).resolves.toBe(42);
-    expect(rpcMock).toHaveBeenCalledWith("waitlist_count");
+    expect(adminFromMock).toHaveBeenCalledWith("waitlist_signups");
+    expect(adminSelectMock).toHaveBeenCalledWith("id", { count: "exact", head: true });
+  });
+
+  it("does not expose zero when the waitlist count query fails", async () => {
+    adminSelectMock.mockResolvedValue({ count: null, error: { message: "permission denied" } });
+
+    await expect(getWaitlistCountFromSupabase()).rejects.toThrow("permission denied");
   });
 
   it("does not issue a signup mutation while reading the count", async () => {
-    rpcMock.mockResolvedValue({ data: 0, error: null });
+    adminSelectMock.mockResolvedValue({ count: 0, error: null });
 
     await getWaitlistCountFromSupabase();
 
-    expect(rpcMock).toHaveBeenCalledTimes(1);
-    expect(rpcMock).toHaveBeenCalledWith("waitlist_count");
+    expect(adminFromMock).toHaveBeenCalledTimes(1);
+    expect(rpcMock).not.toHaveBeenCalled();
   });
 
   it("uses the prior duplicate-check and insert path for the external waitlist", async () => {
@@ -79,12 +97,28 @@ describe("public Supabase waitlist access", () => {
     expect(query.insert).toHaveBeenCalledWith({ email: "person@example.com", full_name: "" });
   });
 
-  it("counts external waitlist records without selecting their contents", async () => {
-    const select = vi.fn().mockResolvedValue({ count: 9, error: null });
-    const client = { from: vi.fn(() => ({ select })) };
+  it("counts unique external email addresses without exposing them to the browser", async () => {
+    const query = {
+      select: vi.fn(),
+      order: vi.fn(),
+      range: vi.fn().mockResolvedValue({
+        data: [
+          { email: "person@example.com" },
+          { email: "PERSON@example.com" },
+          { email: "another@example.com" },
+          { email: "   " },
+        ],
+        error: null,
+      }),
+    };
+    query.select.mockReturnValue(query);
+    query.order.mockReturnValue(query);
+    const client = { from: vi.fn(() => query) };
 
-    await expect(externalCount(client as never)).resolves.toBe(9);
+    await expect(externalCount(client as never)).resolves.toBe(2);
     expect(client.from).toHaveBeenCalledWith("waitlist");
-    expect(select).toHaveBeenCalledWith("*", { count: "exact", head: true });
+    expect(query.select).toHaveBeenCalledWith("email");
+    expect(query.order).toHaveBeenCalledWith("email", { ascending: true });
+    expect(query.range).toHaveBeenCalledWith(0, 999);
   });
 });
