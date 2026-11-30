@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { LockKeyhole } from "lucide-react";
 
 import { CosaiLogo, CosaiMark } from "@/components/brand/logo";
 import { SOCIAL_LINKS } from "@/lib/site";
@@ -72,6 +73,16 @@ export function SiteFooter() {
           © {new Date().getFullYear()} CreatorOS AI. All product names and logos shown are
           trademarks of their respective owners.
         </p>
+        <div className="container-page flex justify-center pb-1">
+          <Link
+            to="/sign-in"
+            aria-label="Administrator access"
+            title="Administrator access"
+            className="inline-flex size-11 items-center justify-center rounded-full text-subtle opacity-60 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <LockKeyhole aria-hidden="true" className="size-3.5" />
+          </Link>
+        </div>
       </div>
     </footer>
   );

@@ -585,13 +585,13 @@ function OwnerAccessPanel() {
           </Badge>
           <CardTitle className="mt-3 font-display text-2xl">Owner access required</CardTitle>
           <CardDescription>
-            Sign in with the verified owner email. No waitlist or contact records were loaded for
-            this account.
+            This account is not authorized for the owner area. No waitlist or contact records were
+            loaded.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 sm:flex-row">
           <Button asChild className="w-full sm:w-auto">
-            <Link to="/sign-in">Continue to owner sign-in</Link>
+            <Link to="/">Return to COSAi</Link>
           </Button>
           <Button
             variant="outline"

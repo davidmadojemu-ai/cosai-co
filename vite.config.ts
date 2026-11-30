@@ -10,18 +10,18 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
 
-// Keep the Clerk secret out of Vite's public environment prefixes; only the server middleware
-// reads this development-only define.
+// Clerk reads the development secret inside its server-only middleware handler. Keep it in the
+// Vite process environment rather than defining it in code that can enter the client bundle.
 const mode = process.env["NODE_ENV"] ?? "development";
 const environment = loadEnv(mode, process.cwd(), "");
 const developmentClerkSecret = mode === "development" ? environment["CLERK_SECRET_KEY"] : undefined;
+if (developmentClerkSecret && !process.env["CLERK_SECRET_KEY"]) {
+  process.env["CLERK_SECRET_KEY"] = developmentClerkSecret;
+}
 
 export default defineConfig({
   vite: {
     envPrefix: ["VITE_", "NEXT_PUBLIC_"],
-    ...(developmentClerkSecret
-      ? { define: { "import.meta.env.CLERK_SECRET_KEY": JSON.stringify(developmentClerkSecret) } }
-      : {}),
     server: {
       allowedHosts: ["sb-1mynhw7adets.vercel.run"],
     },
