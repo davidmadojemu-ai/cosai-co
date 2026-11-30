@@ -92,6 +92,6 @@ Every user-owned row should carry an owner or organization key. Enforce tenant s
 - Contact-message data preflight is still required before adding any length constraints.
 - The dormant legacy owner-data server functions use a Clerk verification guard, while the active `/admin` prototype uses the separate COSAi password session. The old `CommandCentreShell` is not referenced by the active route, but it should not be reconnected without consolidating those authentication boundaries.
 
-## 10. Recommended Task 4 of 6
+## 10. Task 3 handoff (updated by the Task 4 decision)
 
-**Resolve database ownership and migration authority, then prepare an approval-gated remediation.** First confirm the waitlist system of record and inspect Supabase’s deployed RLS through an already-authorized read-only path. Then agree on a separate runtime/migration role design and an additive reconciliation sequence. Keep execution paused until the owner explicitly approves the database and role changes.
+The original Task 3 recommendation was to resolve database ownership and migration authority before remediation. The Task 4 decision is now documented in [`DATABASE_ARCHITECTURE_DECISION.md`](./DATABASE_ARCHITECTURE_DECISION.md): it recommends a deliberately separated boundary, with Supabase owning one waitlist dataset and Neon owning contact/core application data. The exact Supabase project/table, live Supabase policies/grants, and migration authority remain blocked on owner approval and authorized read-only inspection. This handoff is not authorization to execute DDL or change credentials; see the decision report for the recommended Task 5 of 6.
