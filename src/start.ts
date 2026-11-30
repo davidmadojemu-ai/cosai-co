@@ -23,27 +23,54 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
-const clerkEnvironment = import.meta.env as ImportMetaEnv & {
-  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: string;
-};
-const clerkPublishableKey = clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
-const clerkSecretKey = import.meta.env.SSR ? process.env["CLERK_SECRET_KEY"] : undefined;
+type AppRequestContext = { bindings?: unknown };
 
-if (import.meta.env.SSR && (!clerkPublishableKey || !clerkSecretKey)) {
-  throw new Error(
-    `Clerk server credentials are not configured (publishable key present: ${Boolean(clerkPublishableKey)}, server key present: ${Boolean(clerkSecretKey)}).`,
-  );
+declare module "@tanstack/router-core" {
+  interface Register {
+    server: { requestContext: AppRequestContext };
+  }
 }
 
-const authenticationMiddleware =
-  import.meta.env.SSR && clerkPublishableKey && clerkSecretKey
-    ? clerkMiddleware({
+declare module "@tanstack/react-router" {
+  interface Register {
+    server: { requestContext: AppRequestContext };
+  }
+}
+
+const clerkEnvironment = import.meta.env as ImportMetaEnv & {
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?: string;
+};
+const clerkPublishableKey = clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+function getClerkSecretKey(context: AppRequestContext | undefined): string | undefined {
+  const bindings = context?.bindings;
+  if (bindings && typeof bindings === "object") {
+    const bindingSecret = (bindings as Record<string, unknown>)["CLERK_SECRET_KEY"];
+    if (typeof bindingSecret === "string" && bindingSecret.length > 0) return bindingSecret;
+  }
+
+  return typeof process !== "undefined" ? process.env["CLERK_SECRET_KEY"] : undefined;
+}
+
+const authenticationMiddleware = import.meta.env.SSR
+  ? createMiddleware().server(async (options) => {
+      const clerkSecretKey = getClerkSecretKey(options.context);
+      if (!clerkPublishableKey || !clerkSecretKey) {
+        throw new Error(
+          `Clerk server credentials are not configured (publishable key present: ${Boolean(clerkPublishableKey)}, server key present: ${Boolean(clerkSecretKey)}).`,
+        );
+      }
+
+      const clerkServerMiddleware = clerkMiddleware({
         publishableKey: clerkPublishableKey,
         secretKey: clerkSecretKey,
         signInUrl: "/sign-in",
         signUpUrl: "/sign-up",
-      })
-    : undefined;
+      }).options.server;
+      if (!clerkServerMiddleware) throw new Error("Clerk server middleware is unavailable.");
+      return clerkServerMiddleware(options);
+    })
+  : undefined;
 
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],

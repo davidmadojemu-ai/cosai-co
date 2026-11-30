@@ -1,28 +1,96 @@
-import { sql } from "drizzle-orm";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import { contactMessages, waitlistSignups } from "./db.schema";
+import { supabase } from "@/integrations/supabase/client";
+import { contactMessages } from "./db.schema";
 import { db } from "./db.server";
 import type { ContactInput } from "./waitlist-schema";
 
-export async function joinWaitlistInNeon(
+export const EXTERNAL_WAITLIST = {
+  table: "waitlist",
+  emailColumn: "email",
+  nameColumn: "full_name",
+} as const;
+
+let externalClient: SupabaseClient | null | undefined;
+
+export function externalWaitlistClient(): SupabaseClient | null {
+  if (externalClient !== undefined) return externalClient;
+
+  const url = process.env["EXTERNAL_SUPABASE_URL"]?.trim().replace(/\/+$/, "");
+  const key = process.env["EXTERNAL_SUPABASE_SERVICE_ROLE_KEY"]?.trim();
+  if (!url || !key) return (externalClient = null);
+
+  externalClient = createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
+    global: {
+      fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) {
+          headers.delete("Authorization");
+        }
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      },
+    },
+  });
+  return externalClient;
+}
+
+function escapeLike(value: string) {
+  return value.replace(/[\\%_]/g, (character) => `\\${character}`);
+}
+
+export async function externalJoin(
+  client: SupabaseClient,
   email: string,
-  source: string,
 ): Promise<"joined" | "exists"> {
-  const existing = await db
-    .select({ id: waitlistSignups.id })
-    .from(waitlistSignups)
-    .where(sql`lower(${waitlistSignups.email}) = ${email}`)
+  const { table, emailColumn, nameColumn } = EXTERNAL_WAITLIST;
+  const existing = await client
+    .from(table)
+    .select(emailColumn)
+    .ilike(emailColumn, escapeLike(email))
     .limit(1);
+  if (existing.error) throw new Error(`Waitlist lookup failed: ${existing.error.message}`);
+  if (existing.data?.length) return "exists";
 
-  if (existing.length > 0) return "exists";
-
-  await db.insert(waitlistSignups).values({ email, fullName: "", source });
+  const inserted = await client.from(table).insert({ [emailColumn]: email, [nameColumn]: "" });
+  if (inserted.error) {
+    if (inserted.error.code === "23505") return "exists";
+    throw new Error(`Waitlist insert failed: ${inserted.error.message}`);
+  }
   return "joined";
 }
 
-export async function getWaitlistCountFromNeon() {
-  const [result] = await db.select({ count: sql<number>`count(*)` }).from(waitlistSignups);
-  return Number(result?.count ?? 0);
+export async function externalCount(client: SupabaseClient): Promise<number> {
+  const { count, error } = await client
+    .from(EXTERNAL_WAITLIST.table)
+    .select("*", { count: "exact", head: true });
+  if (error) throw new Error(`Waitlist count failed: ${error.message}`);
+  return count ?? 0;
+}
+
+export async function joinWaitlistInSupabase(
+  email: string,
+  source: string,
+): Promise<"joined" | "exists"> {
+  const external = externalWaitlistClient();
+  if (external) return externalJoin(external, email);
+
+  const { data, error } = await supabase.rpc("join_waitlist", {
+    _email: email,
+    _source: source,
+  });
+  if (error) throw new Error(error.message);
+  return data === "exists" ? "exists" : "joined";
+}
+
+export async function getWaitlistCountFromSupabase(): Promise<number> {
+  const external = externalWaitlistClient();
+  if (external) return externalCount(external);
+
+  const { data, error } = await supabase.rpc("waitlist_count");
+  if (error) throw new Error(error.message);
+  return Number(data ?? 0);
 }
 
 export async function createContactMessage(data: ContactInput) {

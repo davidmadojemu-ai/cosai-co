@@ -22,9 +22,6 @@ if (developmentClerkSecret && !process.env["CLERK_SECRET_KEY"]) {
 export default defineConfig({
   vite: {
     envPrefix: ["VITE_", "NEXT_PUBLIC_"],
-    server: {
-      allowedHosts: ["sb-1mynhw7adets.vercel.run"],
-    },
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
