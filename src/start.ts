@@ -27,14 +27,29 @@ const clerkEnvironment = import.meta.env as ImportMetaEnv & {
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: string;
 };
 const clerkPublishableKey = clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+const clerkSecretKey = import.meta.env.SSR ? process.env["CLERK_SECRET_KEY"] : undefined;
 
-const authenticationMiddleware = clerkMiddleware({
-  publishableKey: clerkPublishableKey,
-  signInUrl: "/sign-in",
-  signUpUrl: "/sign-up",
-});
+if (import.meta.env.SSR && (!clerkPublishableKey || !clerkSecretKey)) {
+  throw new Error(
+    `Clerk server credentials are not configured (publishable key present: ${Boolean(clerkPublishableKey)}, server key present: ${Boolean(clerkSecretKey)}).`,
+  );
+}
+
+const authenticationMiddleware =
+  import.meta.env.SSR && clerkPublishableKey && clerkSecretKey
+    ? clerkMiddleware({
+        publishableKey: clerkPublishableKey,
+        secretKey: clerkSecretKey,
+        signInUrl: "/sign-in",
+        signUpUrl: "/sign-up",
+      })
+    : undefined;
 
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware, authenticationMiddleware],
+  requestMiddleware: [
+    errorMiddleware,
+    csrfMiddleware,
+    ...(authenticationMiddleware ? [authenticationMiddleware] : []),
+  ],
 }));
