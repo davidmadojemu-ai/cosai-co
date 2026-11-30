@@ -17,11 +17,8 @@ export async function getVerifiedOwnerSession() {
     if (!verifiedOwnerEmail) return null;
 
     return { userId, email: verifiedOwnerEmail.emailAddress };
-  } catch (error) {
-    console.error(
-      "Owner email verification failed",
-      error instanceof Error ? error.message : error,
-    );
+  } catch {
+    console.error("Owner email verification failed");
     throw new Error("Owner verification is temporarily unavailable.");
   }
 }

@@ -152,11 +152,10 @@ export async function notifySignupFormSubmit(email: string, source: string): Pro
     } | null;
     const succeeded = response.ok && (body?.success === true || body?.success === "true");
 
-    if (!succeeded)
-      console.error("FormSubmit alert not accepted", response.status, body?.message ?? "");
+    if (!succeeded) console.error("FormSubmit alert not accepted", response.status);
     return succeeded;
-  } catch (error) {
-    console.error("FormSubmit alert failed", error instanceof Error ? error.message : error);
+  } catch {
+    console.error("FormSubmit alert failed");
     return false;
   }
 }
@@ -191,12 +190,9 @@ export async function notifyContactFormSubmit(data: {
       message?: string;
     } | null;
     const ok = res.ok && (body?.success === true || body?.success === "true");
-    if (!ok) {
-      console.error("formsubmit contact alert not accepted", res.status, body?.message ?? "");
-    }
+    if (!ok) console.error("formsubmit contact alert not accepted", res.status);
     return ok;
-  } catch (e) {
-    console.error("formsubmit contact alert failed", e instanceof Error ? e.message : e);
+  } catch {
     return false;
   }
 }

@@ -38,7 +38,7 @@ export const askCompanion = createServerFn({ method: "POST" })
       return { text };
     } catch (error) {
       if (error instanceof GatewayError) {
-        console.error("Companion request failed", error.code, error.ids);
+        console.error("Companion request failed");
       }
       throw new Error("The companion couldn't respond right now. Please try again later.");
     }

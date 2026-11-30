@@ -12,11 +12,8 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       const status = await joinWaitlistInSupabase(data.email, data.source);
       if (status === "joined") await notifySignupFormSubmit(data.email, data.source);
       return { status };
-    } catch (error) {
-      console.error(
-        "Supabase waitlist insert failed",
-        error instanceof Error ? error.message : error,
-      );
+    } catch {
+      console.error("Supabase waitlist insert failed");
       throw new Error("We couldn't add you right now. Please try again.");
     }
   });
@@ -26,8 +23,8 @@ export const getWaitlistCount = createServerFn({ method: "GET" }).handler(async 
 
   try {
     return { count: await getWaitlistCountFromSupabase() };
-  } catch (error) {
-    console.error("Supabase waitlist count failed", error instanceof Error ? error.message : error);
+  } catch {
+    console.error("Supabase waitlist count failed");
     throw new Error("Count unavailable");
   }
 });
@@ -45,8 +42,8 @@ export const sendContactMessage = createServerFn({ method: "POST" })
 
     try {
       await createContactMessage(data);
-    } catch (error) {
-      console.error("Neon contact insert failed", error instanceof Error ? error.message : error);
+    } catch {
+      console.error("Neon contact insert failed");
       throw new Error("We couldn't send your message. Please try again.");
     }
     const emailNotified = await notifyContactFormSubmit(data);
