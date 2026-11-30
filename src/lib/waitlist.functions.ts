@@ -6,25 +6,28 @@ import { contactInputSchema, waitlistInputSchema, type WaitlistResult } from "./
 export const joinWaitlist = createServerFn({ method: "POST" })
   .validator((data: unknown) => waitlistInputSchema.parse(data))
   .handler(async ({ data }): Promise<WaitlistResult> => {
-    const { joinWaitlistInNeon, notifySignupFormSubmit } = await import("./waitlist.server");
+    const { joinWaitlistInSupabase, notifySignupFormSubmit } = await import("./waitlist.server");
 
     try {
-      const status = await joinWaitlistInNeon(data.email, data.source);
+      const status = await joinWaitlistInSupabase(data.email, data.source);
       if (status === "joined") await notifySignupFormSubmit(data.email, data.source);
       return { status };
     } catch (error) {
-      console.error("Neon waitlist insert failed", error instanceof Error ? error.message : error);
+      console.error(
+        "Supabase waitlist insert failed",
+        error instanceof Error ? error.message : error,
+      );
       throw new Error("We couldn't add you right now. Please try again.");
     }
   });
 
 export const getWaitlistCount = createServerFn({ method: "GET" }).handler(async () => {
-  const { getWaitlistCountFromNeon } = await import("./waitlist.server");
+  const { getWaitlistCountFromSupabase } = await import("./waitlist.server");
 
   try {
-    return { count: await getWaitlistCountFromNeon() };
+    return { count: await getWaitlistCountFromSupabase() };
   } catch (error) {
-    console.error("Neon waitlist count failed", error instanceof Error ? error.message : error);
+    console.error("Supabase waitlist count failed", error instanceof Error ? error.message : error);
     throw new Error("Count unavailable");
   }
 });
