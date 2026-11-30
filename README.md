@@ -21,6 +21,7 @@ Use ONLY these seven official brand colours throughout the website:
 - Lilac Mist: #C4B5FD
 
 STRICT COLOUR RULES:
+
 - Do not introduce additional colours.
 - Do not use white, grey, purple or blue shades outside the official palette.
 - Do not use generic AI gradients.
@@ -36,6 +37,7 @@ The overall identity should feel creative, energetic, futuristic and premium.
 Recreate Shkeffy's sophisticated presentation style.
 
 Prioritise:
+
 - Large, bold typography.
 - Generous spacing.
 - Clean, structured layouts.
@@ -53,6 +55,7 @@ The website should feel like a serious technology company, not a template-based 
 Create a clean, premium navigation bar.
 
 Include:
+
 - COSAi logo.
 - Features.
 - Creator Tools.
@@ -77,6 +80,7 @@ Supporting text:
 "From ideas and scripts to voiceovers, visuals and finished videos. Everything creators need to plan, create and grow, connected in one intelligent workspace."
 
 Include:
+
 - Join the Waitlist CTA.
 - Explore CreatorOS AI CTA.
 - An impressive animated product demonstration.
@@ -92,6 +96,7 @@ Create an impressive product presentation inspired by Shkeffy's visual storytell
 Showcase the CreatorOS AI workspace with realistic interface previews.
 
 Include:
+
 - AI Script Studio.
 - AI Voice Studio.
 - AI Visual Studio.
@@ -328,3 +333,14 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## COSAi account and owner access
+
+Public COSAi accounts use email and password through Clerk. Enable both email-address and password sign-in in the connected Clerk instance; the public app does not offer Google sign-in. Email codes are used to verify a new email address, recover a password, or complete an account's configured MFA.
+
+The private `/admin` command centre uses a separate server-only owner password, independent of Clerk. Configure these values in the Vercel project environment or Lovable secrets for each environment where owner access is needed:
+
+- `COSAI_ADMIN_PASSWORD` — owner password, at least 12 characters.
+- `COSAI_ADMIN_SESSION_SECRET` — random signing secret, at least 32 characters.
+
+Never commit either value. If either value is missing or too short, owner sign-in fails closed. The command centre's operational records and controls are simulated and stored only in the current browser; they are not connected to customer, waitlist, payment, AI, or provider systems.

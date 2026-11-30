@@ -1,0 +1,75 @@
+import { beforeEach, describe, expect, it } from "vitest";
+
+import {
+  ADMIN_LOGIN_WINDOW_MS,
+  ADMIN_SESSION_TTL_SECONDS,
+  clearAdminLoginFailures,
+  createAdminSessionToken,
+  getAdminSecrets,
+  loginThrottleSeconds,
+  passwordMatches,
+  recordFailedAdminLogin,
+  resetAdminLoginFailuresForTests,
+  serializeAdminSessionCookie,
+  serializeClearedAdminSessionCookie,
+  verifyAdminSessionToken,
+} from "./admin-auth.server";
+
+const secrets = {
+  password: "long-test-password-for-cosai",
+  sessionSecret: "0123456789abcdef0123456789abcdef",
+};
+
+describe("server-only admin authentication", () => {
+  beforeEach(() => resetAdminLoginFailuresForTests());
+
+  it("accepts secrets only when both values meet minimum lengths", () => {
+    expect(
+      getAdminSecrets({
+        bindings: {
+          COSAI_ADMIN_PASSWORD: secrets.password,
+          COSAI_ADMIN_SESSION_SECRET: secrets.sessionSecret,
+        },
+      }),
+    ).toEqual(secrets);
+    expect(getAdminSecrets({ env: { COSAI_ADMIN_PASSWORD: "short" } })).toBeNull();
+  });
+
+  it("matches the configured password without accepting a different candidate", async () => {
+    await expect(passwordMatches(secrets.password, secrets)).resolves.toBe(true);
+    await expect(passwordMatches("incorrect-password", secrets)).resolves.toBe(false);
+  });
+
+  it("accepts a valid signed session and rejects tampered and expired tokens", async () => {
+    const now = 1_000_000;
+    const token = await createAdminSessionToken(secrets, now, "abcdefghijklmnop");
+
+    await expect(verifyAdminSessionToken(token, secrets, now + 1)).resolves.toBe(true);
+    await expect(verifyAdminSessionToken(`${token}x`, secrets, now + 1)).resolves.toBe(false);
+    await expect(
+      verifyAdminSessionToken(token, secrets, now + ADMIN_SESSION_TTL_SECONDS * 1000),
+    ).resolves.toBe(false);
+  });
+
+  it("throttles after five failed owner sign-in attempts and clears successful attempts", () => {
+    const key = "test-client";
+    const now = 10_000;
+
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      expect(recordFailedAdminLogin(key, now)).toBe(0);
+    }
+    expect(recordFailedAdminLogin(key, now)).toBe(ADMIN_LOGIN_WINDOW_MS / 1000);
+    expect(loginThrottleSeconds(key, now + 5_000)).toBe(ADMIN_LOGIN_WINDOW_MS / 1000 - 5);
+
+    clearAdminLoginFailures(key);
+    expect(loginThrottleSeconds(key, now + 5_000)).toBe(0);
+  });
+
+  it("sets and clears a secure, HttpOnly, same-site session cookie", () => {
+    const cookie = serializeAdminSessionCookie("signed-token");
+    expect(cookie).toContain("HttpOnly");
+    expect(cookie).toContain("Secure");
+    expect(cookie).toContain("SameSite=Strict");
+    expect(serializeClearedAdminSessionCookie()).toContain("Max-Age=0");
+  });
+});

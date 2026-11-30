@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { CommandCentreShell } from "@/components/admin/command-centre-shell";
+import { AdminCommandCentre } from "@/components/admin/admin-command-centre";
 
 type Environment = "creator" | "owner";
 
@@ -26,7 +26,7 @@ type EnvironmentContent = {
   accessDescription: string;
   statuses: EnvironmentStatus[];
   primaryLabel: string;
-  primaryTo: "/" | "/sign-up";
+  primaryTo: "/" | "/sign-up" | "/account/sign-up";
   isOwner: boolean;
 };
 
@@ -35,15 +35,15 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
     label: "Creator workspace",
     title: "Your workspace isn’t open yet.",
     description:
-      "The private creator environment is being prepared. Sign-in remains unavailable, so no projects, credits, or generated content are loaded here.",
-    accessTitle: "Workspace access is off",
+      "Create a COSAi account now, while the creator environment is being prepared. Projects, credits, and generated content are not available in this preview yet.",
+    accessTitle: "Workspace content is not enabled yet",
     accessDescription:
-      "This is a setup-status screen, not an authenticated dashboard. No private data or creator tools are available in this preview.",
+      "Clerk sign-in and sign-up are available for public accounts. This preview does not yet load project data or creator tools.",
     statuses: [
       {
         label: "Authentication",
-        description: "No session or account flow",
-        value: "Not configured",
+        description: "Clerk manages account identity and sessions",
+        value: "Configured",
       },
       {
         label: "Workspace data",
@@ -52,12 +52,12 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
       },
       {
         label: "Public registration",
-        description: "Waitlist remains the only signup path",
-        value: "Closed",
+        description: "Enable email and password in Clerk settings",
+        value: "Dashboard setup",
       },
     ],
-    primaryLabel: "Join the waitlist",
-    primaryTo: "/sign-up",
+    primaryLabel: "Create an account",
+    primaryTo: "/account/sign-up",
     isOwner: false,
   },
   owner: {
@@ -88,7 +88,14 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
 };
 
 export function PrivateEnvironmentGate({ environment }: { environment: Environment }) {
-  if (environment === "owner") return <CommandCentreShell />;
+  if (environment === "owner") {
+    return (
+      <AdminCommandCentre
+        section="overview"
+        onNavigate={(section) => window.location.assign(`/admin?section=${section}`)}
+      />
+    );
+  }
 
   const content = ENVIRONMENTS[environment];
 
@@ -133,8 +140,13 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild variant="hero" size="lg">
-                <Link to={content.primaryTo}>{content.primaryLabel}</Link>
+                <a href={content.primaryTo}>{content.primaryLabel}</a>
               </Button>
+              {!content.isOwner && (
+                <Button asChild variant="outline-pill" size="lg">
+                  <a href="/account/sign-in">Already have an account? Sign in</a>
+                </Button>
+              )}
               {content.isOwner && (
                 <Button asChild variant="outline-pill" size="lg">
                   <Link to="/">

@@ -1,9 +1,20 @@
-import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
-import { BackSide, BufferGeometry, Float32BufferAttribute } from "three";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Stars } from "@react-three/drei";
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  BackSide,
+  BufferGeometry,
+  CatmullRomCurve3,
+  Float32BufferAttribute,
+  Mesh,
+  SRGBColorSpace,
+  TextureLoader,
+  Vector3,
+} from "three";
+import { Canvas, useFrame, useLoader } from "@react-three/fiber";
+import { Line, OrbitControls, Stars } from "@react-three/drei";
 
-function toSpherePoint(latitude: number, longitude: number, radius: number) {
+type Point3 = [number, number, number];
+
+function toSpherePoint(latitude: number, longitude: number, radius: number): Point3 {
   const polar = ((90 - latitude) * Math.PI) / 180;
   const azimuth = (longitude * Math.PI) / 180;
 
@@ -46,24 +57,159 @@ function createGraticule() {
   return geometry;
 }
 
-function GlobeSphere() {
+const REGIONS = [
+  {
+    id: "north-america",
+    label: "North America",
+    shortLabel: "N. America",
+    count: 142,
+    latitude: 37.77,
+    longitude: -122.42,
+  },
+  {
+    id: "europe",
+    label: "Europe",
+    shortLabel: "Europe",
+    count: 96,
+    latitude: 51.51,
+    longitude: -0.12,
+  },
+  {
+    id: "africa",
+    label: "West Africa",
+    shortLabel: "Africa",
+    count: 48,
+    latitude: 6.52,
+    longitude: 3.38,
+  },
+  {
+    id: "asia-pacific",
+    label: "Asia Pacific",
+    shortLabel: "Asia Pacific",
+    count: 78,
+    latitude: 1.35,
+    longitude: 103.82,
+  },
+] as const;
+
+type RegionId = (typeof REGIONS)[number]["id"];
+
+const CONNECTIONS: readonly [RegionId, RegionId][] = [
+  ["north-america", "europe"],
+  ["europe", "africa"],
+  ["europe", "asia-pacific"],
+];
+
+function createConnectionCurve(from: RegionId, to: RegionId) {
+  const startRegion = REGIONS.find((region) => region.id === from)!;
+  const endRegion = REGIONS.find((region) => region.id === to)!;
+  const start = new Vector3(...toSpherePoint(startRegion.latitude, startRegion.longitude, 1.015));
+  const end = new Vector3(...toSpherePoint(endRegion.latitude, endRegion.longitude, 1.015));
+  const control = start.clone().add(end).normalize().multiplyScalar(1.23);
+  return new CatmullRomCurve3([start, control, end]);
+}
+
+function TravelParticle({
+  curve,
+  phase,
+  reducedMotion,
+}: {
+  curve: CatmullRomCurve3;
+  phase: number;
+  reducedMotion: boolean;
+}) {
+  const meshRef = useRef<Mesh>(null);
+
+  useFrame(({ clock }) => {
+    if (!meshRef.current) return;
+    const progress = reducedMotion ? phase : (clock.elapsedTime * 0.06 + phase) % 1;
+    meshRef.current.position.copy(curve.getPoint(progress));
+  });
+
+  return (
+    <mesh ref={meshRef}>
+      <sphereGeometry args={[0.012, 8, 8]} />
+      <meshBasicMaterial color="#F6A66C" toneMapped={false} />
+    </mesh>
+  );
+}
+
+function GlobeSphere({
+  selectedRegion,
+  onRegionSelect,
+  reducedMotion,
+}: {
+  selectedRegion: RegionId;
+  onRegionSelect: (regionId: RegionId) => void;
+  reducedMotion: boolean;
+}) {
   const graticule = useMemo(createGraticule, []);
+  const texture = useLoader(TextureLoader, "/admin-ops-globe-texture.png");
+  texture.colorSpace = SRGBColorSpace;
+  const arcs = useMemo(
+    () =>
+      CONNECTIONS.map(([from, to], index) => ({
+        id: `${from}-${to}`,
+        curve: createConnectionCurve(from, to),
+        phase: index / CONNECTIONS.length,
+      })),
+    [],
+  );
 
   return (
     <group>
       <mesh>
-        <sphereGeometry args={[1, 72, 48]} />
+        <sphereGeometry args={[1, 96, 64]} />
         <meshStandardMaterial
-          color="#173146"
-          emissive="#07131d"
-          emissiveIntensity={0.55}
-          roughness={0.82}
-          metalness={0.12}
+          map={texture}
+          emissiveMap={texture}
+          emissive="#406477"
+          emissiveIntensity={0.24}
+          roughness={0.88}
+          metalness={0.08}
         />
       </mesh>
       <lineSegments geometry={graticule}>
-        <lineBasicMaterial color="#7DD3FC" transparent opacity={0.18} depthWrite={false} />
+        <lineBasicMaterial color="#7DD3FC" transparent opacity={0.15} depthWrite={false} />
       </lineSegments>
+      {arcs.map(({ id, curve, phase }) => (
+        <group key={id}>
+          <Line
+            points={curve.getPoints(48)}
+            color="#7DD3FC"
+            lineWidth={1.1}
+            transparent
+            opacity={0.42}
+          />
+          <TravelParticle curve={curve} phase={phase} reducedMotion={reducedMotion} />
+        </group>
+      ))}
+      {REGIONS.map((region) => {
+        const position = toSpherePoint(region.latitude, region.longitude, 1.03);
+        const active = selectedRegion === region.id;
+        return (
+          <group key={region.id} position={position}>
+            <mesh
+              onClick={(event) => {
+                event.stopPropagation();
+                onRegionSelect(region.id);
+              }}
+            >
+              <sphereGeometry args={[active ? 0.033 : 0.023, 16, 16]} />
+              <meshBasicMaterial color={active ? "#F6A66C" : "#7DD3FC"} toneMapped={false} />
+            </mesh>
+            <mesh scale={active ? 2.5 : 1.9}>
+              <sphereGeometry args={[0.025, 12, 12]} />
+              <meshBasicMaterial
+                color={active ? "#F6A66C" : "#7DD3FC"}
+                transparent
+                opacity={0.16}
+                depthWrite={false}
+              />
+            </mesh>
+          </group>
+        );
+      })}
       <mesh scale={1.075}>
         <sphereGeometry args={[1, 48, 32]} />
         <meshBasicMaterial
@@ -122,6 +268,8 @@ function GlobeFallback() {
 export default function ActivityGlobe() {
   const [reducedMotion, setReducedMotion] = useState(true);
   const [webglAvailable, setWebglAvailable] = useState(false);
+  const [selectedRegion, setSelectedRegion] = useState<RegionId>("north-america");
+  const region = REGIONS.find((item) => item.id === selectedRegion) ?? REGIONS[0];
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -136,49 +284,77 @@ export default function ActivityGlobe() {
   return (
     <div
       className="absolute inset-0"
-      role="img"
-      aria-label={
-        webglAvailable
-          ? "Illustrative interactive 3D globe. No user locations, regional counts, or activity markers are shown."
-          : "Static decorative globe preview. 3D rendering is unavailable, and no user locations or activity markers are shown."
-      }
+      role="group"
+      aria-label="Illustrative interactive 3D globe with simulated regional activity"
     >
-      {webglAvailable ? (
-        <GlobeCanvasBoundary>
-          <Canvas
-            dpr={[1, 1.35]}
-            camera={{ position: [0, 0, 3.25], fov: 44 }}
-            fallback={<GlobeFallback />}
-            gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
-          >
-            <ambientLight intensity={0.6} />
-            <directionalLight position={[-3, 2, 4]} intensity={1.25} color="#D8F3FF" />
-            <pointLight position={[2, -2, -1]} intensity={0.55} color="#7DD3FC" />
-            <GlobeSphere />
-            <Stars
-              radius={7}
-              depth={16}
-              count={90}
-              factor={1.1}
-              saturation={0}
-              fade
-              speed={reducedMotion ? 0 : 0.12}
-            />
-            <OrbitControls
-              enablePan={false}
-              enableZoom
-              minDistance={2.3}
-              maxDistance={4.6}
-              autoRotate={!reducedMotion}
-              autoRotateSpeed={0.22}
-              rotateSpeed={0.55}
-              zoomSpeed={0.6}
-            />
-          </Canvas>
-        </GlobeCanvasBoundary>
-      ) : (
-        <GlobeFallback />
-      )}
+      <div className="absolute inset-0" aria-hidden="true">
+        {webglAvailable ? (
+          <GlobeCanvasBoundary>
+            <Canvas
+              aria-hidden="true"
+              dpr={[1, 1.35]}
+              camera={{ position: [0, 0, 3.25], fov: 44 }}
+              fallback={<GlobeFallback />}
+              gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+            >
+              <ambientLight intensity={0.6} />
+              <directionalLight position={[-3, 2, 4]} intensity={1.25} color="#D8F3FF" />
+              <pointLight position={[2, -2, -1]} intensity={0.55} color="#7DD3FC" />
+              <GlobeSphere
+                selectedRegion={selectedRegion}
+                onRegionSelect={setSelectedRegion}
+                reducedMotion={reducedMotion}
+              />
+              <Stars
+                radius={7}
+                depth={16}
+                count={90}
+                factor={1.1}
+                saturation={0}
+                fade
+                speed={reducedMotion ? 0 : 0.12}
+              />
+              <OrbitControls
+                enablePan={false}
+                enableZoom
+                minDistance={2.3}
+                maxDistance={4.6}
+                autoRotate={!reducedMotion}
+                autoRotateSpeed={0.22}
+                rotateSpeed={0.55}
+                zoomSpeed={0.6}
+              />
+            </Canvas>
+          </GlobeCanvasBoundary>
+        ) : (
+          <GlobeFallback />
+        )}
+      </div>
+      <div className="absolute inset-x-3 bottom-3 flex flex-col gap-2 sm:inset-x-4 sm:bottom-4">
+        <p
+          aria-live="polite"
+          className="w-fit rounded-lg border border-border/70 bg-background/85 px-3 py-1.5 text-[11px] text-foreground backdrop-blur"
+        >
+          {region.label} · {region.count} simulated creators
+        </p>
+        <div
+          role="group"
+          aria-label="Choose simulated region"
+          className="flex gap-1 overflow-x-auto pb-0.5"
+        >
+          {REGIONS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={selectedRegion === item.id}
+              onClick={() => setSelectedRegion(item.id)}
+              className={`shrink-0 rounded-md border px-2 py-1 text-[10px] backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedRegion === item.id ? "border-signal/50 bg-signal/15 text-foreground" : "border-border/70 bg-background/80 text-muted-foreground hover:text-foreground"}`}
+            >
+              {item.shortLabel}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

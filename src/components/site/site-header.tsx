@@ -1,3 +1,4 @@
+import { Show, UserButton } from "@clerk/tanstack-react-start";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -100,6 +101,19 @@ export function SiteHeader() {
 
           <div className="flex items-center justify-end gap-2">
             <ThemeControl />
+            <Show when="signed-out">
+              <a
+                href="/account/sign-in"
+                className="hidden min-h-11 items-center rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+              >
+                Sign in
+              </a>
+            </Show>
+            <Show when="signed-in">
+              <div className="hidden sm:block">
+                <UserButton />
+              </div>
+            </Show>
             <Button asChild variant="pill" size="pill" className="hidden sm:inline-flex">
               <Link to="/sign-up">Join the waitlist</Link>
             </Button>
@@ -155,11 +169,31 @@ export function SiteHeader() {
                 ))}
               </nav>
               <motion.div
-                className="mt-auto"
+                className="mt-auto flex flex-col gap-3"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
               >
+                <Show when="signed-out">
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button asChild variant="outline-pill" size="lg" className="w-full">
+                      <a href="/account/sign-in" onClick={() => setOpen(false)}>
+                        Sign in
+                      </a>
+                    </Button>
+                    <Button asChild variant="hero" size="lg" className="w-full">
+                      <a href="/account/sign-up" onClick={() => setOpen(false)}>
+                        Create account
+                      </a>
+                    </Button>
+                  </div>
+                </Show>
+                <Show when="signed-in">
+                  <div className="flex items-center justify-between rounded-2xl border border-hairline bg-surface px-4 py-3">
+                    <span className="text-sm font-medium text-foreground">Your COSAi account</span>
+                    <UserButton />
+                  </div>
+                </Show>
                 <Button asChild variant="hero" size="xl" className="w-full">
                   <Link to="/sign-up" onClick={() => setOpen(false)}>
                     Join the waitlist

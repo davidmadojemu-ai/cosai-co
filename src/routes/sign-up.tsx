@@ -9,12 +9,12 @@ export const Route = createFileRoute("/sign-up")({
       {
         name: "description",
         content:
-          "Public account registration opens at launch. Join the COSAi waitlist for updates.",
+          "Join the COSAi waitlist for launch updates, or create a public account to get started.",
       },
       { property: "og:title", content: "Join the CreatorOS AI waitlist" },
       {
         property: "og:description",
-        content: "Accounts open at launch — join the early-access waitlist.",
+        content: "Join the waitlist for updates or create a COSAi account now.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -29,7 +29,18 @@ function SignUpPage() {
     <AuthShell
       source="sign-up"
       title="Join the COSAi waitlist."
-      intro="Public account registration remains closed until launch is enabled. Join the waitlist for launch updates."
+      intro="Join the waitlist for launch updates, or create your COSAi account now."
+      accountLink={
+        <>
+          Ready to create an account?{" "}
+          <a
+            href="/account/sign-up"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            Sign up with COSAi
+          </a>
+        </>
+      }
     />
   );
 }

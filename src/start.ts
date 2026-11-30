@@ -64,8 +64,8 @@ const authenticationMiddleware = import.meta.env.SSR
       const clerkServerMiddleware = clerkMiddleware({
         publishableKey: clerkPublishableKey,
         secretKey: clerkSecretKey,
-        signInUrl: "/sign-in",
-        signUpUrl: "/sign-up",
+        signInUrl: "/account/sign-in",
+        signUpUrl: "/account/sign-up",
       }).options.server;
       if (!clerkServerMiddleware) throw new Error("Clerk server middleware is unavailable.");
       return clerkServerMiddleware(options);

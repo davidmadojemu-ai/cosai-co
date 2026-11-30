@@ -1,14 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { CommandCentreShell } from "@/components/admin/command-centre-shell";
+import { AdminCommandCentre } from "@/components/admin/admin-command-centre";
+import { ADMIN_SECTIONS, type AdminSectionId } from "@/lib/admin-prototype";
 
 export const Route = createFileRoute("/admin")({
+  validateSearch: (search: Record<string, unknown>): { section: AdminSectionId } => ({
+    section: ADMIN_SECTIONS.includes(search["section"] as AdminSectionId)
+      ? (search["section"] as AdminSectionId)
+      : "overview",
+  }),
   head: () => ({
     meta: [
-      { title: "Owner Console — COSAi" },
+      { title: "COSAi Command Centre" },
       {
         name: "description",
-        content: "Verified owner console for COSAi waitlist and contact records.",
+        content: "Private COSAi operations prototype with simulated records and controls.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],
@@ -17,5 +23,15 @@ export const Route = createFileRoute("/admin")({
 });
 
 function OwnerConsolePage() {
-  return <CommandCentreShell />;
+  const { section } = Route.useSearch();
+  const navigate = Route.useNavigate();
+
+  return (
+    <AdminCommandCentre
+      section={section}
+      onNavigate={(nextSection) => {
+        void navigate({ search: (previous) => ({ ...previous, section: nextSection }) });
+      }}
+    />
+  );
 }

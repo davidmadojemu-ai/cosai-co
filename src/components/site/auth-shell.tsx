@@ -41,7 +41,8 @@ function TiltCard({ children }: { children: ReactNode }) {
   const sry = useSpring(ry, { stiffness: 120, damping: 18 });
   const shine = useTransform(
     sry,
-    (v) => `radial-gradient(600px circle at ${50 + v * 6}% 0%, color-mix(in oklab, var(--glacier) 22%, transparent), transparent 60%)`,
+    (v) =>
+      `radial-gradient(600px circle at ${50 + v * 6}% 0%, color-mix(in oklab, var(--glacier) 22%, transparent), transparent 60%)`,
   );
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -76,11 +77,18 @@ const item = {
   show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: EASE } },
 };
 
-/**
- * Animated split-screen shell for /sign-in and /sign-up. Accounts open at launch, so the form is the
- * real waitlist; focusing or submitting it drives the 3D scene.
- */
-export function AuthShell({ title, intro, source }: { title: string; intro: ReactNode; source: string }) {
+/** Animated split-screen waitlist shell; focusing or submitting the form animates the 3D scene. */
+export function AuthShell({
+  title,
+  intro,
+  source,
+  accountLink,
+}: {
+  title: string;
+  intro: ReactNode;
+  source: string;
+  accountLink?: ReactNode;
+}) {
   const [mode, setMode] = useState<SceneMode>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -103,7 +111,10 @@ export function AuthShell({ title, intro, source }: { title: string; intro: Reac
             <div className="hidden h-full w-full lg:block">
               <CreativeUniverse mode={mode} />
             </div>
-            <Sphere colour="volt" className="pointer-events-none absolute -bottom-6 -left-6 h-20 w-20 animate-bob opacity-80" />
+            <Sphere
+              colour="volt"
+              className="pointer-events-none absolute -bottom-6 -left-6 h-20 w-20 animate-bob opacity-80"
+            />
           </motion.div>
 
           <motion.div
@@ -117,12 +128,19 @@ export function AuthShell({ title, intro, source }: { title: string; intro: Reac
                 <motion.span
                   className="inline-flex"
                   animate={mode === "idle" ? { y: [0, -4, 0] } : { y: 0, scale: 1.08 }}
-                  transition={mode === "idle" ? { duration: 4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.4 }}
+                  transition={
+                    mode === "idle"
+                      ? { duration: 4, repeat: Infinity, ease: "easeInOut" }
+                      : { duration: 0.4 }
+                  }
                 >
                   <CosaiMark className="h-10 text-foreground" />
                 </motion.span>
               </motion.div>
-              <motion.h1 variants={item} className="mt-8 font-display text-4xl font-extrabold tracking-tight">
+              <motion.h1
+                variants={item}
+                className="mt-8 font-display text-4xl font-extrabold tracking-tight"
+              >
                 {title}
               </motion.h1>
               <motion.p variants={item} className="mt-4 text-muted-foreground">
@@ -140,6 +158,9 @@ export function AuthShell({ title, intro, source }: { title: string; intro: Reac
                 }}
               >
                 <WaitlistForm source={source} className="mx-auto" />
+                {accountLink && (
+                  <p className="mt-5 text-center text-sm text-muted-foreground">{accountLink}</p>
+                )}
               </motion.div>
             </TiltCard>
           </motion.div>
