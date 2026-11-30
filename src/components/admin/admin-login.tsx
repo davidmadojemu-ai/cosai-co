@@ -3,6 +3,7 @@ import { ArrowUpRight, Eye, EyeOff, KeyRound, LoaderCircle, ShieldCheck } from "
 
 import { CosaiLogo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
+import type { AdminSetupIssue } from "@/lib/admin-auth.server";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
@@ -13,11 +14,23 @@ export type AdminLoginResult = {
   retryAfterSeconds?: number;
 };
 
+const SETUP_ISSUE_MESSAGES: Record<AdminSetupIssue, string> = {
+  "admin-password-missing":
+    "COSAI_ADMIN_PASSWORD is missing. Add it in Settings → Vars (at least 12 characters).",
+  "admin-password-too-short": "COSAI_ADMIN_PASSWORD must be at least 12 characters long.",
+  "admin-session-secret-missing":
+    "COSAI_ADMIN_SESSION_SECRET is missing. Add a randomly generated value of at least 32 characters in Settings → Vars.",
+  "admin-session-secret-too-short":
+    "COSAI_ADMIN_SESSION_SECRET is too short. Replace it with a randomly generated value of at least 32 characters in Settings → Vars.",
+};
+
 export function AdminLogin({
   setupRequired,
+  setupIssues,
   onLogin,
 }: {
   setupRequired: boolean;
+  setupIssues?: readonly AdminSetupIssue[];
   onLogin: (credentials: { email: string; password: string }) => Promise<AdminLoginResult>;
 }) {
   const [password, setPassword] = useState("");
@@ -92,10 +105,19 @@ export function AdminLogin({
               >
                 <p className="font-semibold text-signal">Secure access is not configured</p>
                 <p className="mt-1 text-muted-foreground">
-                  Set the server-only COSAi admin password and session secret in your project
-                  environment before signing in. The dashboard stays locked until both are
-                  configured.
+                  Open project <strong>Settings → Vars</strong> and correct the item below. Secret
+                  values are never shown here or sent to chat.
                 </p>
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+                  {setupIssues?.length ? (
+                    setupIssues.map((issue) => <li key={issue}>{SETUP_ISSUE_MESSAGES[issue]}</li>)
+                  ) : (
+                    <li>
+                      Set COSAI_ADMIN_PASSWORD (12+ characters) and COSAI_ADMIN_SESSION_SECRET
+                      (random, 32+ characters).
+                    </li>
+                  )}
+                </ul>
               </div>
             ) : (
               <form onSubmit={submit} className="flex flex-col gap-4">

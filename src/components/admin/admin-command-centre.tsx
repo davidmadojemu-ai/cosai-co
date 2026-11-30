@@ -139,7 +139,11 @@ export function AdminCommandCentre({
 
   if (!isAuthorized) {
     return (
-      <AdminLogin setupRequired={session.data?.setupRequired === true} onLogin={handleLogin} />
+      <AdminLogin
+        setupRequired={session.data?.setupRequired === true}
+        setupIssues={session.data?.setupIssues ?? []}
+        onLogin={handleLogin}
+      />
     );
   }
 

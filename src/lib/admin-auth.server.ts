@@ -9,6 +9,12 @@ export type AdminSecrets = {
   sessionSecret: string;
 };
 
+export type AdminSetupIssue =
+  | "admin-password-missing"
+  | "admin-password-too-short"
+  | "admin-session-secret-missing"
+  | "admin-session-secret-too-short";
+
 type RuntimeEnvironment = Record<string, unknown> & {
   bindings?: unknown;
   env?: unknown;
@@ -40,12 +46,25 @@ function readRuntimeValue(context: unknown, name: string): string | undefined {
   return candidates.find((value): value is string => typeof value === "string" && value.length > 0);
 }
 
-export function getAdminSecrets(context: unknown): AdminSecrets | null {
+export function readAdminConfiguration(context: unknown) {
   const password = readRuntimeValue(context, "COSAI_ADMIN_PASSWORD");
   const sessionSecret = readRuntimeValue(context, "COSAI_ADMIN_SESSION_SECRET");
+  const issues: AdminSetupIssue[] = [];
 
-  if (!password || password.length < 12 || !sessionSecret || sessionSecret.length < 32) return null;
-  return { password, sessionSecret };
+  if (!password) issues.push("admin-password-missing");
+  else if (password.length < 12) issues.push("admin-password-too-short");
+
+  if (!sessionSecret) issues.push("admin-session-secret-missing");
+  else if (sessionSecret.length < 32) issues.push("admin-session-secret-too-short");
+
+  return {
+    secrets: issues.length === 0 && password && sessionSecret ? { password, sessionSecret } : null,
+    issues,
+  };
+}
+
+export function getAdminSecrets(context: unknown): AdminSecrets | null {
+  return readAdminConfiguration(context).secrets;
 }
 
 async function createHmacKey(secret: string) {
