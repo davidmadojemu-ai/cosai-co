@@ -7,6 +7,8 @@ import { SocialIcon } from "./social-icons";
 const FOOTER_LINKS = [
   { to: "/about", label: "About" },
   { to: "/features", label: "Features" },
+  { to: "/how-it-works", label: "How it works" },
+  { to: "/ecosystem", label: "Ecosystem" },
   { to: "/creator-tools", label: "Creator Tools" },
   { to: "/pricing", label: "Pricing" },
   { to: "/contact", label: "Contact" },
@@ -27,7 +29,7 @@ export function SiteFooter() {
               <Link
                 key={l.to}
                 to={l.to}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {l.label}
               </Link>
@@ -46,7 +48,7 @@ export function SiteFooter() {
                       ? "Email creatorosaisupport@gmail.com"
                       : `Visit ${s.label} profile`
                   }
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-muted-foreground transition-colors hover:border-glacier hover:text-foreground"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-hairline text-muted-foreground transition-colors hover:border-glacier hover:text-foreground"
                 >
                   <SocialIcon icon={s.icon} className="h-4 w-4" />
                 </a>

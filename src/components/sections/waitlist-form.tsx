@@ -8,7 +8,13 @@ import { cn } from "@/lib/utils";
 import { joinWaitlist, waitlistCountQuery } from "@/lib/waitlist.functions";
 import { emailSchema } from "@/lib/waitlist-schema";
 
-export function WaitlistForm({ source = "website", className }: { source?: string; className?: string }) {
+export function WaitlistForm({
+  source = "website",
+  className,
+}: {
+  source?: string;
+  className?: string;
+}) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const join = useServerFn(joinWaitlist);
@@ -60,7 +66,7 @@ export function WaitlistForm({ source = "website", className }: { source?: strin
             </p>
             <p className="text-sm text-muted-foreground">
               {done.status === "joined"
-                ? "We'll email you as soon as early access opens."
+                ? "Next, watch your inbox. We'll email you when early access opens."
                 : "No need to sign up again — we'll be in touch when early access opens."}
             </p>
           </motion.div>
@@ -70,6 +76,7 @@ export function WaitlistForm({ source = "website", className }: { source?: strin
             exit={{ opacity: 0, y: -10 }}
             onSubmit={onSubmit}
             noValidate
+            aria-busy={mutation.isPending}
             className="w-full"
           >
             <div
@@ -103,11 +110,15 @@ export function WaitlistForm({ source = "website", className }: { source?: strin
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-orange px-6 font-semibold text-matte transition-colors hover:bg-signal disabled:opacity-70"
               >
                 {mutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                Join Waitlist
+                {mutation.isPending ? "Joining…" : "Join Waitlist"}
                 {!mutation.isPending && <ArrowRight className="h-4 w-4" />}
               </button>
             </div>
-            <p id={`wl-${source}-err`} className="mt-3 min-h-5 text-center text-sm text-orange" aria-live="polite">
+            <p
+              id={`wl-${source}-err`}
+              className="mt-3 min-h-5 text-center text-sm text-orange"
+              aria-live="polite"
+            >
               {error}
             </p>
           </motion.form>

@@ -1,4 +1,5 @@
 import { ClerkProvider } from "@clerk/tanstack-react-start";
+import { MotionConfig } from "motion/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -153,14 +154,23 @@ function RootComponent() {
     >
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <SmoothScroll />
-          {!isPrivateEnvironment && <SiteHeader />}
-          <main className={isPrivateEnvironment ? "min-h-screen" : undefined}>
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-          </main>
-          {!isPrivateEnvironment && <SiteFooter />}
-          {!isPrivateEnvironment && <AiCompanion />}
+          <MotionConfig reducedMotion="user">
+            <a className="skip-link" href="#main-content">
+              Skip to content
+            </a>
+            <SmoothScroll />
+            {!isPrivateEnvironment && <SiteHeader />}
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className={isPrivateEnvironment ? "min-h-screen" : undefined}
+            >
+              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+              <Outlet />
+            </main>
+            {!isPrivateEnvironment && <SiteFooter />}
+            {!isPrivateEnvironment && <AiCompanion />}
+          </MotionConfig>
         </ThemeProvider>
       </QueryClientProvider>
     </ClerkProvider>
