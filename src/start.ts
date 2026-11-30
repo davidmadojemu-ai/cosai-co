@@ -56,9 +56,9 @@ const authenticationMiddleware = import.meta.env.SSR
   ? createMiddleware().server(async (options) => {
       const clerkSecretKey = getClerkSecretKey(options.context);
       if (!clerkPublishableKey || !clerkSecretKey) {
-        throw new Error(
-          `Clerk server credentials are not configured (publishable key present: ${Boolean(clerkPublishableKey)}, server key present: ${Boolean(clerkSecretKey)}).`,
-        );
+        // Public pages should remain available in previews without server auth secrets.
+        // Owner server functions still fail closed through their verified-session checks.
+        return options.next();
       }
 
       const clerkServerMiddleware = clerkMiddleware({
