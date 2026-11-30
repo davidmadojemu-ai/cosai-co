@@ -241,8 +241,8 @@ export function OwnerSignInForm() {
 
       {!secondFactor && (
         <p className="mt-5 text-xs leading-5 text-muted-foreground">
-          Public account registration is disabled. If the owner account has not been provisioned,
-          complete setup in the connected Clerk account before signing in.
+          This page is reserved for the verified owner account. Public COSAi accounts use a separate
+          sign-in page.
         </p>
       )}
 

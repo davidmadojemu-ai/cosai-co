@@ -28,8 +28,12 @@ function SignInPage() {
             <OwnerSignInForm />
           </div>
           <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">
-            Private access is re-checked on the server against the verified owner email. Public
-            account registration remains closed.
+            Owner access is re-checked on the server. Public COSAi accounts use a separate sign-in
+            page.{" "}
+            <a href="/account/sign-in" className="underline underline-offset-4">
+              Sign in here
+            </a>
+            .
           </p>
         </div>
       </div>

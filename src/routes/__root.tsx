@@ -130,7 +130,6 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <Analytics />
         <Scripts />
       </body>
     </html>
@@ -148,33 +147,40 @@ function RootComponent() {
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: string;
   };
 
+  const page = (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <MotionConfig reducedMotion="user">
+          <a className="skip-link" href="#main-content">
+            Skip to content
+          </a>
+          <SmoothScroll />
+          {!isPrivateEnvironment && <SiteHeader />}
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className={isPrivateEnvironment ? "min-h-screen" : undefined}
+          >
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          {!isPrivateEnvironment && <SiteFooter />}
+          {!isPrivateEnvironment && <AiCompanion />}
+          {!isPrivateEnvironment && <Analytics />}
+        </MotionConfig>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+
+  if (isPrivateEnvironment) return page;
+
   return (
     <ClerkProvider
       publishableKey={clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
-      signInUrl="/sign-in"
-      signUpUrl="/sign-up"
+      signInUrl="/account/sign-in"
+      signUpUrl="/account/sign-up"
     >
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <MotionConfig reducedMotion="user">
-            <a className="skip-link" href="#main-content">
-              Skip to content
-            </a>
-            <SmoothScroll />
-            {!isPrivateEnvironment && <SiteHeader />}
-            <main
-              id="main-content"
-              tabIndex={-1}
-              className={isPrivateEnvironment ? "min-h-screen" : undefined}
-            >
-              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-              <Outlet />
-            </main>
-            {!isPrivateEnvironment && <SiteFooter />}
-            {!isPrivateEnvironment && <AiCompanion />}
-          </MotionConfig>
-        </ThemeProvider>
-      </QueryClientProvider>
+      {page}
     </ClerkProvider>
   );
 }

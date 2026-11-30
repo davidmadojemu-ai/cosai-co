@@ -23,6 +23,8 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
+import { Route as AccountSignInSplatRouteImport } from './routes/account.sign-in.$'
+import { Route as AccountSignUpSplatRouteImport } from './routes/account.sign-up.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +96,16 @@ const WorkspaceRoute = WorkspaceRouteImport.update({
   path: '/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountSignInSplatRoute = AccountSignInSplatRouteImport.update({
+  id: '/account/sign-in/$',
+  path: '/account/sign-in/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountSignUpSplatRoute = AccountSignUpSplatRouteImport.update({
+  id: '/account/sign-up/$',
+  path: '/account/sign-up/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +122,8 @@ export interface FileRoutesByFullPath {
   '/sign-up': typeof SignUpRoute
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
+  '/account/sign-in/$': typeof AccountSignInSplatRoute
+  '/account/sign-up/$': typeof AccountSignUpSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +140,8 @@ export interface FileRoutesByTo {
   '/sign-up': typeof SignUpRoute
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
+  '/account/sign-in/$': typeof AccountSignInSplatRoute
+  '/account/sign-up/$': typeof AccountSignUpSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +159,8 @@ export interface FileRoutesById {
   '/sign-up': typeof SignUpRoute
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
+  '/account/sign-in/$': typeof AccountSignInSplatRoute
+  '/account/sign-up/$': typeof AccountSignUpSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +179,8 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/terms'
     | '/workspace'
+    | '/account/sign-in/$'
+    | '/account/sign-up/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +197,8 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/terms'
     | '/workspace'
+    | '/account/sign-in/$'
+    | '/account/sign-up/$'
   id:
     | '__root__'
     | '/'
@@ -193,6 +215,8 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/terms'
     | '/workspace'
+    | '/account/sign-in/$'
+    | '/account/sign-up/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +234,8 @@ export interface RootRouteChildren {
   SignUpRoute: typeof SignUpRoute
   TermsRoute: typeof TermsRoute
   WorkspaceRoute: typeof WorkspaceRoute
+  AccountSignInSplatRoute: typeof AccountSignInSplatRoute
+  AccountSignUpSplatRoute: typeof AccountSignUpSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -312,6 +338,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/sign-in/$': {
+      id: '/account/sign-in/$'
+      path: '/account/sign-in/$'
+      fullPath: '/account/sign-in/$'
+      preLoaderRoute: typeof AccountSignInSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/sign-up/$': {
+      id: '/account/sign-up/$'
+      path: '/account/sign-up/$'
+      fullPath: '/account/sign-up/$'
+      preLoaderRoute: typeof AccountSignUpSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -330,6 +370,8 @@ const rootRouteChildren: RootRouteChildren = {
   SignUpRoute: SignUpRoute,
   TermsRoute: TermsRoute,
   WorkspaceRoute: WorkspaceRoute,
+  AccountSignInSplatRoute: AccountSignInSplatRoute,
+  AccountSignUpSplatRoute: AccountSignUpSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
