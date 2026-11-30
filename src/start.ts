@@ -25,22 +25,11 @@ const csrfMiddleware = createCsrfMiddleware({
 
 const clerkEnvironment = import.meta.env as ImportMetaEnv & {
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: string;
-  CLERK_SECRET_KEY?: string;
 };
 const clerkPublishableKey = clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
-const clerkSecretKey =
-  (import.meta.env as ImportMetaEnv & { CLERK_SECRET_KEY?: string }).CLERK_SECRET_KEY ??
-  process.env["CLERK_SECRET_KEY"];
-
-if (!clerkPublishableKey || !clerkSecretKey) {
-  throw new Error(
-    `Clerk server credentials are not configured (publishable key present: ${Boolean(clerkPublishableKey)}, server key present: ${Boolean(clerkSecretKey)}).`,
-  );
-}
 
 const authenticationMiddleware = clerkMiddleware({
   publishableKey: clerkPublishableKey,
-  secretKey: clerkSecretKey,
   signInUrl: "/sign-in",
   signUpUrl: "/sign-up",
 });
