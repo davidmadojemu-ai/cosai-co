@@ -341,6 +341,6 @@ Public COSAi accounts use email and password through Clerk. Enable both email-ad
 The private `/admin` command centre uses a separate server-only owner password, independent of Clerk. Configure these values in the Vercel project environment or Lovable secrets for each environment where owner access is needed:
 
 - `COSAI_ADMIN_PASSWORD` — owner password, at least 12 characters.
-- `COSAI_ADMIN_SESSION_SECRET` — random signing secret, at least 32 characters.
+- `COSAI_ADMIN_SESSION_SECRET` — a cryptographically random signing secret, at least 32 characters. Generate it with a trusted password manager or secrets manager; do not reuse an account password.
 
-Never commit either value. If either value is missing or too short, owner sign-in fails closed. The command centre's operational records and controls are simulated and stored only in the current browser; they are not connected to customer, waitlist, payment, AI, or provider systems.
+Set both values in the project’s **Settings → Vars** for each environment where owner access is needed. Never commit either value or send it in chat. Replacing the session secret invalidates all existing admin sessions. If either value is missing or too short, owner sign-in fails closed. The command centre's operational records and controls are simulated and stored only in the current browser; they are not connected to customer, waitlist, payment, AI, or provider systems.

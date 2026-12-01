@@ -6,6 +6,7 @@ import {
   clearAdminLoginFailures,
   createAdminSessionToken,
   getAdminSecrets,
+  readAdminConfiguration,
   loginThrottleSeconds,
   passwordMatches,
   recordFailedAdminLogin,
@@ -33,6 +34,25 @@ describe("server-only admin authentication", () => {
       }),
     ).toEqual(secrets);
     expect(getAdminSecrets({ env: { COSAI_ADMIN_PASSWORD: "short" } })).toBeNull();
+  });
+
+  it("reports missing and undersized values without returning secret contents", () => {
+    expect(
+      readAdminConfiguration({
+        bindings: {
+          COSAI_ADMIN_PASSWORD: "short",
+          COSAI_ADMIN_SESSION_SECRET: "short-session-secret",
+        },
+      }),
+    ).toEqual({
+      secrets: null,
+      issues: ["admin-password-too-short", "admin-session-secret-too-short"],
+    });
+
+    expect(readAdminConfiguration({ env: { COSAI_ADMIN_PASSWORD: secrets.password } })).toEqual({
+      secrets: null,
+      issues: ["admin-session-secret-missing"],
+    });
   });
 
   it("matches the configured password without accepting a different candidate", async () => {

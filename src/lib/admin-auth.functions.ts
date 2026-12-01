@@ -8,7 +8,7 @@ import {
   ADMIN_SESSION_TTL_SECONDS,
   clearAdminLoginFailures,
   createAdminSessionToken,
-  getAdminSecrets,
+  readAdminConfiguration,
   isSameOriginMutation,
   loginThrottleSeconds,
   passwordMatches,
@@ -23,13 +23,16 @@ const loginSchema = z.object({
 });
 
 export const getAdminSession = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const secrets = getAdminSecrets(context);
-  if (!secrets) return { authorized: false, setupRequired: true } as const;
+  const { secrets, issues } = readAdminConfiguration(context);
+  if (!secrets) {
+    return { authorized: false, setupRequired: true, setupIssues: issues } as const;
+  }
 
   const request = getRequest();
   return {
     authorized: await verifyAdminSessionToken(readAdminCookie(request), secrets),
     setupRequired: false,
+    setupIssues: [] as const,
   } as const;
 });
 
@@ -39,8 +42,8 @@ export const loginAdmin = createServerFn({ method: "POST" })
     const request = getRequest();
     if (!isSameOriginMutation(request)) return { ok: false } as const;
 
-    const secrets = getAdminSecrets(context);
-    if (!secrets) return { ok: false, setupRequired: true } as const;
+    const { secrets, issues } = readAdminConfiguration(context);
+    if (!secrets) return { ok: false, setupRequired: true, setupIssues: issues } as const;
 
     const throttleKey = getRequestIP() ?? "unknown";
     const retryAfterSeconds = loginThrottleSeconds(throttleKey);
