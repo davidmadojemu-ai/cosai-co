@@ -1,10 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import { supabase } from "@/integrations/supabase/client";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { contactMessages } from "./db.schema";
-import { db } from "./db.server";
-import type { ContactInput } from "./waitlist-schema";
+import { emailSchema, type ContactInput } from "./waitlist-schema";
 
 export const EXTERNAL_WAITLIST = {
   table: "waitlist",
@@ -12,16 +9,12 @@ export const EXTERNAL_WAITLIST = {
   nameColumn: "full_name",
 } as const;
 
-let externalClient: SupabaseClient | null | undefined;
-
-export function externalWaitlistClient(): SupabaseClient | null {
-  if (externalClient !== undefined) return externalClient;
-
+export function externalWaitlistClient(): SupabaseClient {
   const url = process.env["EXTERNAL_SUPABASE_URL"]?.trim().replace(/\/+$/, "");
   const key = process.env["EXTERNAL_SUPABASE_SERVICE_ROLE_KEY"]?.trim();
-  if (!url || !key) return (externalClient = null);
+  if (!url || !key) throw new Error("The authoritative waitlist database is not configured.");
 
-  externalClient = createClient(url, key, {
+  return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
     global: {
       fetch: (input, init) => {
@@ -34,7 +27,6 @@ export function externalWaitlistClient(): SupabaseClient | null {
       },
     },
   });
-  return externalClient;
 }
 
 function escapeLike(value: string) {
@@ -45,19 +37,20 @@ export async function externalJoin(
   client: SupabaseClient,
   email: string,
 ): Promise<"joined" | "exists"> {
+  email = emailSchema.parse(email);
   const { table, emailColumn, nameColumn } = EXTERNAL_WAITLIST;
   const existing = await client
     .from(table)
     .select(emailColumn)
     .ilike(emailColumn, escapeLike(email))
     .limit(1);
-  if (existing.error) throw new Error(`Waitlist lookup failed: ${existing.error.message}`);
+  if (existing.error) throw new Error("Waitlist lookup failed.");
   if (existing.data?.length) return "exists";
 
   const inserted = await client.from(table).insert({ [emailColumn]: email, [nameColumn]: "" });
   if (inserted.error) {
     if (inserted.error.code === "23505") return "exists";
-    throw new Error(`Waitlist insert failed: ${inserted.error.message}`);
+    throw new Error("Waitlist insert failed.");
   }
   return "joined";
 }
@@ -73,11 +66,12 @@ export async function externalCount(client: SupabaseClient): Promise<number> {
       .order(EXTERNAL_WAITLIST.emailColumn, { ascending: true })
       .range(offset, offset + pageSize - 1);
 
-    if (error) throw new Error(`Waitlist count failed: ${error.message}`);
+    if (error) throw new Error("Waitlist count failed.");
 
     for (const row of data ?? []) {
       const email = row[EXTERNAL_WAITLIST.emailColumn];
-      if (typeof email === "string" && email.trim()) emails.add(email.trim().toLowerCase());
+      const parsed = emailSchema.safeParse(email);
+      if (parsed.success) emails.add(parsed.data);
     }
 
     if (!data || data.length < pageSize) return emails.size;
@@ -86,31 +80,17 @@ export async function externalCount(client: SupabaseClient): Promise<number> {
 
 export async function joinWaitlistInSupabase(
   email: string,
-  source: string,
+  _source: string,
 ): Promise<"joined" | "exists"> {
-  const external = externalWaitlistClient();
-  if (external) return externalJoin(external, email);
-
-  const { data, error } = await supabase.rpc("join_waitlist", {
-    _email: email,
-    _source: source,
-  });
-  if (error) throw new Error(error.message);
-  return data === "exists" ? "exists" : "joined";
+  return externalJoin(externalWaitlistClient(), email);
 }
 
 export async function getWaitlistCountFromSupabase(): Promise<number> {
-  const external = externalWaitlistClient();
-  if (external) return externalCount(external);
-
-  const { count, error } = await supabaseAdmin
-    .from("waitlist_signups")
-    .select("id", { count: "exact", head: true });
-  if (error) throw new Error(error.message);
-  return count ?? 0;
+  return externalCount(externalWaitlistClient());
 }
 
 export async function createContactMessage(data: ContactInput) {
+  const { db } = await import("./db.server");
   await db.insert(contactMessages).values({
     name: data.name,
     email: data.email,

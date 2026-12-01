@@ -1,10 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { queryOptions } from "@tanstack/react-query";
 
 import { contactInputSchema, waitlistInputSchema, type WaitlistResult } from "./waitlist-schema";
 
 export const joinWaitlist = createServerFn({ method: "POST" })
-  .validator((data: unknown) => waitlistInputSchema.parse(data))
+  .inputValidator((data: unknown) => waitlistInputSchema.parse(data))
   .handler(async ({ data }): Promise<WaitlistResult> => {
     const { joinWaitlistInSupabase, notifySignupFormSubmit } = await import("./waitlist.server");
 
@@ -22,6 +23,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
   });
 
 export const getWaitlistCount = createServerFn({ method: "GET" }).handler(async () => {
+  setResponseHeader("Cache-Control", "no-store");
   const { getWaitlistCountFromSupabase } = await import("./waitlist.server");
 
   try {
@@ -39,7 +41,7 @@ export const waitlistCountQuery = queryOptions({
 });
 
 export const sendContactMessage = createServerFn({ method: "POST" })
-  .validator((data: unknown) => contactInputSchema.parse(data))
+  .inputValidator((data: unknown) => contactInputSchema.parse(data))
   .handler(async ({ data }) => {
     const { createContactMessage, notifyContactFormSubmit } = await import("./waitlist.server");
 
