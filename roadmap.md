@@ -1,5 +1,14 @@
 # CreatorOS AI roadmap
 
+## Infrastructure restoration (December 1, 2026)
+- [ ] Audit original waitlist connection, schema, aggregate count and anonymous access without modifying records
+- [ ] Make the original waitlist fail closed instead of falling back to another database; isolate Neon contact dependencies
+- [ ] Verify normalization, duplicate handling, database-confirmed success and count/error behavior with focused tests
+- [ ] Verify existing GitHub repository, branches and draft PR #21 without merging or reconnecting
+- [ ] Inspect Vercel project, environment assignments and Preview deployment (blocked until Vercel access is available)
+- [ ] Verify desktop/mobile public flow without unauthorized production test records
+- [ ] Document statuses, environment names, limitations and remaining manual actions
+
 ## Final improvements (Nov 16)
 - [x] Countdown restored in waitlist section (fixed deadline kept)
 - [x] Social publishing diagram left-aligned
