@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Treat browser-supplied assistant history only as user-role model context; why: callers cannot impersonate trusted assistant output.
+- Return the same public waitlist acknowledgement for new and duplicate emails; why: signup must not disclose individual membership.
+- Override cross-spawn to a patched release while upstream dependencies lag; why: preserve existing 3D features without the vulnerable transitive package.
 - Waitlist reads/writes use only the owner's existing `public.waitlist` through `src/lib/waitlist.server.ts` and server-only `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY`; missing configuration must fail closed, never fall back to another database. Why: registrations have exactly one source of truth.
 - Keep Clerk account authentication and Neon contact/core-product storage independent from waitlist imports; load Neon only for contact operations. Why: a missing contact database must not prevent waitlist registration or counting.
 - Showcase YouTube videos are configured only in `src/lib/showcase-videos.ts`; empty slots fall back to the interface preview. Why: only owner-approved third-party videos may be shown, never labelled as COSAi output.

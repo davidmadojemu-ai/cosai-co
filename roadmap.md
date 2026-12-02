@@ -1,5 +1,10 @@
 # CreatorOS AI roadmap
 
+## Selected security fixes (December 2, 2026)
+- [x] Prevent browser history from supplying trusted assistant roles
+- [x] Remove public waitlist membership disclosure while retaining duplicate prevention and alerts
+- [x] Patch the selected critical transitive dependency and verify the three fixes (17 focused tests; actual assistant response; desktop/mobile checks)
+
 ## Infrastructure restoration (December 1, 2026)
 - [ ] Audit original waitlist connection, schema, aggregate count and anonymous access without modifying records
 - [ ] Make the original waitlist fail closed instead of falling back to another database; isolate Neon contact dependencies

@@ -22,8 +22,8 @@ export function WaitlistForm({
 
   const mutation = useMutation({
     mutationFn: (value: string) => join({ data: { email: value, source } }),
-    onSuccess: (res) => {
-      if (res.status === "joined") qc.invalidateQueries({ queryKey: waitlistCountQuery.queryKey });
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: waitlistCountQuery.queryKey });
     },
     onError: () => setError("We couldn't add you right now. Please try again."),
   });
@@ -62,12 +62,10 @@ export function WaitlistForm({
               <Check className="h-8 w-8" strokeWidth={3} />
             </motion.span>
             <p className="font-display text-2xl font-bold">
-              {done.status === "joined" ? "You're on the list." : "You're already on the list."}
+              You're on the list.
             </p>
             <p className="text-sm text-muted-foreground">
-              {done.status === "joined"
-                ? "Next, watch your inbox. We'll email you when early access opens."
-                : "No need to sign up again — we'll be in touch when early access opens."}
+              Next, watch your inbox. We'll email you when early access opens.
             </p>
           </motion.div>
         ) : (

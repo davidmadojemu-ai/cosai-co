@@ -13,7 +13,8 @@ export const waitlistInputSchema = z.object({
   source: z.string().trim().max(40).default("website"),
 });
 
-export type WaitlistResult = { status: "joined" | "exists" };
+// Public responses must not reveal whether an email was already registered.
+export type WaitlistResult = { status: "accepted" };
 
 export const contactInputSchema = z.object({
   name: z.string().trim().min(1, { message: "Enter your name" }).max(100),

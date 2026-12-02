@@ -12,7 +12,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
     try {
       const status = await joinWaitlistInSupabase(data.email, data.source);
       if (status === "joined") await notifySignupFormSubmit(data.email, data.source);
-      return { status };
+      return { status: "accepted" };
     } catch (error) {
       console.error(
         "Supabase waitlist insert failed",

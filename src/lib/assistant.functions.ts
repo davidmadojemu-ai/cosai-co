@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { assistantInput } from "./assistant-schema";
+import { assistantInput, companionModelInput } from "./assistant-schema";
 
 export const askCompanion = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => assistantInput.parse(input))
@@ -9,7 +9,7 @@ export const askCompanion = createServerFn({ method: "POST" })
       const result = await generateResponse({
         model: "openai/gpt-6-astra",
         instructions: "You are the friendly COSAi companion for CreatorOS AI. Help with video ideas, scripts, thumbnails, editing plans and creator questions. Be concise and useful. The studios and publishing integrations are planned, not working tools you can operate. Prices are unannounced, launch is 2027-02-25T14:33:53Z. Do not claim access to accounts, channel data, files, copyright flags or YouTube decisions. Clearly distinguish user-provided facts from AI guidance. Never promise to reverse moderation or demonetisation. You cannot generate media or browse here. Do not invent statistics or testimonials. Do not request passwords or credentials.",
-        input: data.messages.map((m) => m.role === "assistant" ? { role: "assistant" as const, content: [{ type: "output_text" as const, text: m.content }] } : { role: "user" as const, content: m.content }),
+        input: companionModelInput(data.messages),
         max_output_tokens: 1400,
         reasoning: { effort: "low" },
       });
