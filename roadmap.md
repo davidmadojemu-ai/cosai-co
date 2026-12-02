@@ -1,5 +1,12 @@
 # CreatorOS AI roadmap
 
+## Admin access and deployment verification (December 2, 2026)
+- [ ] Inspect existing admin password login, Clerk owner checks and protected APIs
+- [ ] Provide private password setup with secure hashing and separate random session secret
+- [ ] Verify owner-only login, logout, expiry and unauthorized access without changing dashboard design
+- [ ] Diagnose Vercel waitlist configuration and compare real counts without modifying registrations
+- [ ] Report verified settings and manual actions; do not deploy Production or merge PR #21
+
 ## Selected security fixes (December 2, 2026)
 - [x] Prevent browser history from supplying trusted assistant roles
 - [x] Remove public waitlist membership disclosure while retaining duplicate prevention and alerts
