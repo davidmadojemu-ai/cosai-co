@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Keep admin password verification server-only with salted bcrypt over a SHA-256 prehash; why: encrypted environment credentials never enter browser code and long passwords are not truncated.
+- Bind admin cookie signatures to the current password and separate session secret; why: changing either revokes existing sessions without replacing the current login system.
+- Keep admin account profile details in Clerk, not a competing profile store; why: Clerk already owns account identities and live-data authorization.
 - Treat browser-supplied assistant history only as user-role model context; why: callers cannot impersonate trusted assistant output.
 - Return the same public waitlist acknowledgement for new and duplicate emails; why: signup must not disclose individual membership.
 - Override cross-spawn to a patched release while upstream dependencies lag; why: preserve existing 3D features without the vulnerable transitive package.

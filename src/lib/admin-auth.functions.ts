@@ -1,28 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest, getRequestIP, setCookie } from "@tanstack/react-start/server";
+import { getRequest, getRequestIP, setCookie, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
-
-import {
-  ADMIN_OWNER_EMAIL,
-  ADMIN_SESSION_COOKIE,
-  ADMIN_SESSION_TTL_SECONDS,
-  clearAdminLoginFailures,
-  createAdminSessionToken,
-  getAdminSecrets,
-  isSameOriginMutation,
-  loginThrottleSeconds,
-  passwordMatches,
-  readAdminCookie,
-  recordFailedAdminLogin,
-  verifyAdminSessionToken,
-} from "./admin-auth.server";
 
 const loginSchema = z.object({
   email: z.string().trim().email().max(254),
-  password: z.string().min(1).max(256),
+  password: z.string().min(12).max(256),
 });
 
 export const getAdminSession = createServerFn({ method: "GET" }).handler(async ({ context }) => {
+  setResponseHeader("Cache-Control", "no-store");
+  const { getAdminSecrets, verifyAdminSessionToken, readAdminCookie } = await import("./admin-auth.server");
   const secrets = getAdminSecrets(context);
   if (!secrets) return { authorized: false, setupRequired: true } as const;
 
@@ -34,8 +21,15 @@ export const getAdminSession = createServerFn({ method: "GET" }).handler(async (
 });
 
 export const loginAdmin = createServerFn({ method: "POST" })
-  .validator((data: unknown) => loginSchema.parse(data))
+  .inputValidator((data: unknown) => loginSchema.parse(data))
   .handler(async ({ data, context }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const {
+      ADMIN_OWNER_EMAIL, ADMIN_SESSION_COOKIE, ADMIN_SESSION_TTL_SECONDS,
+      clearAdminLoginFailures, createAdminSessionToken, getAdminSecrets,
+      isSameOriginMutation, loginThrottleSeconds, passwordMatches,
+      recordFailedAdminLogin,
+    } = await import("./admin-auth.server");
     const request = getRequest();
     if (!isSameOriginMutation(request)) return { ok: false } as const;
 
@@ -71,6 +65,8 @@ export const loginAdmin = createServerFn({ method: "POST" })
   });
 
 export const logoutAdmin = createServerFn({ method: "POST" }).handler(async () => {
+  setResponseHeader("Cache-Control", "no-store");
+  const { ADMIN_SESSION_COOKIE, isSameOriginMutation } = await import("./admin-auth.server");
   const request = getRequest();
   if (!isSameOriginMutation(request)) return { ok: false } as const;
 

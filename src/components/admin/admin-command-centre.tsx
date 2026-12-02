@@ -101,8 +101,10 @@ export function AdminCommandCentre({
   };
 
   const handleLogout = async () => {
-    await signOut();
-    await queryClient.invalidateQueries({ queryKey: ["admin-session"] });
+    const result = await signOut();
+    if (!result.ok) throw new Error("Sign-out could not be confirmed.");
+    await queryClient.cancelQueries({ queryKey: ["admin-session"] });
+    queryClient.setQueryData(["admin-session"], { authorized: false, setupRequired: false });
     setNotificationsOpen(false);
   };
 
@@ -143,7 +145,8 @@ export function AdminCommandCentre({
     );
   }
 
-  const activeNavigation = NAVIGATION.find((item) => item.id === section) ?? NAVIGATION[0]!;
+  const activeNavigation = NAVIGATION.find((item) => item.id === section) ?? NAVIGATION[0];
+  if (!activeNavigation) return null;
 
   return (
     <div className="min-h-screen bg-background text-foreground">

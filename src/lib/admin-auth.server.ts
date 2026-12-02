@@ -1,3 +1,5 @@
+import { compare, hash } from "bcryptjs";
+
 export const ADMIN_OWNER_EMAIL = "davidmadojemu@gmail.com";
 export const ADMIN_SESSION_COOKIE = "cosai_admin_session";
 export const ADMIN_SESSION_TTL_SECONDS = 8 * 60 * 60;
@@ -44,7 +46,7 @@ export function getAdminSecrets(context: unknown): AdminSecrets | null {
   const password = readRuntimeValue(context, "COSAI_ADMIN_PASSWORD");
   const sessionSecret = readRuntimeValue(context, "COSAI_ADMIN_SESSION_SECRET");
 
-  if (!password || password.length < 12 || !sessionSecret || sessionSecret.length < 32) return null;
+  if (!password || password.length < 12 || password.length > 256 || !sessionSecret || sessionSecret.length < 32 || password === sessionSecret) return null;
   return { password, sessionSecret };
 }
 
@@ -82,9 +84,15 @@ function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
 }
 
 export async function passwordMatches(candidate: string, secrets: AdminSecrets) {
-  const key = await createHmacKey(secrets.sessionSecret);
-  const expected = await crypto.subtle.sign("HMAC", key, encoder.encode(secrets.password));
-  return crypto.subtle.verify("HMAC", key, expected, encoder.encode(candidate));
+  if (candidate.length < 12 || candidate.length > 256) return false;
+  // The source password stays encrypted in the environment secret store.
+  // Verify using a salted, slow password hash only on the server. Prehashing
+  // prevents bcrypt's 72-byte truncation from accepting a different long password.
+  const prehash = async (value: string) => toBase64Url(new Uint8Array(
+    await crypto.subtle.digest("SHA-256", encoder.encode(value)),
+  ));
+  const expected = await hash(await prehash(secrets.password), 12);
+  return compare(await prehash(candidate), expected);
 }
 
 export async function createAdminSessionToken(
@@ -93,7 +101,9 @@ export async function createAdminSessionToken(
   nonce = toBase64Url(crypto.getRandomValues(new Uint8Array(18))),
 ) {
   const expiresAt = now + ADMIN_SESSION_TTL_SECONDS * 1000;
-  const payload = `v1:${ADMIN_OWNER_EMAIL}:${expiresAt}:${nonce}`;
+  // Including the credential in the signed-only payload invalidates every old
+  // session after a password reset; it is never included in the cookie itself.
+  const payload = `v2:${ADMIN_OWNER_EMAIL}:${expiresAt}:${nonce}:${secrets.password}`;
   const key = await createHmacKey(secrets.sessionSecret);
   const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(payload)));
   return `${expiresAt}.${nonce}.${toBase64Url(signature)}`;
@@ -121,7 +131,7 @@ export async function verifyAdminSessionToken(
     return false;
   }
 
-  const payload = `v1:${ADMIN_OWNER_EMAIL}:${expiresAt}:${nonce}`;
+  const payload = `v2:${ADMIN_OWNER_EMAIL}:${expiresAt}:${nonce}:${secrets.password}`;
   const key = await createHmacKey(secrets.sessionSecret);
   return crypto.subtle.verify(
     "HMAC",

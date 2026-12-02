@@ -40,6 +40,35 @@ describe("server-only admin authentication", () => {
     await expect(passwordMatches("incorrect-password", secrets)).resolves.toBe(false);
   });
 
+  it("requires a separate session secret of at least 32 characters", () => {
+    expect(getAdminSecrets({ env: {
+      COSAI_ADMIN_PASSWORD: secrets.password,
+      COSAI_ADMIN_SESSION_SECRET: "short-secret",
+    } })).toBeNull();
+    const shared = "same-test-value-with-at-least-32-characters";
+    expect(getAdminSecrets({ env: {
+      COSAI_ADMIN_PASSWORD: shared, COSAI_ADMIN_SESSION_SECRET: shared,
+    } })).toBeNull();
+  });
+
+  it("rejects different long passwords beyond bcrypt's truncation boundary", async () => {
+    const prefix = "a".repeat(80);
+    await expect(passwordMatches(`${prefix}wrong`, {
+      ...secrets, password: `${prefix}right`,
+    })).resolves.toBe(false);
+  });
+
+  it("revokes existing sessions when the password or session secret changes", async () => {
+    const now = 1_000_000;
+    const token = await createAdminSessionToken(secrets, now, "abcdefghijklmnop");
+    await expect(verifyAdminSessionToken(token, {
+      ...secrets, password: "another-test-password-for-reset",
+    }, now + 1)).resolves.toBe(false);
+    await expect(verifyAdminSessionToken(token, {
+      ...secrets, sessionSecret: "different-test-session-secret-with-32-characters",
+    }, now + 1)).resolves.toBe(false);
+  });
+
   it("accepts a valid signed session and rejects tampered and expired tokens", async () => {
     const now = 1_000_000;
     const token = await createAdminSessionToken(secrets, now, "abcdefghijklmnop");
