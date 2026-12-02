@@ -22,6 +22,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -45,6 +46,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -72,7 +74,7 @@ export type Database = {
         Args: { _email: string; _message: string; _name: string }
         Returns: string
       }
-      waitlist_count: { Args: never; Returns: number }
+      waitlist_count: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
       [_ in never]: never
