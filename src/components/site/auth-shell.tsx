@@ -83,11 +83,13 @@ export function AuthShell({
   intro,
   source,
   accountLink,
+  children,
 }: {
   title: string;
   intro: ReactNode;
   source: string;
   accountLink?: ReactNode;
+  children?: ReactNode;
 }) {
   const [mode, setMode] = useState<SceneMode>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -157,7 +159,7 @@ export function AuthShell({
                   timer.current = setTimeout(() => setMode("idle"), 1600);
                 }}
               >
-                <WaitlistForm source={source} className="mx-auto" />
+                {children ?? <WaitlistForm source={source} className="mx-auto" />}
                 {accountLink && (
                   <p className="mt-5 text-center text-sm text-muted-foreground">{accountLink}</p>
                 )}

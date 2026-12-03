@@ -144,8 +144,8 @@ export function AdminDataTable<T>({
         </label>
         <p className="text-xs text-muted-foreground" aria-live="polite">
           {filteredRows.length === rows.length
-            ? `${rows.length} sample records`
-            : `${filteredRows.length} of ${rows.length} sample records`}
+            ? `${rows.length} records`
+            : `${filteredRows.length} of ${rows.length} records`}
         </p>
       </div>
 

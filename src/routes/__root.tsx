@@ -172,7 +172,7 @@ function RootComponent() {
     </QueryClientProvider>
   );
 
-  if (isPrivateEnvironment) return page;
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return page;
 
   return (
     <ClerkProvider

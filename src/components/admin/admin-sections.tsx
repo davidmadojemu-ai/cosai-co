@@ -66,6 +66,8 @@ type SectionProps = {
 
 export function AdminSectionView(props: SectionProps & { section: AdminSectionId }) {
   switch (props.section) {
+    case "contacts":
+      return null;
     case "overview":
       return <OverviewSection {...props} />;
     case "users":

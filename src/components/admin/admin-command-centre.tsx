@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -23,21 +23,15 @@ import {
 import { Link } from "@tanstack/react-router";
 
 import { AdminLogin } from "@/components/admin/admin-login";
-import { AdminSectionView } from "@/components/admin/admin-sections";
-import {
-  INITIAL_ADMIN_STATE,
-  adminPrototypeReducer,
-  parseStoredAdminState,
-  type AdminSectionId,
-} from "@/lib/admin-prototype";
+import { AdminLiveSections, ActivityPanel } from "@/components/admin/admin-live-sections";
+import { getAdminLiveData } from "@/lib/admin-data.functions";
+import type { AdminSectionId } from "@/lib/admin-prototype";
 import { getAdminSession, loginAdmin, logoutAdmin } from "@/lib/admin-auth.functions";
 import { ThemeControl } from "@/components/site/theme-control";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-
-const STORAGE_KEY = "cosai-admin-prototype-v1";
 
 const NAVIGATION: { id: AdminSectionId; label: string; icon: typeof Gauge; group: string }[] = [
   { id: "overview", label: "Overview", icon: Gauge, group: "Workspace" },
@@ -46,6 +40,7 @@ const NAVIGATION: { id: AdminSectionId; label: string; icon: typeof Gauge; group
   { id: "credits", label: "Credits", icon: Coins, group: "Workspace" },
   { id: "billing", label: "Billing", icon: CreditCard, group: "Workspace" },
   { id: "waitlist", label: "Waitlist", icon: MessageSquareText, group: "Workspace" },
+  { id: "contacts", label: "Contacts", icon: MessageSquareText, group: "Workspace" },
   { id: "providers", label: "Providers", icon: Activity, group: "Platform" },
   { id: "assistant", label: "Assistant", icon: Bot, group: "Platform" },
   { id: "announcements", label: "Announcements", icon: Megaphone, group: "Platform" },
@@ -66,8 +61,7 @@ export function AdminCommandCentre({
   const getSession = useServerFn(getAdminSession);
   const signIn = useServerFn(loginAdmin);
   const signOut = useServerFn(logoutAdmin);
-  const [state, dispatch] = useReducer(adminPrototypeReducer, INITIAL_ADMIN_STATE);
-  const [hydrated, setHydrated] = useState(false);
+  const getLiveData = useServerFn(getAdminLiveData);
   const [globalSearch, setGlobalSearch] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
@@ -79,20 +73,11 @@ export function AdminCommandCentre({
     retry: false,
   });
 
-  useEffect(() => {
-    dispatch({
-      type: "hydrate",
-      state: parseStoredAdminState(window.localStorage.getItem(STORAGE_KEY)),
-    });
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (hydrated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }, [hydrated, state]);
-
-  const unreadCount = state.notifications.filter((item) => !item.read).length;
   const isAuthorized = session.data?.authorized === true;
+  const liveData = useQuery({
+    queryKey: ["admin-live-data"], queryFn: () => getLiveData(),
+    enabled: isAuthorized, staleTime: 0, refetchInterval: 60_000, retry: false,
+  });
 
   const handleLogin = async (credentials: { email: string; password: string }) => {
     const result = await signIn({ data: credentials });
@@ -105,6 +90,8 @@ export function AdminCommandCentre({
     if (!result.ok) throw new Error("Sign-out could not be confirmed.");
     await queryClient.cancelQueries({ queryKey: ["admin-session"] });
     queryClient.setQueryData(["admin-session"], { authorized: false, setupRequired: false });
+    await queryClient.cancelQueries({ queryKey: ["admin-live-data"] });
+    queryClient.removeQueries({ queryKey: ["admin-live-data"] });
     setNotificationsOpen(false);
   };
 
@@ -127,7 +114,7 @@ export function AdminCommandCentre({
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <p className="text-sm leading-6 text-muted-foreground">
-              The server could not verify this session. No prototype dashboard data was loaded.
+              The server could not verify this session. No dashboard data was loaded.
             </p>
             <Button onClick={() => void session.refetch()}>Try again</Button>
             <Button asChild variant="ghost">
@@ -166,7 +153,7 @@ export function AdminCommandCentre({
             Owner access
           </p>
           <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
-            Session-protected · sample data only
+            Session-protected · verified sources
           </p>
         </div>
       </aside>
@@ -180,7 +167,7 @@ export function AdminCommandCentre({
             </div>
             <div className="flex min-w-0 items-center gap-2">
               <label className="relative hidden min-w-40 max-w-64 flex-1 sm:block">
-                <span className="sr-only">Search prototype data</span>
+                <span className="sr-only">Search records</span>
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                   aria-hidden="true"
@@ -188,7 +175,7 @@ export function AdminCommandCentre({
                 <Input
                   value={globalSearch}
                   onChange={(event) => setGlobalSearch(event.target.value)}
-                  placeholder="Search samples…"
+                  placeholder="Search records…"
                   className="h-9 pl-9"
                 />
               </label>
@@ -197,60 +184,19 @@ export function AdminCommandCentre({
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label={`Notifications, ${unreadCount} unread`}
+                  aria-label="Recent activity"
                   aria-expanded={notificationsOpen}
                   aria-controls="admin-notification-popover"
                   onClick={() => setNotificationsOpen((open) => !open)}
                 >
                   <Bell aria-hidden="true" />
-                  {unreadCount > 0 && (
-                    <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-signal text-[9px] font-semibold text-signal-foreground">
-                      {unreadCount}
-                    </span>
-                  )}
                 </Button>
                 {notificationsOpen && (
                   <Card
                     id="admin-notification-popover"
                     className="absolute right-0 top-12 z-30 w-[min(22rem,calc(100vw-2rem))] shadow-xl"
                   >
-                    <CardHeader className="flex flex-row items-center justify-between gap-3 p-4">
-                      <CardTitle className="text-sm">Sample notifications</CardTitle>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          dispatch({ type: "mark-all-notifications-read" });
-                          setNotificationsOpen(false);
-                        }}
-                      >
-                        Mark all read
-                      </Button>
-                    </CardHeader>
-                    <CardContent className="flex flex-col gap-3 p-4 pt-0">
-                      {state.notifications.slice(0, 4).map((item) => (
-                        <button
-                          type="button"
-                          key={item.id}
-                          className="flex items-start gap-2 rounded-lg p-2 text-left hover:bg-muted/60"
-                          onClick={() => {
-                            dispatch({ type: "mark-notification-read", id: item.id });
-                            onNavigate("notifications");
-                            setNotificationsOpen(false);
-                          }}
-                        >
-                          <span
-                            className={`mt-1.5 size-2 shrink-0 rounded-full ${item.read ? "bg-muted-foreground/30" : "bg-signal"}`}
-                          />
-                          <span>
-                            <span className="block text-xs font-medium">{item.title}</span>
-                            <span className="mt-1 block text-[11px] text-muted-foreground">
-                              {item.time}
-                            </span>
-                          </span>
-                        </button>
-                      ))}
-                    </CardContent>
+                    {liveData.data && !liveData.isFetching && !liveData.isError ? <ActivityPanel data={liveData.data} /> : <p className="p-4 text-sm text-muted-foreground">No verified activity available.</p>}
                   </Card>
                 )}
               </div>
@@ -266,10 +212,10 @@ export function AdminCommandCentre({
               className="gap-2 border-signal/30 bg-signal/5 text-[10px] font-mono uppercase tracking-[0.1em] text-signal"
             >
               <span className="size-1.5 rounded-full bg-signal" />
-              Prototype mode — data is simulated
+              Protected · real data only
             </Badge>
             <span className="hidden text-[10px] text-muted-foreground md:inline">
-              Saved in this browser only
+              Refreshes every minute
             </span>
           </div>
           <div className="lg:hidden">
@@ -277,7 +223,7 @@ export function AdminCommandCentre({
           </div>
           <div className="border-t border-border/60 px-4 py-2 sm:hidden">
             <label className="relative block">
-              <span className="sr-only">Search prototype data</span>
+              <span className="sr-only">Search records</span>
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden="true"
@@ -285,7 +231,7 @@ export function AdminCommandCentre({
               <Input
                 value={globalSearch}
                 onChange={(event) => setGlobalSearch(event.target.value)}
-                placeholder="Search sample data…"
+                placeholder="Search records…"
                 className="h-9 pl-9"
               />
             </label>
@@ -293,25 +239,9 @@ export function AdminCommandCentre({
         </header>
 
         <main className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-6 sm:px-6 sm:py-8 xl:px-8">
-          {state.maintenance.enabled && (
-            <div
-              role="status"
-              className="rounded-xl border border-signal/30 bg-signal/5 px-4 py-3 text-sm"
-            >
-              <span className="font-semibold text-signal">Maintenance preview:</span>{" "}
-              {state.maintenance.message}
-            </div>
-          )}
-          <AdminSectionView
-            section={section}
-            state={state}
-            dispatch={dispatch}
-            globalSearch={globalSearch}
-            onNavigate={onNavigate}
-          />
+          <AdminLiveSections section={section} data={liveData.data} loading={liveData.isPending} error={liveData.isError} refreshing={liveData.isFetching} onRefresh={() => void liveData.refetch()} globalSearch={globalSearch} />
           <footer className="border-t border-border/70 pt-5 text-xs leading-5 text-muted-foreground">
-            Prototype Mode — Data is Simulated. Nothing here reads or writes customer, waitlist,
-            payment, AI, or provider systems.
+            Owner-only reporting. Unconnected integrations never display sample business data.
           </footer>
         </main>
       </div>

@@ -4,6 +4,7 @@ export type AdminSectionId =
   | "generations"
   | "credits"
   | "billing"
+  | "contacts"
   | "waitlist"
   | "providers"
   | "assistant"
@@ -19,6 +20,7 @@ export const ADMIN_SECTIONS = [
   "generations",
   "credits",
   "billing",
+  "contacts",
   "waitlist",
   "providers",
   "assistant",

@@ -39,3 +39,7 @@ use the editor.
 - Waitlist reads/writes use only the owner's existing `public.waitlist` through `src/lib/waitlist.server.ts` and server-only `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY`; missing configuration must fail closed, never fall back to another database. Why: registrations have exactly one source of truth.
 - Keep Clerk account authentication and Neon contact/core-product storage independent from waitlist imports; load Neon only for contact operations. Why: a missing contact database must not prevent waitlist registration or counting.
 - Showcase YouTube videos are configured only in `src/lib/showcase-videos.ts`; empty slots fall back to the interface preview. Why: only owner-approved third-party videos may be shown, never labelled as COSAi output.
+
+- Active admin reporting uses `admin-data.functions.ts` with the existing signed owner cookie on every request; only its server module reads authoritative waitlist, Neon contacts and Clerk accounts. Why: public user sessions cannot retrieve private operational records.
+- Admin reporting returns independent ready/unconfigured/error source results and derives charts and activity from returned records, never prototype state. Why: missing services cannot masquerade as real business data.
+- Public account forms use Clerk and finish only after provider completion, redirecting to `/workspace`; `/sign-in` and `/sign-up` share the existing account forms. Why: there is one ordinary-user authentication system and no public owner entry.

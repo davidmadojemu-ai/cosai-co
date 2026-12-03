@@ -3,34 +3,21 @@ import { ArrowLeft, LoaderCircle, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { CosaiLogo } from "@/components/brand/logo";
+import { AuthShell } from "@/components/site/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { accountRegistration, completeAccountAuthentication } from "@/lib/account-auth";
 
 type SecondFactor = "email_code" | "totp" | "backup_code";
 type SignInStep = "credentials" | "second-factor" | "reset-email" | "reset-code" | "reset-password";
 
 export function AccountAuthPage({ mode }: { mode: "sign-in" | "sign-up" }) {
   return (
-    <section className="min-h-[calc(100vh-4rem)] bg-background px-4 py-12 text-foreground sm:py-16">
-      <div className="container-page mx-auto flex min-h-[70vh] max-w-md flex-col justify-center">
-        <Link to="/" aria-label="COSAi home" className="mb-8 inline-flex w-fit text-foreground">
-          <CosaiLogo className="h-7 w-auto" />
-        </Link>
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          COSAi account
-        </p>
-        {mode === "sign-in" ? <PublicSignInForm /> : <PublicSignUpForm />}
-        <div className="mt-6 flex flex-col items-center gap-3 text-sm text-muted-foreground">
-          <Link to="/sign-in" className="underline underline-offset-4 hover:text-foreground">
-            Owner console sign-in
-          </Link>
-          <Link to="/sign-up" className="underline underline-offset-4 hover:text-foreground">
-            Join the waitlist
-          </Link>
-        </div>
-      </div>
-    </section>
+    <AuthShell title={mode === "sign-in" ? "Sign In" : "Sign Up"} intro={mode === "sign-in" ? "Welcome back to COSAi." : "Get started for free with your COSAi account."} source="account"
+      accountLink={<>{mode === "sign-in" ? "New to COSAi? " : "Already have an account? "}<Link to={mode === "sign-in" ? "/sign-up" : "/sign-in"} className="underline underline-offset-4 hover:text-foreground">{mode === "sign-in" ? "Sign Up" : "Sign In"}</Link></>}
+    >
+      {mode === "sign-in" ? <PublicSignInForm /> : <PublicSignUpForm />}
+    </AuthShell>
   );
 }
 
@@ -50,7 +37,7 @@ function PublicSignInForm() {
   const finishSignIn = async () => {
     const result = await signIn.finalize();
     if (result.error) throw result.error;
-    window.location.assign("/");
+    await completeAccountAuthentication(result, () => window.location.assign("/workspace"));
   };
 
   const beginSecondFactor = async () => {
@@ -199,7 +186,7 @@ function PublicSignInForm() {
   const isResetFlow = step.startsWith("reset-");
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+    <div className="relative">
       <div className="flex items-center gap-3">
         <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
           <ShieldCheck aria-hidden="true" />
@@ -209,7 +196,7 @@ function PublicSignInForm() {
           <p className="text-xs text-muted-foreground">Email and password sign-in</p>
         </div>
       </div>
-      <h1 className="mt-6 font-display text-2xl font-bold tracking-tight">
+      <h2 className="mt-6 font-display text-2xl font-bold tracking-tight">
         {step === "second-factor"
           ? "Verify it’s you"
           : step === "reset-email"
@@ -219,7 +206,7 @@ function PublicSignInForm() {
               : step === "reset-password"
                 ? "Choose a new password"
                 : "Welcome back"}
-      </h1>
+      </h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
         {step === "second-factor"
           ? "Complete the additional verification step to continue."
@@ -339,12 +326,13 @@ function PublicSignInForm() {
                   ? "Verify code"
                   : step === "reset-password"
                     ? "Update password"
-                    : "Sign in"}
+                    : "Sign In"}
         </Button>
 
         {step === "credentials" && (
-          <button
+          <Button
             type="button"
+            variant="link"
             className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
             onClick={() => {
               setStep("reset-email");
@@ -353,7 +341,7 @@ function PublicSignInForm() {
             }}
           >
             Forgot password?
-          </button>
+          </Button>
         )}
         {(isResetFlow || step === "second-factor") && (
           <Button
@@ -374,6 +362,7 @@ function PublicSignInForm() {
 
 function PublicSignUpForm() {
   const { signUp, fetchStatus } = useSignUp();
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -387,7 +376,7 @@ function PublicSignUpForm() {
   const finishSignUp = async () => {
     const result = await signUp.finalize();
     if (result.error) throw result.error;
-    window.location.assign("/");
+    await completeAccountAuthentication(result, () => window.location.assign("/workspace"));
   };
 
   const sendVerificationCode = async () => {
@@ -425,10 +414,7 @@ function PublicSignUpForm() {
         return;
       }
 
-      const result = await signUp.password({
-        emailAddress: email.trim().toLowerCase(),
-        password,
-      });
+      const result = await signUp.password(accountRegistration(fullName, email, password, confirmPassword));
       if (result.error) throw result.error;
       if (signUp.status === "complete") {
         await finishSignUp();
@@ -486,7 +472,7 @@ function PublicSignUpForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+    <div className="relative">
       <div className="flex items-center gap-3">
         <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
           <ShieldCheck aria-hidden="true" />
@@ -496,9 +482,9 @@ function PublicSignUpForm() {
           <p className="text-xs text-muted-foreground">Email and password</p>
         </div>
       </div>
-      <h1 className="mt-6 font-display text-2xl font-bold tracking-tight">
+      <h2 className="mt-6 font-display text-2xl font-bold tracking-tight">
         {isVerifyingEmail ? "Verify your email" : "Get started with COSAi"}
-      </h1>
+      </h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
         {isVerifyingEmail
           ? `Enter the verification code sent to ${email}.`
@@ -524,6 +510,10 @@ function PublicSignUpForm() {
           </div>
         ) : (
           <>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="account-full-name" className="text-sm font-medium">Full name</label>
+              <Input id="account-full-name" autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} maxLength={200} disabled={isBusy} required />
+            </div>
             <div className="flex flex-col gap-2">
               <label htmlFor="account-sign-up-email" className="text-sm font-medium">
                 Email address
@@ -591,7 +581,7 @@ function PublicSignUpForm() {
           ) : (
             <ShieldCheck aria-hidden="true" data-icon="inline-start" />
           )}
-          {isBusy ? "Verifying…" : isVerifyingEmail ? "Verify email" : "Create account"}
+          {isBusy ? "Verifying…" : isVerifyingEmail ? "Verify email" : "Create Account"}
         </Button>
 
         {isVerifyingEmail && (

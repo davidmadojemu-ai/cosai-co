@@ -115,7 +115,7 @@ export function SiteHeader() {
               </div>
             </Show>
             <Button asChild variant="pill" size="pill" className="hidden sm:inline-flex">
-              <Link to="/sign-up">Join the waitlist</Link>
+              <Link to="/sign-up">Get Started for Free</Link>
             </Button>
             <Button
               ref={menuTriggerRef}
@@ -183,7 +183,7 @@ export function SiteHeader() {
                     </Button>
                     <Button asChild variant="hero" size="lg" className="w-full">
                       <a href="/account/sign-up" onClick={() => setOpen(false)}>
-                        Create account
+                        Sign Up
                       </a>
                     </Button>
                   </div>
@@ -196,7 +196,7 @@ export function SiteHeader() {
                 </Show>
                 <Button asChild variant="hero" size="xl" className="w-full">
                   <Link to="/sign-up" onClick={() => setOpen(false)}>
-                    Join the waitlist
+                    Get Started for Free
                   </Link>
                 </Button>
               </motion.div>

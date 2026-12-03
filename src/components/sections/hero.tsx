@@ -192,8 +192,8 @@ export function Hero() {
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
-            <Link to="/" hash="waitlist">
-              Join the waitlist <ArrowRight />
+            <Link to="/sign-up">
+              Get Started for Free <ArrowRight />
             </Link>
           </Button>
           <Button asChild variant="outline-pill" size="xl" className="w-full sm:w-auto">

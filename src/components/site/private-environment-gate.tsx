@@ -1,3 +1,4 @@
+import { useUser, UserButton } from "@clerk/tanstack-react-start";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, LockKeyhole, ShieldAlert } from "lucide-react";
 
@@ -97,7 +98,13 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
     );
   }
 
-  const content = ENVIRONMENTS[environment];
+  return <CreatorEnvironment />;
+}
+
+function CreatorEnvironment() {
+  const { user, isLoaded, isSignedIn } = useUser();
+  if (!isLoaded) return <p role="status" className="grid min-h-screen place-items-center text-sm text-muted-foreground">Checking your COSAi account…</p>;
+  const content = ENVIRONMENTS.creator;
 
   return (
     <section
@@ -124,10 +131,10 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
               id="private-environment-title"
               className="mt-5 max-w-xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
             >
-              {content.title}
+              {isSignedIn ? "Welcome to your Creator Workspace." : "Sign in to your Creator Workspace."}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-              {content.description}
+              {isSignedIn ? `Welcome${user.firstName ? `, ${user.firstName}` : ""}. Your account is ready; creator tools and project data open at launch.` : "Sign in or create your COSAi account to continue. Creator tools and project data are not enabled yet."}
             </p>
 
             <Alert className="mt-8 border-hairline-strong bg-surface">
@@ -139,6 +146,7 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
             </Alert>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
+              {isSignedIn ? <UserButton /> : <>
               <Button asChild variant="hero" size="lg">
                 <a href={content.primaryTo}>{content.primaryLabel}</a>
               </Button>
@@ -155,6 +163,7 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
                   </Link>
                 </Button>
               )}
+              </>}
             </div>
           </div>
 
@@ -178,7 +187,7 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
                         </p>
                       </div>
                       <Badge variant="secondary" className="shrink-0">
-                        {status.value}
+                        {status.label === "Authentication" ? (isSignedIn ? "Signed in" : "Sign in required") : status.label === "Public registration" ? "Clerk account" : status.value}
                       </Badge>
                     </div>
                     {index < content.statuses.length - 1 && <Separator />}

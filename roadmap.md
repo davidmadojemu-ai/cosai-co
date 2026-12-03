@@ -1,13 +1,17 @@
 # CreatorOS AI roadmap
 
 ## Real admin data and public authentication (December 3, 2026)
-- [ ] Audit all admin metrics, charts, activity and system statuses against real data sources
-- [ ] Replace unsupported admin values with explicit unavailable states; preserve real records and dashboard design
-- [ ] Remove controllable Lovable branding, the public admin padlock, and owner/admin links from public authentication
-- [ ] Simplify public Sign Up and Sign In; route appropriate CTAs to “Get Started for Free” and the Creator Workspace
-- [ ] Preserve separate server-side owner authorization and verify ordinary users cannot access admin functionality
-- [ ] Test public pages, authentication, password recovery, admin access, real-data states, and desktop/mobile behavior
-- [ ] Report exact changes and remaining configuration; do not merge PR #21 or deploy to Production
+- [x] Audit all active admin metrics, charts, activity and statuses against their sources
+- [x] Replace active prototype reporting with protected real waitlist/Clerk/Neon readers and independent unavailable states
+- [x] Remove the public padlock and owner links; attempted platform badge removal (blocked: Pro plan and editor role required)
+- [x] Public Sign Up and Sign In share Clerk forms, collect full name and confirmation, and redirect completed authentication to Creator Workspace
+- [x] Preserve server-side owner-cookie authorization; verify login/logout, real waitlist directory and unauthorized endpoint tests
+- [x] Run 52 focused tests; browser-check desktop flow and mobile overflow without database writes
+- [ ] Verify actual public signup, existing-user login and password-reset delivery (blocked: absent Clerk server configuration and no authorised Clerk test account)
+- [ ] Verify real contact and registered-user counts (blocked: DATABASE_URL and CLERK_SECRET_KEY absent in this environment)
+- [ ] Remove hosting badge (blocked: Pro plan and editor role required)
+- [ ] Finish mobile visual verification (blocked: credits exhausted; captured form image was inconclusive)
+- [x] Report exact changes and remaining configuration; no PR #21 merge or production deployment
 
 ## Admin access and deployment verification (December 2, 2026)
 - [ ] Verify stored admin profile details through Clerk (blocked: Clerk server credentials absent in Lovable; no verified Clerk session)

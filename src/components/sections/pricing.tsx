@@ -116,8 +116,8 @@ export function Pricing({ headline = true }: { headline?: boolean }) {
                   size="pill"
                   className="mt-8 w-full"
                 >
-                  <Link to="/" hash="waitlist">
-                    Join the waitlist
+                  <Link to="/sign-up">
+                    Get Started for Free
                   </Link>
                 </Button>
               </article>

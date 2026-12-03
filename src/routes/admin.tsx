@@ -14,7 +14,7 @@ export const Route = createFileRoute("/admin")({
       { title: "COSAi Command Centre" },
       {
         name: "description",
-        content: "Private COSAi operations prototype with simulated records and controls.",
+        content: "Private COSAi operations with verified data sources and protected access.",
       },
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: "COSAi Command Centre" },

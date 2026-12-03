@@ -73,7 +73,7 @@ export function AdminLogin({
                 Command Centre
               </CardTitle>
               <CardDescription className="mt-2 leading-6">
-                A private workspace for product operations and simulated service controls.
+                A private workspace for verified COSAi operations.
               </CardDescription>
             </div>
           </CardHeader>
@@ -149,8 +149,8 @@ export function AdminLogin({
             )}
 
             <p className="border-t border-border/70 pt-4 text-xs leading-5 text-muted-foreground">
-              This console is restricted to the COSAi owner. Prototype records are simulated and are
-              not connected to customer, waitlist, billing, or provider systems.
+              This console is restricted to the COSAi owner. Only verified records are displayed;
+              unconnected services are clearly marked.
             </p>
           </CardContent>
         </Card>
