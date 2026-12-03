@@ -1,5 +1,14 @@
 # CreatorOS AI roadmap
 
+## Real admin data and public authentication (December 3, 2026)
+- [ ] Audit all admin metrics, charts, activity and system statuses against real data sources
+- [ ] Replace unsupported admin values with explicit unavailable states; preserve real records and dashboard design
+- [ ] Remove controllable Lovable branding, the public admin padlock, and owner/admin links from public authentication
+- [ ] Simplify public Sign Up and Sign In; route appropriate CTAs to “Get Started for Free” and the Creator Workspace
+- [ ] Preserve separate server-side owner authorization and verify ordinary users cannot access admin functionality
+- [ ] Test public pages, authentication, password recovery, admin access, real-data states, and desktop/mobile behavior
+- [ ] Report exact changes and remaining configuration; do not merge PR #21 or deploy to Production
+
 ## Admin access and deployment verification (December 2, 2026)
 - [ ] Verify stored admin profile details through Clerk (blocked: Clerk server credentials absent in Lovable; no verified Clerk session)
 - [x] Pause automatic Vercel Production builds before saving changes (owner approved; Preview builds remain enabled)
