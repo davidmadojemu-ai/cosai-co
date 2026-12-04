@@ -1,5 +1,12 @@
 # CreatorOS AI roadmap
 
+## Final verification and watermark removal (December 4, 2026)
+- [x] Check public website, account pages and admin entry at mobile and desktop sizes; no horizontal overflow or public owner links
+- [x] Verify no visible Lovable branding component exists in public/admin source; preserve operational integrations
+- [x] Re-run 31 focused admin reporting, authorization and account routing tests successfully
+- [ ] Hide platform-injected badge across public and admin pages (blocked: workspace is Free; tool requires Pro or higher and editor access)
+- [x] Preserve production deployment pause and PR #21; no deployment or merge
+
 ## Real admin data and public authentication (December 3, 2026)
 - [x] Audit all active admin metrics, charts, activity and statuses against their sources
 - [x] Replace active prototype reporting with protected real waitlist/Clerk/Neon readers and independent unavailable states
@@ -10,7 +17,7 @@
 - [ ] Verify actual public signup, existing-user login and password-reset delivery (blocked: absent Clerk server configuration and no authorised Clerk test account)
 - [ ] Verify real contact and registered-user counts (blocked: DATABASE_URL and CLERK_SECRET_KEY absent in this environment)
 - [ ] Remove hosting badge (blocked: Pro plan and editor role required)
-- [ ] Finish mobile visual verification (blocked: credits exhausted; captured form image was inconclusive)
+- [x] Finish mobile visual verification (December 4: settled sign-up and admin entry checked; no overflow)
 - [x] Report exact changes and remaining configuration; no PR #21 merge or production deployment
 
 ## Admin access and deployment verification (December 2, 2026)
