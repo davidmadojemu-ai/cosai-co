@@ -1,3 +1,12 @@
+## Phase 1 — Creator Workspace and AI Script Writer (December 4, 2026)
+- [ ] Audit Clerk, Neon and Supabase configuration without exposing credentials; identify manual setup
+- [ ] Build authenticated Creator Workspace navigation: Overview, AI Script Writer, My Scripts, Usage & Credits, Settings
+- [ ] Add secure Gemini script generation, humanization and translation with all requested formats and inputs
+- [ ] Enforce two complete free generations per calendar month server-side; failed generations do not deduct usage
+- [ ] Add private per-user script save, edit, rename, delete, copy, export and history
+- [ ] Prepare legitimate public-video reference research with real source links and no fabricated results
+- [ ] Add focused tests and verify desktop/mobile workspace flows; preserve admin, public design, PR #21 and production pause
+
 # CreatorOS AI roadmap
 
 ## Final verification and watermark removal (December 4, 2026)
