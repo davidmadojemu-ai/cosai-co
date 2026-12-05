@@ -79,7 +79,7 @@ export function safeGeminiError(error: unknown): Error {
     if (error.code === "payment_required") {
       return new Error("AI generation is temporarily unavailable because workspace credits need attention. No usage was deducted.");
     }
-    if (error.code === "rate_limit") {
+    if (error.code === "rate_limited") {
       return new Error("Gemini is busy right now. Please wait before trying again. No usage was deducted.");
     }
   }
