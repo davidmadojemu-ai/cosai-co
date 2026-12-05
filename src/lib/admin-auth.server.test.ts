@@ -1,4 +1,12 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const sessions = vi.hoisted(() => new Map<string, number>());
+vi.mock("./admin-session-store.server", () => ({
+  rememberAdminSession: vi.fn(async (token: string, expiresAt: number) => { sessions.set(token, expiresAt); }),
+  adminSessionIsActive: vi.fn(async (token: string, now: number) => (sessions.get(token) ?? 0) > now),
+  revokeAdminSession: vi.fn(async (token: string) => { sessions.delete(token); }),
+}));
+import { adminSessionIsActive, rememberAdminSession, revokeAdminSession } from "./admin-session-store.server";
 
 import {
   ADMIN_LOGIN_WINDOW_MS,
@@ -21,7 +29,11 @@ const secrets = {
 };
 
 describe("server-only admin authentication", () => {
-  beforeEach(() => resetAdminLoginFailuresForTests());
+  beforeEach(() => {
+    resetAdminLoginFailuresForTests();
+    sessions.clear();
+    vi.clearAllMocks();
+  });
 
   it("accepts secrets only when both values meet minimum lengths", () => {
     expect(
@@ -92,6 +104,33 @@ describe("server-only admin authentication", () => {
 
     clearAdminLoginFailures(key);
     expect(loginThrottleSeconds(key, now + 5_000)).toBe(0);
+  });
+
+  it("rejects a retained signed token after logout without revoking another session", async () => {
+    const now = 1_000_000;
+    const token = await createAdminSessionToken(secrets, now, "abcdefghijklmnop");
+    const other = await createAdminSessionToken(secrets, now, "qrstuvwxyzabcdef");
+    await expect(verifyAdminSessionToken(token, secrets, now + 1)).resolves.toBe(true);
+    await revokeAdminSession(token);
+    await expect(verifyAdminSessionToken(token, secrets, now + 2)).resolves.toBe(false);
+    await expect(verifyAdminSessionToken(other, secrets, now + 2)).resolves.toBe(true);
+  });
+
+  it("rejects a correctly signed token absent from the durable register", async () => {
+    const token = await createAdminSessionToken(secrets, 1_000_000, "abcdefghijklmnop");
+    sessions.clear();
+    await expect(verifyAdminSessionToken(token, secrets, 1_000_001)).resolves.toBe(false);
+  });
+
+  it("fails closed when session storage cannot validate access", async () => {
+    const token = await createAdminSessionToken(secrets, 1_000_000, "abcdefghijklmnop");
+    vi.mocked(adminSessionIsActive).mockResolvedValueOnce(false);
+    await expect(verifyAdminSessionToken(token, secrets, 1_000_001)).resolves.toBe(false);
+  });
+
+  it("does not issue a token when durable registration fails", async () => {
+    vi.mocked(rememberAdminSession).mockRejectedValueOnce(new Error("Storage unavailable"));
+    await expect(createAdminSessionToken(secrets)).rejects.toThrow("Storage unavailable");
   });
 
   it("sets and clears a secure, HttpOnly, same-site session cookie", () => {

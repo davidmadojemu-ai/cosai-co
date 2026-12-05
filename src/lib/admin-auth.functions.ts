@@ -66,9 +66,20 @@ export const loginAdmin = createServerFn({ method: "POST" })
 
 export const logoutAdmin = createServerFn({ method: "POST" }).handler(async () => {
   setResponseHeader("Cache-Control", "no-store");
-  const { ADMIN_SESSION_COOKIE, isSameOriginMutation } = await import("./admin-auth.server");
+  const { ADMIN_SESSION_COOKIE, isSameOriginMutation, readAdminCookie } = await import("./admin-auth.server");
   const request = getRequest();
   if (!isSameOriginMutation(request)) return { ok: false } as const;
+
+  const token = readAdminCookie(request);
+  if (token) {
+    const { revokeAdminSession } = await import("./admin-session-store.server");
+    try {
+      await revokeAdminSession(token);
+    } catch {
+      // Do not report successful sign-out while the retained token is active.
+      return { ok: false } as const;
+    }
+  }
 
   setCookie(ADMIN_SESSION_COOKIE, "", {
     httpOnly: true,

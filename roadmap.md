@@ -1,3 +1,8 @@
+## Selected security fixes (December 5, 2026)
+- [x] Persist revocable owner sessions and reject retained cookies after logout; verify login, session checks and private reporting
+- [ ] Protect paid companion replies from anonymous requests (held: confirmation needed before restricting existing public access)
+- [ ] Update only the two selected scan findings (admin-session finding fixed; companion remains active pending approval); preserve customer records and production pause
+
 ## Phase 1 — Creator Workspace and AI Script Writer (December 4, 2026)
 - [ ] Audit Clerk, Neon and Supabase configuration without exposing credentials; identify manual setup
 - [ ] Build authenticated Creator Workspace navigation: Overview, AI Script Writer, My Scripts, Usage & Credits, Settings

@@ -1,4 +1,5 @@
 import { compare, hash } from "bcryptjs";
+import { adminSessionIsActive, rememberAdminSession } from "./admin-session-store.server";
 
 export const ADMIN_OWNER_EMAIL = "davidmadojemu@gmail.com";
 export const ADMIN_SESSION_COOKIE = "cosai_admin_session";
@@ -106,7 +107,9 @@ export async function createAdminSessionToken(
   const payload = `v2:${ADMIN_OWNER_EMAIL}:${expiresAt}:${nonce}:${secrets.password}`;
   const key = await createHmacKey(secrets.sessionSecret);
   const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(payload)));
-  return `${expiresAt}.${nonce}.${toBase64Url(signature)}`;
+  const token = `${expiresAt}.${nonce}.${toBase64Url(signature)}`;
+  await rememberAdminSession(token, expiresAt);
+  return token;
 }
 
 export async function verifyAdminSessionToken(
@@ -133,12 +136,13 @@ export async function verifyAdminSessionToken(
 
   const payload = `v2:${ADMIN_OWNER_EMAIL}:${expiresAt}:${nonce}:${secrets.password}`;
   const key = await createHmacKey(secrets.sessionSecret);
-  return crypto.subtle.verify(
+  const validSignature = await crypto.subtle.verify(
     "HMAC",
     key,
     toArrayBuffer(signature),
     toArrayBuffer(encoder.encode(payload)),
   );
+  return validSignature && await adminSessionIsActive(token, now);
 }
 
 export function loginThrottleSeconds(key: string, now = Date.now()) {

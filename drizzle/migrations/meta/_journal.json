@@ -8,6 +8,13 @@
       "when": 1794725607476,
       "tag": "0000_waitlist_and_contact",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796430552396,
+      "tag": "0001_revocable_admin_sessions",
+      "breakpoints": true
     }
   ]
 }
