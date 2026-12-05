@@ -1,3 +1,14 @@
+## Master platform foundation, Script Studio and billing (December 5, 2026)
+- [ ] Audit Clerk, external Supabase, Neon, Vercel, admin, contact and deployment dependencies without exposing credentials
+- [ ] Preserve all existing records; prepare a verified external-Supabase schema and contact migration plan before retiring any Neon dependency
+- [ ] Finish the authenticated responsive Creator Workspace with real empty, loading and error states
+- [ ] Complete private Script Studio generation, editing, projects, humanization, translation and history through the configured Gemini model
+- [ ] Enforce two free complete generations per UTC month atomically; failed generations consume nothing
+- [ ] Add configurable credit costs and provisional NGN/USD package configuration; keep checkout unavailable until merchant eligibility and credentials are verified
+- [ ] Add server-verified, idempotent Paystack checkout/webhook foundations without simulating payments
+- [ ] Extend real admin reporting only where authoritative records exist
+- [ ] Test authorization, data isolation, generation, allowance, billing safeguards, routes and mobile layouts; no Production deployment or PR #21 merge
+
 ## Selected security fixes (December 5, 2026)
 - [x] Persist revocable owner sessions and reject retained cookies after logout; verify login, session checks and private reporting
 - [ ] Protect paid companion replies from anonymous requests (held: confirmation needed before restricting existing public access)
