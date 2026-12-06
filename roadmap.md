@@ -8,6 +8,7 @@
 - [ ] Add server-verified, idempotent Paystack checkout/webhook foundations without simulating payments
 - [ ] Extend real admin reporting only where authoritative records exist
 - [ ] Test authorization, data isolation, generation, allowance, billing safeguards, routes and mobile layouts; no Production deployment or PR #21 merge
+- [ ] Reconcile the new USD-only package requirement: Starter 20/$4.99, Creator 50/$9.99, Pro 120/$19.99, Studio 280/$39.99; verify merchant USD eligibility before enabling checkout
 
 ## Selected security fixes (December 5, 2026)
 - [x] Persist revocable owner sessions and reject retained cookies after logout; verify login, session checks and private reporting
