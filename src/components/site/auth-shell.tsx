@@ -100,12 +100,12 @@ export function AuthShell({
       <section className="relative flex min-h-[92vh] items-center overflow-hidden pb-16 pt-28 md:pt-32">
         <DriftingBackdrop />
         <div className="container-page relative grid w-full items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* 3D scene: above the form on mobile, right column on desktop */}
+          {/* Account forms come before decoration on phones; keep the desktop split unchanged. */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.1, ease: EASE }}
-            className="relative order-1 h-[260px] overflow-hidden rounded-[2rem] border border-hairline bg-surface/40 sm:h-[340px] lg:order-2 lg:h-[620px]"
+            className={`relative h-[260px] overflow-hidden rounded-[2rem] border border-hairline bg-surface/40 sm:h-[340px] lg:order-2 lg:h-[620px] ${source === "account" ? "order-2" : "order-1"}`}
           >
             <div className="h-full w-full lg:hidden">
               <CreativeUniverse mode={mode} compact />
@@ -120,7 +120,7 @@ export function AuthShell({
           </motion.div>
 
           <motion.div
-            className="order-2 mx-auto w-full max-w-lg lg:order-1"
+            className={`mx-auto w-full max-w-lg lg:order-1 ${source === "account" ? "order-1" : "order-2"}`}
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } } }}

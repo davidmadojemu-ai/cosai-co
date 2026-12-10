@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PrivateEnvironmentGate } from "@/components/site/private-environment-gate";
+import { CreatorWorkspace } from "@/components/site/creator-workspace";
 
 export const Route = createFileRoute("/workspace")({
   head: () => ({
@@ -8,7 +8,7 @@ export const Route = createFileRoute("/workspace")({
       { title: "Creator Workspace — COSAi" },
       {
         name: "description",
-        content: "Creator workspace access is not enabled in this preview.",
+        content: "Generate, edit and save private scripts in your COSAi Creator Workspace.",
       },
       { property: "og:title", content: "Creator Workspace — COSAi" },
       { property: "og:description", content: "Your COSAi creator account and workspace launch status." },
@@ -21,5 +21,5 @@ export const Route = createFileRoute("/workspace")({
 });
 
 function CreatorWorkspacePage() {
-  return <PrivateEnvironmentGate environment="creator" />;
+  return <CreatorWorkspace />;
 }

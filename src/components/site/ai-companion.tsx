@@ -760,7 +760,7 @@ export function AiCompanion() {
           initial={reaction ? { x: 0, rotate: 0, scale: 1 } : false}
           animate={
             reduced
-              ? {}
+              ? { y: 0, scale: 1 }
               : reaction
                 ? {
                     x: [0, -7, 6, -5, 4, -2, 0],
