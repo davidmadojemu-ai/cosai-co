@@ -3,9 +3,10 @@
 - [x] Verify original waitlist: 116 rows / 116 unique valid emails; anonymous read denied
 - [x] Inventory existing Cloud tables and users; prepare the smallest file plan and safe migration checkpoint in `docs/launch-phase-1-audit.md`
 - [x] Run 55 isolated current-flow tests for waitlist privacy, account handling and admin authorization; no live signup records created
-- [ ] Approve core-data destination and identity/contact migration sequence (waits on owner approval; keep source rows and current admin access intact)
+- [x] Record owner's data-location choice: Cloud account sign-in only; keep existing core/contact and waitlist data in their original stores
+- [x] Revise Phase 1 approach to private Cloud-to-legacy identity mapping without business-data relocation
 - [ ] Obtain authorized read-only Clerk/Neon inventories (server credentials absent here; do not assume zero users or records)
-- [ ] Implement and verify Cloud-only account auth, profiles, protected roles and additive identity mapping after the checkpoint is approved
+- [ ] Implement and verify Cloud-only account auth, profiles, protected roles and additive identity mapping after existing-account/ownership inventories are reviewed; preserve current sign-in meanwhile
 - [ ] Confirm owner login before retiring any auth path; keep Clerk installed until confirmed
 - [ ] Stop after Phase 1; do not start Phase 2 without a new Continue
 
