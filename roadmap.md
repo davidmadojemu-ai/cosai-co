@@ -12,17 +12,20 @@ Latest target (05:53 UTC): Lovable hosting/authentication/custom domain, Supabas
 - [x] Run all 79 application tests and production build successfully after the launch UI fixes
 - [ ] Verify authenticated registration/login/dashboard/generate/edit/save/history end to end (blocked: Clerk server credentials and original DATABASE_URL missing; no authorized test account)
 - [ ] Inspect original scripts/script_usage tables and UTC reset behavior (blocked: original DATABASE_URL missing; review primary database choice before schema/data changes)
-- [ ] Deploy only if all core checks pass; otherwise report blockers and do not deploy
+- [x] Record deployment decision: do not deploy because authenticated end-to-end core checks remain blocked; details in docs/launch-verification.md
 
 ## Revised architecture and domain tasks
-- [ ] Confirm the primary Supabase location and whether user profiles are needed (questions open)
+- [x] Confirm owner choices: original Supabase remains primary; profiles and protected roles are required; no custom domain is owned
+- [ ] Prepare profiles and protected roles around Cloud identities without moving existing business records (held until account preservation is verified)
 - [ ] Obtain authorized read-only access to existing Clerk accounts and original core/contact records; preserve identities and ownership before removing Clerk (credentials missing; request no exports)
+- [x] Inventory current original database API and storage without writes: only waitlist exposed, zero buckets; Cloud has zero auth accounts (not evidence of zero Clerk accounts)
 - [ ] Implement flexible Lovable Cloud account auth and retire Clerk only after preservation and owner-access checks pass
 - [ ] Verify primary database storage, grants and RLS without overwriting original records
-- [ ] Connect the owner's exact domain through Lovable, verify DNS/HTTPS and set primary (domain question open)
-- [ ] Verify custom-domain routes, callbacks, API requests and social metadata after domain setup
-- [ ] Link Paystack and verify USD merchant eligibility before enabling real checkout (connection exists but is not currently linked)
-- [ ] Connect Resend and verify the owner's sender domain before transaction emails (no connection found)
+- [x] Retain the current Lovable address; custom-domain connection deferred because the owner has no domain
+- [ ] Verify custom-domain routes/callbacks/API/share metadata if a domain is later supplied (blocked: no domain owned)
+- [x] Link existing Paystack connection (live mode); no transaction created
+- [ ] Verify USD merchant eligibility before enabling real checkout
+- [ ] Connect Resend and verify sender domain before transaction emails (connection request declined; no domain owned; sending disabled)
 - [ ] Repeat full registration/login/dashboard/generate/edit/save/history/payment/email checks before deployment
 
 Deferred: new unrelated features, marketing redesign, PR #21 and unreviewed destructive data changes.
