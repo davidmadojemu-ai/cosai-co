@@ -1,0 +1,587 @@
+{
+  "meta": {
+    "name": "COSAi",
+    "package": "@ws-ef23cc37e51c30c2ecec/cef467cc-63ca-4c95-8e7e-b793f95c9a39",
+    "version": "1.0.0",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "starter_template": "custom_design_system_tailwind",
+    "theme_files": [
+      "src/lib/theme.ts",
+      "src/styles.css"
+    ],
+    "source_type": "local",
+    "source_manifest": {
+      "#enrichment": "9d9430e49c31b426f32c49ede9e0a055ea09abbb9823a552cee840e4e67553c1",
+      ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/north-star/north-star.md": "6a41f07fa78ed6cb23be934607bf9f90",
+      ".lovable/project.json": "b5df2d8be39803694220ec51a65aac38",
+      ".lovable/reviews/admin-access.md": "d6da906d9b73b383db5f403e8fbb47dc",
+      ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
+      ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
+      "AGENTS.md": "26798b27172176eeab52882dfd44e7c3",
+      "README.md": "c480f8321a4f64d378fe16803517ad8e",
+      "bunfig.toml": "44f440fc23b426e3176ee72e92f8f9f0",
+      "components.json": "30d3d035361ce807021f5c54620962e9",
+      "db/cosai-platform-foundation.sql": "3ff64d42da4f6fef14c6e22646be8ab2",
+      "db/creator_workspace.sql": "2947d7b998f8ad822d9e79ded904cb34",
+      "docs/launch-phase-1-audit.md": "e5d7284415fffa18fb8888ff2ad7d36e",
+      "docs/launch-verification.md": "4d9000fcf3ee60d781e630685fa1de5e",
+      "docs/platform-migration-plan.md": "755314815d70f0baa33a4ff88dde6082",
+      "drizzle.config.ts": "011f5bf89dcf3d5f2257ad47bad2245b",
+      "drizzle/migrations/0000_waitlist_and_contact.sql": "e9361cad1d1396e943803d572e910b93",
+      "drizzle/migrations/0001_revocable_admin_sessions.sql": "28d991afbb0b58376b76a96ce6c102e5",
+      "drizzle/migrations/meta/0000_snapshot.json": "12e479484219852f0a0579e5e97d48d4",
+      "drizzle/migrations/meta/0001_snapshot.json": "3319d0183d74ab4d3dd3d1e12b397743",
+      "drizzle/migrations/meta/_journal.json": "c322c7dd7cd9d5896f30442c08905218",
+      "drizzle/schema.ts": "a60267d05d7dd11572f02686241f37c6",
+      "eslint.config.js": "345bdd57e188e0e4525edcd00e5003f5",
+      "package.json": "b8cdb9a97b770e1de134eceb705b57a0",
+      "public/admin-ops-globe-texture.png": "d4c88ae5794e733dbd74ad46ac18d8e3",
+      "public/cosai-product-walkthrough-poster.jpg": "89c34b0fb4ac4b813756b6cc742a15b5",
+      "public/cosai-product-walkthrough.mp4": "72e58b214c3322aaea5ae7f29ac4f04c",
+      "public/favicon.png": "c7e117f7cabe4e0d3956aae82a448960",
+      "public/robots.txt": "f9dff89adf98833e676de2205921996a",
+      "roadmap.md": "ede302ff1beef329aaaf568788306fbe",
+      "src/ai-gateway.types.ts": "052c89f386ce8f08143cd377e5f3f7fc",
+      "src/assets/logos/google-flow-mark.png": "c5cf293022b3086d301e93efc289e9d1",
+      "src/assets/logos/google-flow-mark.png.asset.json": "c95085e53f90b765f364e5135547a26e",
+      "src/assets/logos/hailuo-mark.png": "5514253ec239a9173e25472561e6db46",
+      "src/assets/logos/hailuo-mark.png.asset.json": "d8be7b242e17989a83cf5f3cce43768e",
+      "src/assets/logos/higgsfield-mark.png": "d013fcf831b2e30280e91bf10970bdc2",
+      "src/assets/logos/higgsfield-mark.png.asset.json": "9ec5f6cd20db327c96630b0854d44950",
+      "src/assets/logos/humanizer-mark.png": "d47aa0e75e02815ca14f71cc527738d3",
+      "src/assets/logos/humanizer-mark.png.asset.json": "107d99aee61e404bf1a0716dc5895d98",
+      "src/assets/logos/kling-mark.png": "0404da742db21c30a16c0052f71392f1",
+      "src/assets/logos/kling-mark.png.asset.json": "25008e76b3cd34fed47a7fcc4afe38f0",
+      "src/assets/logos/runway-mark.png": "7cd26dcb708dd309b04d60cd9347a98e",
+      "src/assets/logos/runway-mark.png.asset.json": "927019b82c843a3699e00a86b2622de7",
+      "src/assets/studios/ai-video-input.mp4.asset.json": "0441f0265ee6a144ba584f50545f1877",
+      "src/assets/studios/ai-video-output.mp4.asset.json": "ac149c050bf88cd1a03c59864d835b90",
+      "src/assets/studios/roblox-gameplay.jpg.asset.json": "0b73ed4d504d5e97090f65c31dabfa20",
+      "src/assets/studios/roblox-run.jpg.asset.json": "8f1fed14fd696737797f267c3f77f08a",
+      "src/assets/studios/sora-thumbnail.jpg.asset.json": "461284a028b5ba761d1714f23854e96f",
+      "src/components/admin/activity-globe.tsx": "9ad7386ead062ccabbc2c345ec0a770b",
+      "src/components/admin/admin-command-centre.tsx": "977ad59727c1585d66c9ff0a970de448",
+      "src/components/admin/admin-live-sections.tsx": "03a8f9b04fa45f93f9ca5ebee877a315",
+      "src/components/admin/admin-login.tsx": "92fc08f1b8f36bc9ac076ce95c848b0f",
+      "src/components/admin/admin-sections.tsx": "205d7c0eb916e365b2ff4e40469ad5e1",
+      "src/components/admin/admin-ui.tsx": "eae69b1159152fa1de7ef936c6255b47",
+      "src/components/admin/command-centre-shell.tsx": "a6fd78d1616a85e52b28b2a2751ec85a",
+      "src/components/brand/logo-paths.ts": "9e16a3abf982bb6e493c2230ee6a32d1",
+      "src/components/brand/logo.tsx": "0d9f2503946132eab6c136bef6c828dc",
+      "src/components/brand/social-logos.tsx": "e179667ca376e9a2a0e2cb3a2388de4f",
+      "src/components/brand/tool-logos.tsx": "495c7fcd4857822cf77d8760a189c308",
+      "src/components/sections/benefits.tsx": "b045574e328b18b318619b9d1475a69e",
+      "src/components/sections/countdown.tsx": "fce243c7c958275d5f8e354357d61d0c",
+      "src/components/sections/ecosystem.tsx": "6173d0cad2b93ae2682549247a306aa5",
+      "src/components/sections/features-list.tsx": "a08839f91523ab10809c63f616dc993e",
+      "src/components/sections/hero.tsx": "487394c1a8114803b5e2c2142b662c92",
+      "src/components/sections/hub-parts.tsx": "9794d5df3fb8db2c2841ac960bd731cb",
+      "src/components/sections/legal-page.tsx": "bb3cbcd55584ab8c3a159fa7fcf124ea",
+      "src/components/sections/page-hero.tsx": "e89953dfc1ffef69cd7b80b17187541c",
+      "src/components/sections/pricing.tsx": "5e59e5f5372f7241b9041005a4c2b84e",
+      "src/components/sections/social-distribution.tsx": "12d7a9ca7a58f9b24e0e0f9f061559ac",
+      "src/components/sections/studio-showcase.tsx": "caf37caa7b2c5bf3f7e95a5d4c20ca04",
+      "src/components/sections/studio-stages.tsx": "790700c1351feb522eb5f8119f8f8011",
+      "src/components/sections/testimonials.tsx": "8e7058ecdd76d5322bc8a975be024bdb",
+      "src/components/sections/waitlist-form.tsx": "7979de23036500939f9d1a3304a845f5",
+      "src/components/sections/waitlist.tsx": "688cfc0b584cf1376619e4ae749895ee",
+      "src/components/sections/workflow.tsx": "1ba407b4dd6c60a3d26afcf94ebc3fc6",
+      "src/components/sections/workspace-demo.tsx": "469a1148c72465639f8a99b259892b6e",
+      "src/components/site/account-auth-page.tsx": "6b20af92f9bcbc955841d1ccbdd912f9",
+      "src/components/site/ai-companion.tsx": "31b08de02cc03b6adec9913c96068dc8",
+      "src/components/site/animated-number.tsx": "296a6d5e18cd210b75814e395e90e233",
+      "src/components/site/auth-shell.tsx": "686ce6df2ba9deac7339e0f7934b0fb2",
+      "src/components/site/creator-workspace.test.tsx": "73ff914a662a4e29bc1ddb736922503b",
+      "src/components/site/creator-workspace.tsx": "cf2e413caa13494bf60fc5aa93f1bf95",
+      "src/components/site/owner-sign-in-form.tsx": "9a89ed2287755b64802d996c1d6817f3",
+      "src/components/site/private-environment-gate.tsx": "4214525ea6e991720c6d4279778cb7bc",
+      "src/components/site/reveal.tsx": "e88275f185949d7b9c9d1d14b5d6a52b",
+      "src/components/site/scene-3d.tsx": "03b986f403b5711056ba47675d755983",
+      "src/components/site/site-footer.tsx": "cec03edbf11cc3901ce0d4b30f188662",
+      "src/components/site/site-header.tsx": "7efd371b32094cd87b50453b1a755857",
+      "src/components/site/smooth-scroll.tsx": "2149a36479522b2b5452c144565f5ab1",
+      "src/components/site/social-icons.tsx": "e185426baea023297d4b589ed3c414cd",
+      "src/components/site/theme-control.tsx": "e75610a2ca714bb4062c1a69f124026d",
+      "src/components/site/youtube-player.tsx": "9de3135430e7ff80ce6f5ccedf50d4e2",
+      "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
+      "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
+      "src/components/ui/alert.tsx": "f993d7e96b1e25ce50e68ed97e11d2a8",
+      "src/components/ui/aspect-ratio.tsx": "c5c364545e1b25a94e9e752cd67ad048",
+      "src/components/ui/avatar.tsx": "72989cd32f72c4122802540ef32525a5",
+      "src/components/ui/badge.tsx": "81cade001fc4260f9943e18dcd79449b",
+      "src/components/ui/breadcrumb.tsx": "bb9ac254f12662b20d5d50b84308bf3a",
+      "src/components/ui/button.tsx": "9697b5f3019d5ca01cd9d2cbf0c0d997",
+      "src/components/ui/calendar.tsx": "d849cc610e2683271f3f1c47d093cf30",
+      "src/components/ui/card.tsx": "d6c48ea36221b9cdc3576d305d12d5d5",
+      "src/components/ui/carousel.tsx": "e324c68ae00cd5aed49317638abd429a",
+      "src/components/ui/chart.tsx": "6a3baf94f2e89f1f97d4d7a28f3622d2",
+      "src/components/ui/checkbox.tsx": "f78aac270ca482c8c2cb907ef6260462",
+      "src/components/ui/collapsible.tsx": "767631bbc344945c236f185f4078d71d",
+      "src/components/ui/command.tsx": "014782599cc838b021ec68b07ad4ea02",
+      "src/components/ui/context-menu.tsx": "3ba8244ea23df34a1dba92f3a1230dad",
+      "src/components/ui/dialog.tsx": "ef4fe8e7de8675730afe3d633b260e09",
+      "src/components/ui/drawer.tsx": "8be333e8fd8e42576b1b5f72f07f4337",
+      "src/components/ui/dropdown-menu.tsx": "28d6e98d3c7811fc0514bfa69416f087",
+      "src/components/ui/form.tsx": "1b0aa6302b9017ea2a1307c22a1d2983",
+      "src/components/ui/hover-card.tsx": "1442794c5ca2a78d69e4e613b315ed3d",
+      "src/components/ui/input-otp.tsx": "65625f2f1c4d731a760aeed7b54459d1",
+      "src/components/ui/input.tsx": "1d4cc52a4cd8afb3e18e45bda942bb8a",
+      "src/components/ui/label.tsx": "7e35df4ca8edd0835efd97ca7937ef92",
+      "src/components/ui/menubar.tsx": "3c4121a1e78d3f424a7295381a8997d3",
+      "src/components/ui/navigation-menu.tsx": "e85351147a02b29577ff83d188b63c24",
+      "src/components/ui/pagination.tsx": "fac6cdbb4bbf78b273d85cd36d6cbb49",
+      "src/components/ui/popover.tsx": "f18aa1da2144f25ee60795c539c51bcd",
+      "src/components/ui/progress.tsx": "55c462e5c9dd678dcf2c0c510b014ac4",
+      "src/components/ui/radio-group.tsx": "0e1ace237a5da3197e3eb1e6683faba9",
+      "src/components/ui/resizable.tsx": "d9fcb9203c749fcab4e125a99bb12a86",
+      "src/components/ui/scroll-area.tsx": "87b65d3eb26f2b02ff35a7acea585ba5",
+      "src/components/ui/select.tsx": "31ea1bbd6671833b010b2e852c8a55d0",
+      "src/components/ui/separator.tsx": "433d163c4ffa00b59398a0c293198b5e",
+      "src/components/ui/sheet.tsx": "0221fbf97b69611b47fcbc10bb27669a",
+      "src/components/ui/sidebar.tsx": "83c1623eb50ebc370d7b1b84a542e369",
+      "src/components/ui/skeleton.tsx": "41b182e6e2fc3805960d41e767d4a972",
+      "src/components/ui/slider.tsx": "4752f1bfa26426988d325599e01c335b",
+      "src/components/ui/sonner.tsx": "97f59f60be3413196d095fcbf7383216",
+      "src/components/ui/switch.tsx": "82f5d8b0c59bb7ff305caa9f502e79ff",
+      "src/components/ui/table.tsx": "7cc889989d53894b659903c73aded96e",
+      "src/components/ui/tabs.tsx": "56e725558c2ce72c18243bf51717f385",
+      "src/components/ui/textarea.tsx": "c7aad96fb9545210d53135a96c76ed6b",
+      "src/components/ui/toggle-group.tsx": "ac26383acf721d116ca8e3ab5c5355d5",
+      "src/components/ui/toggle.tsx": "ee8c5adac74e7242b85b544db1a8fbad",
+      "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
+      "src/generated/ai-gateway/models.d.cts": "80b484079d3bd32803340f7d881199c7",
+      "src/generated/ai-gateway/models.d.ts": "80b484079d3bd32803340f7d881199c7",
+      "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
+      "src/hooks/use-waitlist-count.ts": "cfc6732d2fd6d4a8c55070f53070407c",
+      "src/integrations/supabase/auth-attacher.ts": "dad043cda134d909e52de0346c16625e",
+      "src/integrations/supabase/auth-middleware.ts": "eabaf8c8ba32205717921ce5f255185e",
+      "src/integrations/supabase/client.server.ts": "23f838ab7633e0a97e695f3c500d91aa",
+      "src/integrations/supabase/client.ts": "2e72a87ed578e0084537f2646f2d7e6a",
+      "src/integrations/supabase/cron-auth.ts": "6c04781ff98ada5977945fae55d39385",
+      "src/integrations/supabase/previewAuthStorage.ts": "14e7234aeffdd3cac17355f3f4c34dd3",
+      "src/integrations/supabase/types.ts": "0906f51baae25daf73a4318027ad7d49",
+      "src/lib/account-auth.test.ts": "fb4edf71afa8e2cac08ce4b0917d8981",
+      "src/lib/account-auth.ts": "1004420bd77f87beb648018a96355017",
+      "src/lib/admin-auth.functions.test.ts": "df704e86d7a8552e3512d9d86cb9c3b2",
+      "src/lib/admin-auth.functions.ts": "24cb5c7b21cb1d8c6430a6413e2d70ff",
+      "src/lib/admin-auth.server.test.ts": "939546b94b4eecd59c64172fdb7e4de0",
+      "src/lib/admin-auth.server.ts": "93546620e247a9ed8badef86c32337fb",
+      "src/lib/admin-data.functions.test.ts": "2bdcefa49af96890996f4ef99bc26eef",
+      "src/lib/admin-data.functions.ts": "77cf7a2be5af570bbeb0bde4b88adc21",
+      "src/lib/admin-data.server.test.ts": "f6e379e2e8391597cdc38efa3bc03968",
+      "src/lib/admin-data.server.ts": "f6c80d649e059596f35ce027f886b03b",
+      "src/lib/admin-data.test.ts": "99b5866d7c18d26dbe5b25aa26abbf99",
+      "src/lib/admin-data.ts": "47fa7cd0a9fa7c6fa5ddaa0204cd0a72",
+      "src/lib/admin-prototype.test.ts": "2c1952a44aba518d8a5c503dc042edba",
+      "src/lib/admin-prototype.ts": "7605b6d49f56f36d8f3f19d36ec0c468",
+      "src/lib/admin-session-store.server.test.ts": "bc36343d74d4800f513c0f5f35f69349",
+      "src/lib/admin-session-store.server.ts": "1b4449ea63d3b4f1a0b9aa8927b9cebc",
+      "src/lib/admin.functions.ts": "24798299f22f0f5e2e2b41e65e303eeb",
+      "src/lib/admin.server.ts": "943461cc7432b5a22c020b2a1a5842ef",
+      "src/lib/assistant-schema.test.ts": "60d687fdf251e28493630ddd73901b56",
+      "src/lib/assistant-schema.ts": "500036b7981a672b00a39865342260ab",
+      "src/lib/assistant.functions.ts": "2b3a23592a9dc92da471408bab38cdb5",
+      "src/lib/db.schema.ts": "7a6d7ed51af7e43b264d3a83c98ef714",
+      "src/lib/db.server.ts": "af21ced5af79608f603bf5b5b43b54f7",
+      "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
+      "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
+      "src/lib/gemini-script.server.test.ts": "fc2bc4b0b336ecd0bb61098cdeaa50c1",
+      "src/lib/gemini-script.server.ts": "53ee7d61fb7e314c15af88e530a39e19",
+      "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
+      "src/lib/owner.server.test.ts": "21d3888adbc221106a75bd995e596626",
+      "src/lib/owner.server.ts": "575ea788b8e7012a4757cd5915f72e74",
+      "src/lib/script-prompts.ts": "fadfac3d5dc55b93447049a6eebb3fd8",
+      "src/lib/script-schema.ts": "38d31aa5db3ed4fabdc5991ec03a26bc",
+      "src/lib/script-service.server.test.ts": "0848c944eaca74699bac45ea156ab857",
+      "src/lib/script-service.server.ts": "d4c20865364ac828359e3c1a4455efc0",
+      "src/lib/script-store.server.ts": "6cbd344ab84561cbac03ed61dc0a6098",
+      "src/lib/scripts.functions.ts": "c4401ccae494a30b3ac4a1a49f627c1f",
+      "src/lib/showcase-videos.ts": "d5915940948820f4d6060adb22729037",
+      "src/lib/site.ts": "82e1281eb35719c9840343adc4db5791",
+      "src/lib/theme.ts": "75efe65dab8accadb0086911bd6aacba",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/lib/waitlist-counter.test.ts": "e58ed75efc081a947c8593136c80aaa4",
+      "src/lib/waitlist-counter.ts": "ce38a8d4e879e09c614bf4158f7683f4",
+      "src/lib/waitlist-schema.ts": "59a9f0c738d55a5c0eb7afe1d13a448d",
+      "src/lib/waitlist.functions.test.ts": "fadc8f475f0653c638082873a880b7f3",
+      "src/lib/waitlist.functions.ts": "756b7b5eebe20457507d730491f0d49a",
+      "src/lib/waitlist.server.test.ts": "c27fdf99587f4d237c9fe3701f5c4f7a",
+      "src/lib/waitlist.server.ts": "09a410186a369a7f2b75ea1033a2a31c",
+      "src/routeTree.gen.ts": "49686c19396ccf07de3e3c18d570b924",
+      "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
+      "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
+      "src/routes/__root.tsx": "adac731f6d3107a349f8ee20953e40a0",
+      "src/routes/about.tsx": "883b8614ce537c36f09e2cf6592d569d",
+      "src/routes/account.sign-in.$.tsx": "4bf208d8a35e7abb01d4ead7f3e21127",
+      "src/routes/account.sign-up.$.tsx": "ea796a5a30b75e73de3a55f371ecdaae",
+      "src/routes/admin.tsx": "9a383a2634d91cc818e44b82e6c3fdb8",
+      "src/routes/contact.tsx": "44e2820d959192dca568ff38ff959405",
+      "src/routes/creator-tools.tsx": "ef0dc2b8ff00ae74cf6c4e2a62e13d0e",
+      "src/routes/ecosystem.tsx": "4bc8f5fa5d6acff2f325e973bcb5c09e",
+      "src/routes/features.tsx": "cebc4a8490f81b8d2171b26d58e1ca22",
+      "src/routes/how-it-works.tsx": "091ec557f73e0c39a8ed491a75ccfed4",
+      "src/routes/index.tsx": "28bc62c5e17c26aaabef4e0a479f76b8",
+      "src/routes/pricing.tsx": "d636bc3dce1858dda3929c9db393e36e",
+      "src/routes/privacy.tsx": "537b3632151aaad334014e8d0332ffdf",
+      "src/routes/sign-in.tsx": "8eaa3463083c7ca111a48bfe4eccac65",
+      "src/routes/sign-up.tsx": "8c65afcc8782d881343019db591d8a12",
+      "src/routes/terms.tsx": "1f1d4e84fda01d16c9791af1484df8ee",
+      "src/routes/workspace.tsx": "1ad3d0acdae9daa3eb4e142fda879390",
+      "src/server.ts": "f7ca129c82f16d20b51caae04fe2146d",
+      "src/start.ts": "96b819353a5a02f2cb8f4165b087377e",
+      "src/styles.css": "a89e6b4e94b7b0dbe913eb5948f1886a",
+      "src/test/app-routing.test.tsx": "af12a1ddc57883285422aeb4bd76f0ac",
+      "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
+      "supabase/config.toml": "b21d6a79d25cf0c0e27c24b315f3ce33",
+      "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
+      "vite.config.ts": "f15378a86c2d27218104d78f3275dc13",
+      "vitest.config.ts": "cdf9aff9538e6bc3eb92842264b030a9"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--glacier",
+        "raw": "oklch(0.8276 0.1013 230.32)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--matte",
+        "raw": "oklch(0.1779 0.0064 271.04)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--orange",
+        "raw": "oklch(0.7045 0.1926 39.23)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--signal",
+        "raw": "oklch(0.8849 0.1805 94.78)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--butter",
+        "raw": "oklch(0.9243 0.1151 95.75)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--volt",
+        "raw": "oklch(0.9437 0.2208 118.54)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--lilac",
+        "raw": "oklch(0.8112 0.1013 293.57)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--paper",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--mist",
+        "raw": "oklch(0.985 0.004 230)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "color-mix(in oklab, var(--matte) 4%, var(--paper))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "color-mix(in oklab, var(--matte) 62%, var(--paper))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "color-mix(in oklab, var(--matte) 18%, var(--butter))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "color-mix(in oklab, var(--matte) 5%, var(--butter))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--background",
+        "raw": "color-mix(in oklab, var(--matte) 94%, var(--lilac))",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-display",
+        "raw": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-sans",
+        "raw": "\"Geist\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-mono",
+        "raw": "\"Geist Mono\", ui-monospace, monospace",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-sm",
+        "raw": "calc(var(--radius) - 4px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-md",
+        "raw": "calc(var(--radius) - 2px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-xl",
+        "raw": "calc(var(--radius) + 4px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-2xl",
+        "raw": "calc(var(--radius) + 8px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-3xl",
+        "raw": "calc(var(--radius) + 14px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-4xl",
+        "raw": "calc(var(--radius) + 22px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius",
+        "raw": "0.875rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "shadow": [
+      {
+        "name": "--shadow-soft",
+        "raw": "0 24px 60px -28px color-mix(in oklab, var(--matte) 28%, transparent)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-bubble",
+        "raw": "0 18px 40px -16px color-mix(in oklab, var(--matte) 26%, transparent),\n    0 2px 6px -2px color-mix(in oklab, var(--matte) 10%, transparent)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-window",
+        "raw": "0 50px 120px -40px color-mix(in oklab, var(--matte) 38%, transparent),\n    0 0 0 1px color-mix(in oklab, var(--matte) 10%, transparent)",
+        "source": "src/styles.css"
+      }
+    ],
+    "other": [
+      {
+        "name": "--animate-marquee",
+        "raw": "marquee 40s linear infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-marquee-reverse",
+        "raw": "marquee 46s linear infinite reverse",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-float",
+        "raw": "float 7s ease-in-out infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-flow",
+        "raw": "flow 2.4s linear infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-pulse-dot",
+        "raw": "pulse-dot 2s ease-in-out infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-blob",
+        "raw": "blob 14s ease-in-out infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-caret",
+        "raw": "caret 1s steps(1) infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-orbit",
+        "raw": "orbit 90s linear infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-orbit-reverse",
+        "raw": "orbit-reverse 90s linear infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-bob",
+        "raw": "bob 6s ease-in-out infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-sway",
+        "raw": "sway 9s ease-in-out infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--surface-2",
+        "raw": "color-mix(in oklab, var(--glacier) 12%, var(--paper))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--hairline",
+        "raw": "color-mix(in oklab, var(--matte) 9%, var(--paper))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--hairline-strong",
+        "raw": "color-mix(in oklab, var(--matte) 17%, var(--paper))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--subtle",
+        "raw": "color-mix(in oklab, var(--matte) 42%, var(--paper))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--glow-orange",
+        "raw": "0 14px 40px -12px color-mix(in oklab, var(--orange) 60%, transparent)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--glow-glacier",
+        "raw": "0 10px 40px -10px color-mix(in oklab, var(--glacier) 70%, transparent)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--surface",
+        "raw": "color-mix(in oklab, var(--glacier) 4%, var(--matte))",
+        "source": "src/styles.css"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "ActivityGlobe",
+      "file": "src/components/admin/activity-globe",
+      "import_path": "",
+      "is_default": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/logos/google-flow-mark.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/google-flow-mark.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/logos/hailuo-mark.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/hailuo-mark.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/logos/higgsfield-mark.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/higgsfield-mark.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/logos/humanizer-mark.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/humanizer-mark.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/logos/kling-mark.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/kling-mark.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/logos/runway-mark.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/runway-mark.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/studios/ai-video-input.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/studios/ai-video-output.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/studios/roblox-gameplay.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/studios/roblox-run.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/studios/sora-thumbnail.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    }
+  ]
+}
