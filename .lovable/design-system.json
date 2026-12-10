@@ -2,7 +2,7 @@
   "meta": {
     "name": "COSAi",
     "package": "@ws-ef23cc37e51c30c2ecec/cef467cc-63ca-4c95-8e7e-b793f95c9a39",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system_tailwind",
@@ -14,9 +14,11 @@
     "source_manifest": {
       "#enrichment": "9d9430e49c31b426f32c49ede9e0a055ea09abbb9823a552cee840e4e67553c1",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/meta.yaml": "954a981e8847ec1692669dbb04ae9ae9",
       ".lovable/north-star/north-star.md": "6a41f07fa78ed6cb23be934607bf9f90",
       ".lovable/project.json": "b5df2d8be39803694220ec51a65aac38",
       ".lovable/reviews/admin-access.md": "d6da906d9b73b383db5f403e8fbb47dc",
+      ".lovable/sources.yaml": "7b06fa14a1e359f6f8ad003268634eb6",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
       "AGENTS.md": "26798b27172176eeab52882dfd44e7c3",
@@ -155,6 +157,7 @@
       "src/generated/ai-gateway/models.d.ts": "80b484079d3bd32803340f7d881199c7",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/hooks/use-waitlist-count.ts": "cfc6732d2fd6d4a8c55070f53070407c",
+      "src/index.ts": "464d80cc8cd8dd21931bd9b794c57411",
       "src/integrations/supabase/auth-attacher.ts": "dad043cda134d909e52de0346c16625e",
       "src/integrations/supabase/auth-middleware.ts": "eabaf8c8ba32205717921ce5f255185e",
       "src/integrations/supabase/client.server.ts": "23f838ab7633e0a97e695f3c500d91aa",
