@@ -24,8 +24,11 @@ Latest target (05:53 UTC): Lovable hosting/authentication/custom domain, Supabas
 - [x] Retain the current Lovable address; custom-domain connection deferred because the owner has no domain
 - [ ] Verify custom-domain routes/callbacks/API/share metadata if a domain is later supplied (blocked: no domain owned)
 - [x] Link existing Paystack connection (live mode); no transaction created
-- [ ] Verify USD merchant eligibility before enabling real checkout
-- [ ] Connect Resend and verify sender domain before transaction emails (connection request declined; no domain owned; sending disabled)
+- [x] Record owner confirmation that Paystack merchant USD payments are approved
+- [ ] Enable secure USD checkout and credit fulfillment (blocked: current account credentials and original DATABASE_URL missing; payment persistence needs reviewed original-database setup)
+- [x] Connect Resend; confirm credentials and read sender-domain verification status
+- [ ] Verify Resend sender domain cosai.live (Resend reports pending DKIM and SPF records)
+- [ ] Wire and test Resend payment receipts, welcome emails, contact confirmations and script-ready notifications (owner selected all four; held for sender verification and working authenticated/payment/storage actions; original waitlist notifications must not be duplicated)
 - [ ] Repeat full registration/login/dashboard/generate/edit/save/history/payment/email checks before deployment
 
 Deferred: new unrelated features, marketing redesign, PR #21 and unreviewed destructive data changes.
