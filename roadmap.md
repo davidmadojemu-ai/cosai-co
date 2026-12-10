@@ -1,10 +1,21 @@
-## Master platform foundation, Script Studio and billing (December 5, 2026)
+## Launch preparation — current Phase 1 (December 10, 2026)
+- [x] Read the latest phased launch brief; audit existing auth, data paths and configuration without changing records
+- [x] Verify original waitlist: 116 rows / 116 unique valid emails; anonymous read denied
+- [x] Inventory existing Cloud tables and users; prepare the smallest file plan and safe migration checkpoint in `docs/launch-phase-1-audit.md`
+- [x] Run 55 isolated current-flow tests for waitlist privacy, account handling and admin authorization; no live signup records created
+- [ ] Approve core-data destination and identity/contact migration sequence (waits on owner approval; keep source rows and current admin access intact)
+- [ ] Obtain authorized read-only Clerk/Neon inventories (server credentials absent here; do not assume zero users or records)
+- [ ] Implement and verify Cloud-only account auth, profiles, protected roles and additive identity mapping after the checkpoint is approved
+- [ ] Confirm owner login before retiring any auth path; keep Clerk installed until confirmed
+- [ ] Stop after Phase 1; do not start Phase 2 without a new Continue
+
+## Earlier master platform work — deferred to the latest launch phases
 - [ ] Audit Clerk, external Supabase, Neon, Vercel, admin, contact and deployment dependencies without exposing credentials
 - [ ] Preserve all existing records; prepare a verified external-Supabase schema and contact migration plan before retiring any Neon dependency
 - [ ] Finish the authenticated responsive Creator Workspace with real empty, loading and error states
 - [ ] Complete private Script Studio generation, editing, projects, humanization, translation and history through the configured Gemini model
 - [ ] Enforce two free complete generations per UTC month atomically; failed generations consume nothing
-- [ ] Add configurable credit costs and provisional NGN/USD package configuration; keep checkout unavailable until merchant eligibility and credentials are verified
+- [ ] Add configurable credit costs and USD-only packages; keep checkout unavailable until merchant eligibility and credentials are verified
 - [ ] Add server-verified, idempotent Paystack checkout/webhook foundations without simulating payments
 - [ ] Extend real admin reporting only where authoritative records exist
 - [ ] Test authorization, data isolation, generation, allowance, billing safeguards, routes and mobile layouts; no Production deployment or PR #21 merge
