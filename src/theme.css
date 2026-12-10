@@ -1,0 +1,400 @@
+/* Consumer-facing COSAi theme. Source paths stay relative after file-copy attach. */
+@import "tailwindcss" source(none);
+@source ".";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CreatorOS AI design system.
+ * The palette is restricted to seven brand colours (see --glacier ... --lilac).
+ * Every other token is one of these colours, or a mix of two of them.
+ */
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-4xl: calc(var(--radius) + 22px);
+
+  --color-glacier: var(--glacier);
+  --color-matte: var(--matte);
+  --color-orange: var(--orange);
+  --color-signal: var(--signal);
+  --color-butter: var(--butter);
+  --color-volt: var(--volt);
+  --color-lilac: var(--lilac);
+
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-subtle: var(--subtle);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee 46s linear infinite reverse;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-flow: flow 2.4s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-blob: blob 14s ease-in-out infinite;
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-orbit: orbit 90s linear infinite;
+  --animate-orbit-reverse: orbit-reverse 90s linear infinite;
+  --animate-bob: bob 6s ease-in-out infinite;
+  --animate-sway: sway 9s ease-in-out infinite;
+}
+
+:root {
+  /* The seven official brand colours */
+  --glacier: oklch(0.8276 0.1013 230.32); /* #7DD3FC */
+  --matte: oklch(0.1779 0.0064 271.04); /* #101114 */
+  --orange: oklch(0.7045 0.1926 39.23); /* #FF6B35 */
+  --signal: oklch(0.8849 0.1805 94.78); /* #FFD60A */
+  --butter: oklch(0.9243 0.1151 95.75); /* #FDE68A */
+  --volt: oklch(0.9437 0.2208 118.54); /* #DFFF00 */
+  --lilac: oklch(0.8112 0.1013 293.57); /* #C4B5FD */
+
+  /* Light neutrals (allowed for backgrounds and readability) */
+  --paper: oklch(1 0 0);
+  --mist: oklch(0.985 0.004 230);
+
+  /* Light-first surfaces: brand colours mixed with white */
+  --surface: var(--paper);
+  --surface-2: color-mix(in oklab, var(--glacier) 12%, var(--paper));
+  --hairline: color-mix(in oklab, var(--matte) 9%, var(--paper));
+  --hairline-strong: color-mix(in oklab, var(--matte) 17%, var(--paper));
+  --subtle: color-mix(in oklab, var(--matte) 42%, var(--paper));
+
+  --radius: 0.875rem;
+  --background: var(--mist);
+  --foreground: var(--matte);
+  --card: var(--paper);
+  --card-foreground: var(--matte);
+  --popover: var(--paper);
+  --popover-foreground: var(--matte);
+  --primary: var(--matte);
+  --primary-foreground: var(--paper);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--matte);
+  --muted: color-mix(in oklab, var(--matte) 4%, var(--paper));
+  --muted-foreground: color-mix(in oklab, var(--matte) 62%, var(--paper));
+  --accent: var(--surface-2);
+  --accent-foreground: var(--matte);
+  --destructive: var(--orange);
+  --destructive-foreground: var(--matte);
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: var(--orange);
+  --chart-1: var(--glacier);
+  --chart-2: var(--orange);
+  --chart-3: var(--volt);
+  --chart-4: var(--lilac);
+  --chart-5: var(--signal);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--matte);
+  --sidebar-primary: var(--matte);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--surface-2);
+  --sidebar-accent-foreground: var(--matte);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--orange);
+
+  /* Effects */
+  --glow-orange: 0 14px 40px -12px color-mix(in oklab, var(--orange) 60%, transparent);
+  --glow-glacier: 0 10px 40px -10px color-mix(in oklab, var(--glacier) 70%, transparent);
+  --shadow-soft: 0 24px 60px -28px color-mix(in oklab, var(--matte) 28%, transparent);
+  --shadow-bubble: 0 18px 40px -16px color-mix(in oklab, var(--matte) 26%, transparent),
+    0 2px 6px -2px color-mix(in oklab, var(--matte) 10%, transparent);
+  --shadow-window: 0 50px 120px -40px color-mix(in oklab, var(--matte) 38%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--matte) 10%, transparent);
+}
+
+/* Dark islands: product windows, launch band, footer */
+.theme-dark, :root.dark {
+  --surface: color-mix(in oklab, var(--glacier) 4%, var(--matte));
+  --surface-2: color-mix(in oklab, var(--glacier) 8%, var(--matte));
+  --hairline: color-mix(in oklab, var(--glacier) 13%, var(--matte));
+  --hairline-strong: color-mix(in oklab, var(--glacier) 26%, var(--matte));
+  --subtle: color-mix(in oklab, var(--glacier) 42%, var(--matte));
+  --background: var(--matte);
+  --foreground: var(--glacier);
+  --card: var(--surface);
+  --card-foreground: var(--glacier);
+  --muted: var(--surface);
+  --muted-foreground: color-mix(in oklab, var(--glacier) 64%, var(--matte));
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --primary: var(--orange);
+  --primary-foreground: var(--matte);
+  --ring: var(--glacier);
+  --popover: var(--surface);
+  --popover-foreground: var(--glacier);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--glacier);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--glacier);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--glacier);
+  color-scheme: dark;
+  color: var(--foreground);
+}
+.theme-dark.bg-background,
+section.theme-dark,
+footer.theme-dark {
+  background-color: var(--background);
+}
+
+/* Soft sections: dark text on butter / lilac */
+.theme-butter {
+  --background: var(--butter);
+  --foreground: var(--matte);
+  --muted-foreground: color-mix(in oklab, var(--matte) 72%, var(--butter));
+  --border: color-mix(in oklab, var(--matte) 18%, var(--butter));
+  --hairline: color-mix(in oklab, var(--matte) 18%, var(--butter));
+  --card: color-mix(in oklab, var(--matte) 5%, var(--butter));
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.theme-lilac {
+  --background: var(--lilac);
+  --foreground: var(--matte);
+  --muted-foreground: color-mix(in oklab, var(--matte) 70%, var(--lilac));
+  --border: color-mix(in oklab, var(--matte) 20%, var(--lilac));
+  --hairline: color-mix(in oklab, var(--matte) 20%, var(--lilac));
+  --card: color-mix(in oklab, var(--matte) 6%, var(--lilac));
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    background-color: var(--mist);
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--volt);
+    color: var(--matte);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility glow-hero {
+  background:
+    radial-gradient(45% 40% at 22% 8%, color-mix(in oklab, var(--glacier) 45%, transparent), transparent 70%),
+    radial-gradient(38% 36% at 80% 14%, color-mix(in oklab, var(--lilac) 40%, transparent), transparent 70%),
+    radial-gradient(40% 30% at 55% 42%, color-mix(in oklab, var(--butter) 40%, transparent), transparent 70%);
+}
+
+@utility glow-soft {
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in oklab, var(--orange) 12%, transparent), transparent 70%);
+}
+
+@utility glow-lilac {
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in oklab, var(--lilac) 38%, transparent), transparent 70%);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-bubble {
+  box-shadow: var(--shadow-bubble);
+}
+
+@utility highlight-volt {
+  background-image: linear-gradient(transparent 58%, var(--volt) 58%, var(--volt) 92%, transparent 92%);
+  padding-inline: 0.06em;
+}
+
+@utility sphere {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in oklab, var(--paper) 78%, var(--sphere, var(--glacier))) 0%,
+    var(--sphere, var(--glacier)) 42%,
+    color-mix(in oklab, var(--matte) 42%, var(--sphere, var(--glacier))) 100%
+  );
+  box-shadow: 0 30px 50px -24px color-mix(in oklab, var(--matte) 45%, transparent);
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--paper) 62%, transparent);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--paper) 80%, transparent);
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility glow-glacier {
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in oklab, var(--glacier) 14%, transparent), transparent 70%);
+}
+
+@utility shadow-window {
+  box-shadow: var(--shadow-window);
+}
+
+@utility shadow-glow-orange {
+  box-shadow: var(--glow-orange);
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(180deg, black 60%, transparent);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes flow {
+  to { stroke-dashoffset: -64; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+@keyframes blob {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  33% { transform: rotate(120deg) scale(1.04); }
+  66% { transform: rotate(240deg) scale(0.97); }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-reverse {
+  to { transform: rotate(-360deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotateY(-24deg) rotateX(8deg); }
+  50% { transform: rotateY(24deg) rotateX(-6deg); }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root.dark .theme-butter, :root.dark .theme-lilac {
+  --background: color-mix(in oklab, var(--matte) 94%, var(--lilac));
+  --foreground: var(--glacier);
+  --muted-foreground: color-mix(in oklab, var(--glacier) 72%, var(--matte));
+  --hairline: color-mix(in oklab, var(--glacier) 18%, var(--matte));
+  --card: var(--surface);
+}
+:root.dark { color-scheme: dark; background: var(--background); }

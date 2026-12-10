@@ -487,6 +487,24 @@
       "file": "src/components/admin/activity-globe",
       "import_path": "",
       "is_default": true
+    },
+    {
+      "name": "Pricing",
+      "file": "src/components/sections/pricing.tsx",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Display the approved USD credit packs on the home page or pricing page. Keep purchases disabled until checkout and credit fulfillment are verified.",
+      "examples": [
+        {
+          "label": "Pricing page section",
+          "code": "<Pricing headline={false} aria-label=\"COSAi credit packs\" />"
+        }
+      ],
+      "antipatterns": [
+        "Do not present these credit packs as monthly or annual subscriptions.",
+        "Do not enable purchase buttons without verified payment persistence and credit fulfillment.",
+        "Do not substitute another currency or invent additional package benefits."
+      ]
     }
   ],
   "assets": [

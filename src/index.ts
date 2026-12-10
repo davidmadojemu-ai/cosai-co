@@ -1,3 +1,5 @@
+import "./theme.css";
+
 export { default as ActivityGlobe } from "./components/admin/activity-globe"
 export { AdminCommandCentre } from "./components/admin/admin-command-centre"
 export { AdminLiveSections, ActivityPanel } from "./components/admin/admin-live-sections"

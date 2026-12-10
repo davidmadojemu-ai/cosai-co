@@ -14,6 +14,10 @@ Latest target (05:53 UTC): Lovable hosting/authentication/custom domain, Supabas
 - [ ] Inspect original scripts/script_usage tables and UTC reset behavior (blocked: original DATABASE_URL missing; review primary database choice before schema/data changes)
 - [x] Record deployment decision: do not deploy because authenticated end-to-end core checks remain blocked; details in docs/launch-verification.md
 
+## Current presentation repairs
+- [x] Carry reusable theme styles through the library entry and verify the existing pages still render; dark-mode base colors now follow runtime tokens
+- [x] Display approved USD credit-pack prices on the home section and /pricing without enabling checkout; desktop/mobile and Light/Dark checks passed, all 79 application tests passed
+
 ## Revised architecture and domain tasks
 - [x] Confirm owner choices: original Supabase remains primary; profiles and protected roles are required; no custom domain is owned
 - [ ] Prepare profiles and protected roles around Cloud identities without moving existing business records (held until account preservation is verified)

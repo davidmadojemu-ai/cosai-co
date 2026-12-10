@@ -11,13 +11,13 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Free plan, paid memberships and credit packages. Final prices are announced at launch.",
+          "COSAi credit packs in USD: Starter $4.99 for 20 credits, Creator $9.99 for 50, Pro $19.99 for 120, and Studio $39.99 for 280.",
       },
       { property: "og:title", content: "CreatorOS AI Pricing" },
       {
         property: "og:description",
         content:
-          "Start free. Monthly and annual memberships plus credit packs — announced at launch.",
+          "Start with two free script generations per calendar month. USD credit packs range from $4.99 to $39.99; purchases are coming soon.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,12 +33,12 @@ function PricingPage() {
         eyebrow="Pricing"
         title={
           <>
-            Simple plans. <span className="text-muted-foreground">Credits when you need them.</span>
+            Simple pricing. <span className="text-muted-foreground">Credits when you need them.</span>
           </>
         }
       >
-        A free plan, paid memberships, and flexible credit packages. Prices and allowances will be
-        announced at launch — join the waitlist to hear first.
+        Start with two free script generations per calendar month. Explore our credit packs below,
+        priced in USD. Purchases will open once checkout is ready.
       </PageHero>
       <Pricing headline={false} />
       <Waitlist source="pricing" />
