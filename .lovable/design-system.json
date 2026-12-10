@@ -2,13 +2,13 @@
   "meta": {
     "name": "COSAi",
     "package": "@ws-ef23cc37e51c30c2ecec/cef467cc-63ca-4c95-8e7e-b793f95c9a39",
-    "version": "1.1.0",
+    "version": "2.0.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system_tailwind",
     "theme_files": [
       "src/lib/theme.ts",
-      "src/styles.css"
+      "src/theme.css"
     ],
     "source_type": "local",
     "source_manifest": {
@@ -18,17 +18,17 @@
       ".lovable/north-star/north-star.md": "6a41f07fa78ed6cb23be934607bf9f90",
       ".lovable/project.json": "b5df2d8be39803694220ec51a65aac38",
       ".lovable/reviews/admin-access.md": "d6da906d9b73b383db5f403e8fbb47dc",
-      ".lovable/sources.yaml": "7b06fa14a1e359f6f8ad003268634eb6",
+      ".lovable/sources.yaml": "5ef5a0f800dd964a5fee275a9d8fbfe1",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "26798b27172176eeab52882dfd44e7c3",
+      "AGENTS.md": "38b121c2e603cb79aa969895578e9dd6",
       "README.md": "c480f8321a4f64d378fe16803517ad8e",
       "bunfig.toml": "44f440fc23b426e3176ee72e92f8f9f0",
       "components.json": "30d3d035361ce807021f5c54620962e9",
       "db/cosai-platform-foundation.sql": "3ff64d42da4f6fef14c6e22646be8ab2",
       "db/creator_workspace.sql": "2947d7b998f8ad822d9e79ded904cb34",
       "docs/launch-phase-1-audit.md": "e5d7284415fffa18fb8888ff2ad7d36e",
-      "docs/launch-verification.md": "4d9000fcf3ee60d781e630685fa1de5e",
+      "docs/launch-verification.md": "0a3cd27e41edabcfc715a74c2860e68d",
       "docs/platform-migration-plan.md": "755314815d70f0baa33a4ff88dde6082",
       "drizzle.config.ts": "011f5bf89dcf3d5f2257ad47bad2245b",
       "drizzle/migrations/0000_waitlist_and_contact.sql": "e9361cad1d1396e943803d572e910b93",
@@ -44,7 +44,7 @@
       "public/cosai-product-walkthrough.mp4": "72e58b214c3322aaea5ae7f29ac4f04c",
       "public/favicon.png": "c7e117f7cabe4e0d3956aae82a448960",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "ede302ff1beef329aaaf568788306fbe",
+      "roadmap.md": "dec659659c57cff50080e641c0c3622d",
       "src/ai-gateway.types.ts": "052c89f386ce8f08143cd377e5f3f7fc",
       "src/assets/logos/google-flow-mark.png": "c5cf293022b3086d301e93efc289e9d1",
       "src/assets/logos/google-flow-mark.png.asset.json": "c95085e53f90b765f364e5135547a26e",
@@ -82,7 +82,7 @@
       "src/components/sections/hub-parts.tsx": "9794d5df3fb8db2c2841ac960bd731cb",
       "src/components/sections/legal-page.tsx": "bb3cbcd55584ab8c3a159fa7fcf124ea",
       "src/components/sections/page-hero.tsx": "e89953dfc1ffef69cd7b80b17187541c",
-      "src/components/sections/pricing.tsx": "5e59e5f5372f7241b9041005a4c2b84e",
+      "src/components/sections/pricing.tsx": "9363da9ca6e7ba718a48caf1a377b724",
       "src/components/sections/social-distribution.tsx": "12d7a9ca7a58f9b24e0e0f9f061559ac",
       "src/components/sections/studio-showcase.tsx": "caf37caa7b2c5bf3f7e95a5d4c20ca04",
       "src/components/sections/studio-stages.tsx": "790700c1351feb522eb5f8119f8f8011",
@@ -157,7 +157,7 @@
       "src/generated/ai-gateway/models.d.ts": "80b484079d3bd32803340f7d881199c7",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/hooks/use-waitlist-count.ts": "cfc6732d2fd6d4a8c55070f53070407c",
-      "src/index.ts": "464d80cc8cd8dd21931bd9b794c57411",
+      "src/index.ts": "30dad2a3fc10c7acf9e4e7d5c389cbe9",
       "src/integrations/supabase/auth-attacher.ts": "dad043cda134d909e52de0346c16625e",
       "src/integrations/supabase/auth-middleware.ts": "eabaf8c8ba32205717921ce5f255185e",
       "src/integrations/supabase/client.server.ts": "23f838ab7633e0a97e695f3c500d91aa",
@@ -226,7 +226,7 @@
       "src/routes/features.tsx": "cebc4a8490f81b8d2171b26d58e1ca22",
       "src/routes/how-it-works.tsx": "091ec557f73e0c39a8ed491a75ccfed4",
       "src/routes/index.tsx": "28bc62c5e17c26aaabef4e0a479f76b8",
-      "src/routes/pricing.tsx": "d636bc3dce1858dda3929c9db393e36e",
+      "src/routes/pricing.tsx": "0ff36db371c589f6544c369a71321c46",
       "src/routes/privacy.tsx": "537b3632151aaad334014e8d0332ffdf",
       "src/routes/sign-in.tsx": "8eaa3463083c7ca111a48bfe4eccac65",
       "src/routes/sign-up.tsx": "8c65afcc8782d881343019db591d8a12",
@@ -234,9 +234,10 @@
       "src/routes/workspace.tsx": "1ad3d0acdae9daa3eb4e142fda879390",
       "src/server.ts": "f7ca129c82f16d20b51caae04fe2146d",
       "src/start.ts": "96b819353a5a02f2cb8f4165b087377e",
-      "src/styles.css": "a89e6b4e94b7b0dbe913eb5948f1886a",
+      "src/styles.css": "4db758cac2903c18e145633769046e7d",
       "src/test/app-routing.test.tsx": "af12a1ddc57883285422aeb4bd76f0ac",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
+      "src/theme.css": "8a4acfee676da0ab7edbbd975c700f04",
       "supabase/config.toml": "b21d6a79d25cf0c0e27c24b315f3ce33",
       "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
       "vite.config.ts": "f15378a86c2d27218104d78f3275dc13",
@@ -249,235 +250,235 @@
       {
         "name": "--glacier",
         "raw": "oklch(0.8276 0.1013 230.32)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--matte",
         "raw": "oklch(0.1779 0.0064 271.04)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--orange",
         "raw": "oklch(0.7045 0.1926 39.23)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--signal",
         "raw": "oklch(0.8849 0.1805 94.78)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--butter",
         "raw": "oklch(0.9243 0.1151 95.75)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--volt",
         "raw": "oklch(0.9437 0.2208 118.54)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--lilac",
         "raw": "oklch(0.8112 0.1013 293.57)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--paper",
         "raw": "oklch(1 0 0)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--mist",
         "raw": "oklch(0.985 0.004 230)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--muted",
         "raw": "color-mix(in oklab, var(--matte) 4%, var(--paper))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--muted-foreground",
         "raw": "color-mix(in oklab, var(--matte) 62%, var(--paper))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--border",
         "raw": "color-mix(in oklab, var(--matte) 18%, var(--butter))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--card",
         "raw": "color-mix(in oklab, var(--matte) 5%, var(--butter))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--background",
         "raw": "color-mix(in oklab, var(--matte) 94%, var(--lilac))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       }
     ],
     "typography": [
       {
         "name": "--font-display",
         "raw": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--font-sans",
         "raw": "\"Geist\", ui-sans-serif, system-ui, sans-serif",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--font-mono",
         "raw": "\"Geist Mono\", ui-monospace, monospace",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       }
     ],
     "radius": [
       {
         "name": "--radius-sm",
         "raw": "calc(var(--radius) - 4px)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--radius-md",
         "raw": "calc(var(--radius) - 2px)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--radius-xl",
         "raw": "calc(var(--radius) + 4px)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--radius-2xl",
         "raw": "calc(var(--radius) + 8px)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--radius-3xl",
         "raw": "calc(var(--radius) + 14px)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--radius-4xl",
         "raw": "calc(var(--radius) + 22px)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--radius",
         "raw": "0.875rem",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       }
     ],
     "shadow": [
       {
         "name": "--shadow-soft",
         "raw": "0 24px 60px -28px color-mix(in oklab, var(--matte) 28%, transparent)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--shadow-bubble",
         "raw": "0 18px 40px -16px color-mix(in oklab, var(--matte) 26%, transparent),\n    0 2px 6px -2px color-mix(in oklab, var(--matte) 10%, transparent)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--shadow-window",
         "raw": "0 50px 120px -40px color-mix(in oklab, var(--matte) 38%, transparent),\n    0 0 0 1px color-mix(in oklab, var(--matte) 10%, transparent)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       }
     ],
     "other": [
       {
         "name": "--animate-marquee",
         "raw": "marquee 40s linear infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-marquee-reverse",
         "raw": "marquee 46s linear infinite reverse",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-float",
         "raw": "float 7s ease-in-out infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-flow",
         "raw": "flow 2.4s linear infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-pulse-dot",
         "raw": "pulse-dot 2s ease-in-out infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-blob",
         "raw": "blob 14s ease-in-out infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-caret",
         "raw": "caret 1s steps(1) infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-orbit",
         "raw": "orbit 90s linear infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-orbit-reverse",
         "raw": "orbit-reverse 90s linear infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-bob",
         "raw": "bob 6s ease-in-out infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--animate-sway",
         "raw": "sway 9s ease-in-out infinite",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--surface-2",
         "raw": "color-mix(in oklab, var(--glacier) 12%, var(--paper))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--hairline",
         "raw": "color-mix(in oklab, var(--matte) 9%, var(--paper))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--hairline-strong",
         "raw": "color-mix(in oklab, var(--matte) 17%, var(--paper))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--subtle",
         "raw": "color-mix(in oklab, var(--matte) 42%, var(--paper))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--glow-orange",
         "raw": "0 14px 40px -12px color-mix(in oklab, var(--orange) 60%, transparent)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--glow-glacier",
         "raw": "0 10px 40px -10px color-mix(in oklab, var(--glacier) 70%, transparent)",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       },
       {
         "name": "--surface",
         "raw": "color-mix(in oklab, var(--glacier) 4%, var(--matte))",
-        "source": "src/styles.css"
+        "source": "src/theme.css"
       }
     ]
   },
@@ -487,24 +488,6 @@
       "file": "src/components/admin/activity-globe",
       "import_path": "",
       "is_default": true
-    },
-    {
-      "name": "Pricing",
-      "file": "src/components/sections/pricing.tsx",
-      "import_path": "",
-      "is_default": false,
-      "usage": "Display the approved USD credit packs on the home page or pricing page. Keep purchases disabled until checkout and credit fulfillment are verified.",
-      "examples": [
-        {
-          "label": "Pricing page section",
-          "code": "<Pricing headline={false} aria-label=\"COSAi credit packs\" />"
-        }
-      ],
-      "antipatterns": [
-        "Do not present these credit packs as monthly or annual subscriptions.",
-        "Do not enable purchase buttons without verified payment persistence and credit fulfillment.",
-        "Do not substitute another currency or invent additional package benefits."
-      ]
     }
   ],
   "assets": [
