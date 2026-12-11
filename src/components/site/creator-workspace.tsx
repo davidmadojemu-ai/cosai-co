@@ -118,6 +118,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
           <a href="#script-studio" className="underline-offset-4 hover:underline">AI Script Studio</a>
           <a href="#generation-history" className="underline-offset-4 hover:underline">Generation history</a>
           <a href="#usage" className="underline-offset-4 hover:underline">Monthly allowance</a>
+          <a href="#support" className="underline-offset-4 hover:underline">Support</a>
         </nav>
         <section id="overview" className="scroll-mt-6 py-8 sm:py-10">
           <p className="font-mono text-xs uppercase tracking-widest text-orange">Creator Workspace</p>
@@ -181,7 +182,16 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
             setEditor(script); setDirty(false); setMessage(null); setValidation(null); generation.reset(); saving.reset();
           }}>Open</Button></div>)}
         </section>
-        <footer className="mt-8 border-t border-hairline py-5 text-sm"><Link to="/" className="underline-offset-4 hover:underline">Back to COSAi</Link></footer>
+        <section id="support" aria-labelledby="support-title" className={`${panelClass} mt-6 scroll-mt-6`}>
+          <h2 id="support-title" className="font-display text-xl font-bold">Support & personal data</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Contact COSAi about your account, a payment, or a request to access or delete your personal data. Never send passwords, card details or verification codes.</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button asChild variant="outline"><a href="mailto:creatorosaisupport@gmail.com?subject=COSAi%20support%20enquiry">Email support</a></Button>
+            <Button asChild variant="outline"><a href="mailto:creatorosaisupport@gmail.com?subject=COSAi%20personal%20data%20request">Request personal data</a></Button>
+          </div>
+          <p className="mt-3 break-all text-sm text-muted-foreground">creatorosaisupport@gmail.com</p>
+        </section>
+        <footer className="mt-8 flex flex-wrap gap-5 border-t border-hairline py-5 text-sm"><Link to="/" className="underline-offset-4 hover:underline">Back to COSAi</Link><Link to="/privacy" className="underline-offset-4 hover:underline">Privacy Policy</Link><Link to="/terms" className="underline-offset-4 hover:underline">Terms of Service</Link></footer>
       </div>
     </div>
   );

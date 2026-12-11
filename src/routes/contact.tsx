@@ -53,6 +53,7 @@ function ContactPage() {
       </PageHero>
       <section className="border-t border-hairline py-16 md:py-24">
         <div className="container-page max-w-2xl">
+          <p className="mb-8 rounded-2xl border border-hairline-strong bg-surface p-5 text-sm text-muted-foreground">For account support or a personal-data request, email <a href="mailto:creatorosaisupport@gmail.com" className="break-all text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">creatorosaisupport@gmail.com</a>. Do not include passwords, card details or verification codes.</p>
           <AnimatePresence mode="wait">
             {m.isSuccess ? (
               <motion.div

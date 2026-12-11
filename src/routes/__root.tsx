@@ -19,7 +19,6 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { ThemeProvider } from "@/components/site/theme-control";
-import { AiCompanion } from "@/components/site/ai-companion";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -165,7 +164,6 @@ function RootComponent() {
             <Outlet />
           </main>
           {!isPrivateEnvironment && <SiteFooter />}
-          {!isPrivateEnvironment && <AiCompanion />}
           {!isPrivateEnvironment && <Analytics />}
         </MotionConfig>
       </ThemeProvider>

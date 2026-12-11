@@ -1,4 +1,23 @@
-# COSAi launch essentials — December 10, 2026
+# COSAi final production requirements — December 11, 2026
+
+Current request supersedes the migration plan below: preserve Auth0 and all existing accounts/data/admin access; use Brevo and https://cosai.live. New financial/audit records may use Lovable Cloud. Publish automatically only when critical core checks pass; otherwise preserve production.
+
+- [x] Read launch brief and five layout references; audit account, script, email, payment and storage paths
+- [x] Confirm https://cosai.live HTTPS, HTTP redirect and www redirect to the primary domain
+- [x] Connect Brevo; identify missing cosai.live sender domain and Brevo authorized-IP restriction
+- [ ] Add private new financial/audit records without touching existing stores
+- [ ] Disable unverified paid companion access and update only the selected security finding
+- [ ] Add accessible dashboard support/personal-data contact and truthful configuration states
+- [ ] Verify Auth0 tenant/integration, callback settings and account management (blocked: no Auth0 integration/configuration here; current code is Clerk)
+- [ ] Verify real Script Studio save/history/allowance (blocked: existing DATABASE_URL and account server configuration missing)
+- [ ] Enable verified USD checkout, credit delivery and refund reconciliation (held until verified account identity is available)
+- [ ] Confirm credit-recovery policy before touching spent credits
+- [ ] Complete Brevo sender authentication, account SMTP and delivery webhooks (blocked: domain missing/IP restriction; credentials/settings needed)
+- [ ] Apply custom shared request limits only after owner approves the nonstandard tradeoff
+- [ ] Update legal disclosures from actual current services and flag legal review
+- [ ] Check production build, security and release eligibility; preserve stable deployment if any critical flow is blocked
+
+## Historical launch checkpoints
 
 Latest target (05:53 UTC): Lovable hosting/authentication/custom domain, Supabase primary data/storage/RLS, existing Gemini, Paystack and Resend. Preserve all accounts/data/admin access; retire Clerk only after preservation is verified. No rebuild or unrelated dependencies.
 
