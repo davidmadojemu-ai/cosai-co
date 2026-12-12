@@ -58,6 +58,228 @@ export type Database = {
         }
         Relationships: []
       }
+      cosai_audit_events: {
+        Row: {
+          action: string
+          actor_id: string
+          created_at: string
+          event_key: string
+          id: string
+          outcome: string
+          subject_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          created_at?: string
+          event_key: string
+          id?: string
+          outcome: string
+          subject_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          created_at?: string
+          event_key?: string
+          id?: string
+          outcome?: string
+          subject_id?: string | null
+        }
+        Relationships: []
+      }
+      cosai_credit_ledger: {
+        Row: {
+          actor_id: string
+          created_at: string
+          delta: number
+          event_key: string
+          id: string
+          payment_reference: string | null
+          reason: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          created_at?: string
+          delta: number
+          event_key: string
+          id?: string
+          payment_reference?: string | null
+          reason: string
+          user_id: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          delta?: number
+          event_key?: string
+          id?: string
+          payment_reference?: string | null
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cosai_credit_ledger_payment_reference_fkey"
+            columns: ["payment_reference"]
+            isOneToOne: false
+            referencedRelation: "cosai_payment_records"
+            referencedColumns: ["reference"]
+          },
+        ]
+      }
+      cosai_credit_packages: {
+        Row: {
+          amount_cents: number
+          credits: number
+          currency: string
+          enabled: boolean
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          credits: number
+          currency?: string
+          enabled?: boolean
+          id: string
+          name: string
+        }
+        Update: {
+          amount_cents?: number
+          credits?: number
+          currency?: string
+          enabled?: boolean
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      cosai_credit_wallets: {
+        Row: {
+          balance: number
+          reserved: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number
+          reserved?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          reserved?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cosai_payment_records: {
+        Row: {
+          access_code: string | null
+          amount_cents: number
+          authorization_url: string | null
+          created_at: string
+          credits: number
+          currency: string
+          package_id: string
+          provider_transaction_id: string | null
+          reference: string
+          status: string
+          user_id: string
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          access_code?: string | null
+          amount_cents: number
+          authorization_url?: string | null
+          created_at?: string
+          credits: number
+          currency: string
+          package_id: string
+          provider_transaction_id?: string | null
+          reference: string
+          status?: string
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          access_code?: string | null
+          amount_cents?: number
+          authorization_url?: string | null
+          created_at?: string
+          credits?: number
+          currency?: string
+          package_id?: string
+          provider_transaction_id?: string | null
+          reference?: string
+          status?: string
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cosai_payment_records_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "cosai_credit_packages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cosai_refund_records: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          payment_reference: string
+          provider_refund_id: string
+          recovered_credits: number
+          recovery_applied_at: string | null
+          spent_credits_for_review: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          payment_reference: string
+          provider_refund_id: string
+          recovered_credits?: number
+          recovery_applied_at?: string | null
+          spent_credits_for_review?: number
+          status: string
+          updated_at?: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          payment_reference?: string
+          provider_refund_id?: string
+          recovered_credits?: number
+          recovery_applied_at?: string | null
+          spent_credits_for_review?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cosai_refund_records_payment_reference_fkey"
+            columns: ["payment_reference"]
+            isOneToOne: false
+            referencedRelation: "cosai_payment_records"
+            referencedColumns: ["reference"]
+          },
+        ]
+      }
       waitlist_signups: {
         Row: {
           created_at: string
@@ -85,6 +307,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cosai_apply_verified_payment: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_reference: string
+          p_transaction_id: string
+        }
+        Returns: boolean
+      }
       join_waitlist: {
         Args: { _email: string; _source?: string }
         Returns: string

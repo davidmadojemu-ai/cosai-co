@@ -1,0 +1,2 @@
+REVOKE ALL ON TABLE public.cosai_credit_packages,public.cosai_credit_wallets,public.cosai_payment_records,public.cosai_credit_ledger,public.cosai_refund_records,public.cosai_audit_events FROM anon,authenticated;
+GRANT ALL ON TABLE public.cosai_credit_packages,public.cosai_credit_wallets,public.cosai_payment_records,public.cosai_credit_ledger,public.cosai_refund_records,public.cosai_audit_events TO service_role;

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy Policy — CreatorOS AI" },
       { name: "description", content: "How CreatorOS AI collects, uses and protects your information." },
       { property: "og:title", content: "CreatorOS AI Privacy Policy" },
-      { property: "og:description", content: "How CreatorOS AI handles waitlist and contact information." },
+      { property: "og:description", content: "COSAi account, script, support and payment data practices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -21,26 +21,25 @@ export const Route = createFileRoute("/privacy")({
           h: "What we collect",
           body: (
             <p>
-              When you join the waitlist we store your email address and the page you signed up from. When you
-              contact us we store your name, email address and message.
+              Account sign-in information is handled by the account provider. The current application code uses Clerk; Auth0 integration is under verification and accounts are not being migrated. Saved scripts include your brief and generated or edited content. Existing waitlist records include email addresses; contact submissions include name, email and message.
             </p>
           ),
         },
         {
           h: "How we use it",
-          body: <p>We use this information to tell you about early access and to reply to your messages. We do not sell it.</p>,
+          body: <p>We use account and script information to provide private creator tools, support information to answer enquiries, and verified payment references to deliver purchased credits when checkout is enabled. We do not sell personal information or automatically enroll existing users or waitlist members in marketing.</p>,
         },
         {
           h: "Storage & security",
-          body: <p>Your information is stored securely and is not visible to other visitors of this website.</p>,
+          body: <p>Lovable hosts the application. Existing business records remain in their original stores, including the external database and Neon paths. New payment, credit, refund and administrative audit records are private in Lovable Cloud. Gemini receives script prompts for generation through the Lovable AI service. Paystack processes payments; COSAi does not store card details. Brevo is connected for email but COSAi-domain sending remains disabled until sender authentication is complete. Resend remains connected but the new Brevo flows are not yet active.</p>,
         },
         {
           h: "Your choices",
-          body: <p>You can ask us to remove your email from the waitlist at any time through the contact page.</p>,
+          body: <p>You may request access, correction, export or deletion of your personal data at <a href="mailto:creatorosaisupport@gmail.com" className="break-all underline underline-offset-4">creatorosaisupport@gmail.com</a>. We verify ownership before acting. Financial and security records may need to be retained where required by law or for resolving disputes. Never send passwords, card details or verification codes.</p>,
         },
         {
           h: "Changes",
-          body: <p>We'll update this page before launch and whenever our practices change.</p>,
+          body: <p>Optional voice and external analytics integrations are not active. This draft describes current and disabled flows explicitly and requires legal review before full product launch. We will update it as verified services become available.</p>,
         },
       ]}
     />

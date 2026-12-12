@@ -15,6 +15,20 @@
       "when": 1796430552396,
       "tag": "0001_revocable_admin_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797037696421,
+      "tag": "0002_private_financial_audit_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797037776053,
+      "tag": "0003_financial_table_browser_grants",
+      "breakpoints": true
     }
   ]
 }
