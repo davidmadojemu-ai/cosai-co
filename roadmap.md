@@ -5,17 +5,19 @@ Current request supersedes the migration plan below: preserve Auth0 and all exis
 - [x] Read launch brief and five layout references; audit account, script, email, payment and storage paths
 - [x] Confirm https://cosai.live HTTPS, HTTP redirect and www redirect to the primary domain
 - [x] Connect Brevo; identify missing cosai.live sender domain and Brevo authorized-IP restriction
-- [ ] Add private new financial/audit records without touching existing stores
-- [ ] Disable unverified paid companion access and update only the selected security finding
-- [ ] Add accessible dashboard support/personal-data contact and truthful configuration states
+- [x] Add private new financial/audit foundation without touching existing stores; browser grants revoked and RLS verified (not operational checkout)
+- [x] Disable unverified paid companion access and update only the selected security finding
+- [x] Add accessible dashboard support/personal-data contact; public contact address browser-checked, signed-in dashboard blocked
 - [ ] Verify Auth0 tenant/integration, callback settings and account management (blocked: no Auth0 integration/configuration here; current code is Clerk)
 - [ ] Verify real Script Studio save/history/allowance (blocked: existing DATABASE_URL and account server configuration missing)
 - [ ] Enable verified USD checkout, credit delivery and refund reconciliation (held until verified account identity is available)
-- [ ] Confirm credit-recovery policy before touching spent credits
+- [x] Confirm credit-recovery policy: recover unspent credits, disclose spent portion as future credit offset, never negative balances
+- [ ] Wire refund reconciliation and future offsets (blocked: verified account/payment flow unavailable)
 - [ ] Complete Brevo sender authentication, account SMTP and delivery webhooks (blocked: domain missing/IP restriction; credentials/settings needed)
-- [ ] Apply custom shared request limits only after owner approves the nonstandard tradeoff
-- [ ] Update legal disclosures from actual current services and flag legal review
-- [ ] Check production build, security and release eligibility; preserve stable deployment if any critical flow is blocked
+- [x] Retain existing protections; owner declined custom request limits, remaining gap reported
+- [x] Update legal disclosures from actual current services and flag legal review
+- [x] Run production build and all 87 tests; verify contact/legal pages and 375px support layout in browser
+- [x] Check release eligibility: preserve stable deployment because account/Script Studio/payment end-to-end checks are blocked
 
 ## Historical launch checkpoints
 

@@ -31,7 +31,7 @@ export const Route = createFileRoute("/terms")({
         },
         {
           h: "Refunds",
-          body: <p>Contact support with your payment reference to request refund review. A pending refund is not a completed refund. Duplicate refund processing must be prevented. The credit-recovery policy is awaiting owner confirmation; already-spent credits will not be silently removed and balances will not become negative.</p>,
+          body: <p>Contact support with your payment reference to request refund review. A pending refund is not a completed refund. Once verified refund processing is enabled, unspent refunded credits will be recovered; any spent portion will be disclosed as a pending adjustment against future credit purchases. Already-spent credits will not be silently removed, balances will not become negative, and the same refund must never be processed twice. Checkout and automated refund recovery remain disabled.</p>,
         },
         {
           h: "Third-party tools",
