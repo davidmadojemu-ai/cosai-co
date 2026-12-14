@@ -1,6 +1,16 @@
-# COSAi final production requirements — December 11, 2026
+# COSAi current release and Firebase sign-in
 
-Current request supersedes the migration plan below: preserve Auth0 and all existing accounts/data/admin access; use Brevo and https://cosai.live. New financial/audit records may use Lovable Cloud. Publish automatically only when critical core checks pass; otherwise preserve production.
+- [x] Re-run 87 application tests, production build and basic security scan
+- [x] Re-check Creator Workspace in the browser: account loading still blocks core acceptance
+- [ ] Publish current changes only after critical account/Script Studio checks pass; preserve the existing deployment meanwhile
+- [x] Confirm Firebase is for account sign-in and supersedes the Auth0 requirement
+- [ ] Obtain the owner's Firebase web-app configuration and enabled sign-in methods
+- [ ] Verify existing-account ownership mapping before switching sign-in; preserve existing data, waitlist and admin access
+- [ ] Implement and test Firebase sign-in, server authorization and account management after configuration and preservation checks
+
+## Previous production requirements — December 11, 2026
+
+The December 14 owner decision replaces the Auth0 requirement with Firebase sign-in. All account/data/admin preservation and critical-flow release gates remain in effect. Use Brevo and https://cosai.live; new financial/audit records may use Lovable Cloud.
 
 - [x] Read launch brief and five layout references; audit account, script, email, payment and storage paths
 - [x] Confirm https://cosai.live HTTPS, HTTP redirect and www redirect to the primary domain
