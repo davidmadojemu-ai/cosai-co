@@ -1,4 +1,7 @@
-import { UserButton, useUser } from "@clerk/tanstack-react-start";
+import { useFirebaseSession } from "@/lib/firebase-session";
+import { getFirebaseAuth } from "@/lib/firebase-browser";
+import { firebaseErrorMessage } from "@/lib/firebase-config";
+import { FirebaseAccountControl } from "./firebase-account-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
@@ -22,10 +25,22 @@ const selectClass = "h-11 w-full min-w-0 rounded-md border border-input bg-backg
 const panelClass = "min-w-0 rounded-2xl border border-hairline-strong bg-card p-5 sm:p-7";
 
 export function CreatorWorkspace() {
-  const { isLoaded, isSignedIn, user } = useUser();
-  // Keep the existing Clerk entry and signed-out behavior. All private services also verify Clerk server-side.
-  if (!isLoaded || !isSignedIn) return <PrivateEnvironmentGate environment="creator" />;
-  return <SignedInWorkspace key={user.id} userId={user.id} firstName={user.firstName} />;
+  const { isLoaded, user } = useFirebaseSession();
+  const [verificationMessage, setVerificationMessage] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  if (!isLoaded || !user) return <PrivateEnvironmentGate environment="creator" />;
+  if (!user.emailVerified) return <section className="container-page py-16"><h1 className="font-display text-3xl font-bold">Verify your email</h1><p className="mt-4 text-muted-foreground">Verify your Firebase email before accessing private scripts. If you just registered, check your inbox.</p><div className="mt-6 flex flex-wrap gap-3"><Button disabled={checking} onClick={async () => {
+    setChecking(true);
+    try { await user.reload(); await user.getIdToken(true); const auth = await getFirebaseAuth(); if (auth.currentUser?.emailVerified) window.location.reload(); else setVerificationMessage("Your email is not verified yet. Open the verification link and try again."); }
+    catch (error) { setVerificationMessage(firebaseErrorMessage(error)); }
+    finally { setChecking(false); }
+  }}>I’ve verified my email</Button><Button variant="outline" disabled={checking} onClick={async () => {
+    setChecking(true);
+    try { const sdk = await import("firebase/auth"); await sdk.sendEmailVerification(user, { url: `${window.location.origin}/workspace` }); setVerificationMessage("Firebase accepted the verification email request. Check your inbox."); }
+    catch (error) { setVerificationMessage(firebaseErrorMessage(error)); }
+    finally { setChecking(false); }
+  }}>Resend verification email</Button><FirebaseAccountControl /></div>{verificationMessage ? <p role="status" className="mt-4 text-sm">{verificationMessage}</p> : null}</section>;
+  return <SignedInWorkspace key={user.uid} userId={`firebase:${user.uid}`} firstName={user.displayName?.split(" ")[0] ?? null} />;
 }
 
 function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: string | null }) {
@@ -111,7 +126,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
       <div className="container-page py-6 sm:py-8">
         <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-hairline pb-5 sm:flex sm:justify-between">
           <Link to="/" aria-label="COSAi home" className="min-w-0"><CosaiLogo className="h-6 w-auto sm:h-7" /></Link>
-          <div className="flex shrink-0 items-center gap-3"><ThemeControl /><UserButton /></div>
+          <div className="flex shrink-0 items-center gap-3"><ThemeControl /><FirebaseAccountControl /></div>
         </header>
         <nav aria-label="Workspace" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
           <a href="#overview" className="underline-offset-4 hover:underline">Overview</a>

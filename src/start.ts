@@ -1,4 +1,3 @@
-import { clerkMiddleware } from "@clerk/tanstack-react-start/server";
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
@@ -37,46 +36,10 @@ declare module "@tanstack/react-router" {
   }
 }
 
-const clerkEnvironment = import.meta.env as ImportMetaEnv & {
-  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?: string;
-};
-const clerkPublishableKey = clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
-
-function getClerkSecretKey(context: AppRequestContext | undefined): string | undefined {
-  const bindings = context?.bindings;
-  if (bindings && typeof bindings === "object") {
-    const bindingSecret = (bindings as Record<string, unknown>)["CLERK_SECRET_KEY"];
-    if (typeof bindingSecret === "string" && bindingSecret.length > 0) return bindingSecret;
-  }
-
-  return typeof process !== "undefined" ? process.env["CLERK_SECRET_KEY"] : undefined;
-}
-
-const authenticationMiddleware = import.meta.env.SSR
-  ? createMiddleware().server(async (options) => {
-      const clerkSecretKey = getClerkSecretKey(options.context);
-      if (!clerkPublishableKey || !clerkSecretKey) {
-        // Public pages should remain available in previews without server auth secrets.
-        // Owner server functions still fail closed through their verified-session checks.
-        return options.next();
-      }
-
-      const clerkServerMiddleware = clerkMiddleware({
-        publishableKey: clerkPublishableKey,
-        secretKey: clerkSecretKey,
-        signInUrl: "/account/sign-in",
-        signUpUrl: "/account/sign-up",
-      }).options.server;
-      if (!clerkServerMiddleware) throw new Error("Clerk server middleware is unavailable.");
-      return clerkServerMiddleware(options);
-    })
-  : undefined;
-
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
   requestMiddleware: [
     errorMiddleware,
     csrfMiddleware,
-    ...(authenticationMiddleware ? [authenticationMiddleware] : []),
   ],
 }));

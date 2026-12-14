@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/react";
-import { ClerkProvider } from "@clerk/tanstack-react-start";
+import { FirebaseSessionProvider } from "@/lib/firebase-session";
 import { MotionConfig } from "motion/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -142,10 +142,6 @@ function RootComponent() {
     (basePath) => pathname === basePath || pathname.startsWith(`${basePath}/`),
   );
 
-  const clerkEnvironment = import.meta.env as ImportMetaEnv & {
-    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: string;
-  };
-
   const page = (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
@@ -173,12 +169,6 @@ function RootComponent() {
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return page;
 
   return (
-    <ClerkProvider
-      publishableKey={clerkEnvironment.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
-      signInUrl="/account/sign-in"
-      signUpUrl="/account/sign-up"
-    >
-      {page}
-    </ClerkProvider>
+    <FirebaseSessionProvider>{page}</FirebaseSessionProvider>
   );
 }

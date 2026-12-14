@@ -1,4 +1,4 @@
-import { auth } from "@clerk/tanstack-react-start/server";
+import { attachFirebaseAuth } from "./firebase-auth-middleware";
 import { setResponseHeader } from "@tanstack/react-start/server";
 import { createServerFn } from "@tanstack/react-start";
 
@@ -14,12 +14,11 @@ import {
 import { generateAndSaveScript } from "./script-service.server";
 
 async function requireUserId(): Promise<string> {
-  const { userId } = await auth();
-  if (!userId) throw new Error("Sign in required");
-  return userId;
+  const { requireFirebaseUserId } = await import("./firebase-auth.server");
+  return requireFirebaseUserId();
 }
 
-export const getWorkspaceSnapshot = createServerFn({ method: "GET" }).handler(
+export const getWorkspaceSnapshot = createServerFn({ method: "GET" }).middleware([attachFirebaseAuth]).handler(
   async (): Promise<WorkspaceSnapshot> => {
     const userId = await requireUserId();
     setResponseHeader("Cache-Control", "private, no-store");
@@ -46,6 +45,7 @@ export const getWorkspaceSnapshot = createServerFn({ method: "GET" }).handler(
 );
 
 export const generateScript = createServerFn({ method: "POST" })
+  .middleware([attachFirebaseAuth])
   .inputValidator((input: unknown) => scriptGenerationInput.parse(input))
   .handler(async ({ data }) => {
     const userId = await requireUserId();
@@ -70,6 +70,7 @@ export const generateScript = createServerFn({ method: "POST" })
   });
 
 export const updateScript = createServerFn({ method: "POST" })
+  .middleware([attachFirebaseAuth])
   .inputValidator((input: unknown) => updateScriptInput.parse(input))
   .handler(async ({ data }) => {
     const userId = await requireUserId();
@@ -81,6 +82,7 @@ export const updateScript = createServerFn({ method: "POST" })
   });
 
 export const deleteScript = createServerFn({ method: "POST" })
+  .middleware([attachFirebaseAuth])
   .inputValidator((input: unknown) => scriptIdInput.parse(input))
   .handler(async ({ data }) => {
     const userId = await requireUserId();
@@ -90,6 +92,7 @@ export const deleteScript = createServerFn({ method: "POST" })
   });
 
 export const humanizeScript = createServerFn({ method: "POST" })
+  .middleware([attachFirebaseAuth])
   .inputValidator((input: unknown) => scriptTransformInput.parse(input))
   .handler(async ({ data }) => {
     const userId = await requireUserId();
@@ -107,6 +110,7 @@ export const humanizeScript = createServerFn({ method: "POST" })
   });
 
 export const translateScript = createServerFn({ method: "POST" })
+  .middleware([attachFirebaseAuth])
   .inputValidator((input: unknown) => translateScriptInput.parse(input))
   .handler(async ({ data }) => {
     const userId = await requireUserId();
@@ -133,6 +137,7 @@ export type ResearchResult = {
 };
 
 export const researchReferences = createServerFn({ method: "POST" })
+  .middleware([attachFirebaseAuth])
   .inputValidator((input: unknown) => researchInput.parse(input))
   .handler(async ({ data }): Promise<
     { status: "ready"; results: ResearchResult[] } | { status: "not_configured" | "error"; results: []; message: string }

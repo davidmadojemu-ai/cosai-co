@@ -1,4 +1,5 @@
-import { Show, UserButton } from "@clerk/tanstack-react-start";
+import { useFirebaseSession } from "@/lib/firebase-session";
+import { FirebaseAccountControl } from "./firebase-account-control";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { EASE } from "./reveal";
 
 export function SiteHeader() {
+  const { user } = useFirebaseSession();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
@@ -101,19 +103,19 @@ export function SiteHeader() {
 
           <div className="flex items-center justify-end gap-2">
             <ThemeControl />
-            <Show when="signed-out">
+            {!user && (
               <a
                 href="/account/sign-in"
                 className="hidden min-h-11 items-center rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
               >
                 Sign in
               </a>
-            </Show>
-            <Show when="signed-in">
+            )}
+            {user && (
               <div className="hidden sm:block">
-                <UserButton />
+                <FirebaseAccountControl />
               </div>
-            </Show>
+            )}
             <Button asChild variant="pill" size="pill" className="hidden sm:inline-flex">
               <Link to="/sign-up">Get Started for Free</Link>
             </Button>
@@ -174,7 +176,7 @@ export function SiteHeader() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
               >
-                <Show when="signed-out">
+                {!user && (
                   <div className="grid grid-cols-2 gap-3">
                     <Button asChild variant="outline-pill" size="lg" className="w-full">
                       <a href="/account/sign-in" onClick={() => setOpen(false)}>
@@ -187,13 +189,13 @@ export function SiteHeader() {
                       </a>
                     </Button>
                   </div>
-                </Show>
-                <Show when="signed-in">
+                )}
+                {user && (
                   <div className="flex items-center justify-between rounded-2xl border border-hairline bg-surface px-4 py-3">
                     <span className="text-sm font-medium text-foreground">Your COSAi account</span>
-                    <UserButton />
+                    <FirebaseAccountControl />
                   </div>
-                </Show>
+                )}
                 <Button asChild variant="hero" size="xl" className="w-full">
                   <Link to="/sign-up" onClick={() => setOpen(false)}>
                     Get Started for Free

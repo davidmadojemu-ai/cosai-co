@@ -1,4 +1,5 @@
-import { useUser, UserButton } from "@clerk/tanstack-react-start";
+import { useFirebaseSession } from "@/lib/firebase-session";
+import { FirebaseAccountControl } from "./firebase-account-control";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, LockKeyhole, ShieldAlert } from "lucide-react";
 
@@ -39,11 +40,11 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
       "Create a COSAi account now, while the creator environment is being prepared. Projects, credits, and generated content are not available in this preview yet.",
     accessTitle: "Workspace content is not enabled yet",
     accessDescription:
-      "Clerk sign-in and sign-up are available for public accounts. This preview does not yet load project data or creator tools.",
+      "Firebase handles public account sign-in. Existing records are preserved; earlier-provider accounts require a reviewed ownership link before they can access earlier content.",
     statuses: [
       {
         label: "Authentication",
-        description: "Clerk manages account identity and sessions",
+        description: "Firebase verifies account identity and sessions",
         value: "Configured",
       },
       {
@@ -53,7 +54,7 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
       },
       {
         label: "Public registration",
-        description: "Enable email and password in Clerk settings",
+        description: "Enable Email/Password in Firebase Authentication",
         value: "Dashboard setup",
       },
     ],
@@ -102,7 +103,8 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
 }
 
 function CreatorEnvironment() {
-  const { user, isLoaded, isSignedIn } = useUser();
+  const { user, isLoaded, error } = useFirebaseSession();
+  const isSignedIn = user !== null;
   if (!isLoaded) return <p role="status" className="grid min-h-screen place-items-center text-sm text-muted-foreground">Checking your COSAi account…</p>;
   const content = ENVIRONMENTS.creator;
 
@@ -134,19 +136,19 @@ function CreatorEnvironment() {
               {isSignedIn ? "Welcome to your Creator Workspace." : "Sign in to your Creator Workspace."}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-              {isSignedIn ? `Welcome${user.firstName ? `, ${user.firstName}` : ""}. Your account is ready; creator tools and project data open at launch.` : "Sign in or create your COSAi account to continue. Creator tools and project data are not enabled yet."}
+              {isSignedIn ? `Welcome${user?.displayName ? `, ${user?.displayName}` : ""}. Your account is ready; creator tools and project data open at launch.` : "Sign in or create your COSAi account to continue. Creator tools and project data are not enabled yet."}
             </p>
 
             <Alert className="mt-8 border-hairline-strong bg-surface">
               <ShieldAlert aria-hidden="true" size={18} />
               <div>
-                <AlertTitle>{content.accessTitle}</AlertTitle>
-                <AlertDescription>{content.accessDescription}</AlertDescription>
+                <AlertTitle>Sign in to continue</AlertTitle>
+                <AlertDescription>{error ?? content.accessDescription}</AlertDescription>
               </div>
             </Alert>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {isSignedIn ? <UserButton /> : <>
+              {isSignedIn ? <FirebaseAccountControl /> : <>
               <Button asChild variant="hero" size="lg">
                 <a href={content.primaryTo}>{content.primaryLabel}</a>
               </Button>
@@ -187,7 +189,7 @@ function CreatorEnvironment() {
                         </p>
                       </div>
                       <Badge variant="secondary" className="shrink-0">
-                        {status.label === "Authentication" ? (isSignedIn ? "Signed in" : "Sign in required") : status.label === "Public registration" ? "Clerk account" : status.value}
+                        {status.label === "Authentication" ? (isSignedIn ? "Signed in" : "Sign in required") : status.label === "Public registration" ? "Firebase account" : status.value}
                       </Badge>
                     </div>
                     {index < content.statuses.length - 1 && <Separator />}
