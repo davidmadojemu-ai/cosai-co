@@ -48,3 +48,5 @@ use the editor.
 - Keep reusable tokens, base styles, Tailwind mappings and shared utilities in `src/theme.css`, imported by `src/index.ts`; keep preview-only selectors in `src/styles.css`. Why: attached libraries must carry their theme without depending on the author's root route.
 - Keep new financial records private and isolated from legacy stores; checkout stays disabled until verified identity and fulfillment pass. Why: schema foundations must not accept money prematurely.
 - Disable companion inference until verified account authorization and usage accounting exist. Why: hiding its control alone does not block paid endpoint abuse.
+
+- Declare brand font faces in the shared theme using reachable font URLs; why: attached consumers do not inherit the preview document head.
