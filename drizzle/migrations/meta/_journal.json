@@ -29,6 +29,13 @@
       "when": 1797037776053,
       "tag": "0003_financial_table_browser_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797310870159,
+      "tag": "0004_private_cloud_script_studio",
+      "breakpoints": true
     }
   ]
 }

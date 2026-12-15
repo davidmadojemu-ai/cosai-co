@@ -280,6 +280,70 @@ export type Database = {
           },
         ]
       }
+      cosai_script_generations: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          script_id: string | null
+          status: string
+          usage_month: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          script_id?: string | null
+          status?: string
+          usage_month: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          script_id?: string | null
+          status?: string
+          usage_month?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cosai_script_generations_script_id_fkey"
+            columns: ["script_id"]
+            isOneToOne: false
+            referencedRelation: "cosai_scripts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cosai_scripts: {
+        Row: {
+          created_at: string
+          document: NonNullable<Json>
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          document: NonNullable<Json>
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          document?: NonNullable<Json>
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       waitlist_signups: {
         Row: {
           created_at: string
@@ -316,6 +380,19 @@ export type Database = {
         }
         Returns: boolean
       }
+      cosai_begin_script_generation: {
+        Args: { p_user_id: string }
+        Returns: Json
+      }
+      cosai_fail_script_generation: {
+        Args: { p_reservation_id: string; p_user_id: string }
+        Returns: undefined
+      }
+      cosai_finish_script_generation: {
+        Args: { p_document: Json; p_reservation_id: string; p_user_id: string }
+        Returns: Json
+      }
+      cosai_read_script_usage: { Args: { p_user_id: string }; Returns: Json }
       join_waitlist: {
         Args: { _email: string; _source?: string }
         Returns: string
