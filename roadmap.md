@@ -2,7 +2,12 @@
 
 - [x] Adapt the uploaded visual direction into the existing homepage and workspace presentation
 - [x] Check desktop/mobile homepage and menu; 87 tests pass, build OK; signed-in workspace styling not browser-verified
-- [ ] Confirm whether uploaded Firestore/Paddle replace approved Cloud/Paystack before importing service-dependent pages
+- [x] Owner decision Dec 22: scripts/history stay in Lovable Cloud (no Firestore for scripts); Lovable Payments (Paddle) replaces Paystack
+- [x] Script Studio generation, saving, editing, history and 2-per-month allowance connected to private Cloud storage; verified with a real generation using a throwaway test owner (rows removed)
+- [x] Lovable Payments enabled (test + live accounts); checkout still disabled
+- [ ] Signed-in browser test of Script Studio (waits on owner enabling Email/Password in Firebase project cosai-a7183)
+- [ ] Credit-pack products, checkout, verified fulfillment and refund handling on Lovable Payments (waits on working sign-in; needs owner's legal business name for required policy pages)
+- [ ] Decide whether remaining Cloud records (admin sessions, contact, financial/audit) move to Firestore; would need a private Firebase service credential from the owner
 - [x] Preserve accounts, existing records, admin access and current deployment
 
 # COSAi current release and Firebase sign-in

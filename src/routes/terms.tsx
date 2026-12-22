@@ -35,7 +35,7 @@ export const Route = createFileRoute("/terms")({
         },
         {
           h: "Third-party tools",
-          body: <p>Lovable hosts COSAi; Gemini provides script generation, Paystack handles payments and Brevo is the selected email provider. Connected does not mean every feature is active. Third-party brand artwork is not a claim that COSAi can operate those tools or publish to your social accounts.</p>,
+          body: <p>Lovable hosts COSAi; Gemini provides script generation, Lovable Payments is the selected payment provider and Brevo is the selected email provider. Connected does not mean every feature is active. Third-party brand artwork is not a claim that COSAi can operate those tools or publish to your social accounts.</p>,
         },
         {
           h: "Contact",
