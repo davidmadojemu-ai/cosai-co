@@ -13,12 +13,19 @@ export function firebaseErrorMessage(error: unknown): string {
   switch (code) {
     case "auth/configuration-not-found":
     case "auth/operation-not-allowed":
-      return "Firebase sign-in is not enabled yet. The site owner needs to enable Email/Password in Firebase Authentication.";
+      return "Firebase sign-in is not enabled yet. The site owner needs to enable this sign-in method in Firebase Authentication.";
     case "auth/unauthorized-domain":
       return "This website is not authorized for Firebase sign-in. The site owner needs to add its domain in Firebase Authentication.";
     case "auth/invalid-api-key":
     case "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
       return "Firebase could not validate this app’s configuration. Please contact COSAi support.";
+    case "auth/popup-closed-by-user":
+    case "auth/cancelled-popup-request":
+      return "Google sign-in was closed before it finished. Nothing was changed.";
+    case "auth/popup-blocked":
+      return "Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.";
+    case "auth/account-exists-with-different-credential":
+      return "This email already uses a different sign-in method. Sign in with your email and password instead.";
     case "auth/invalid-credential":
     case "auth/user-not-found":
     case "auth/wrong-password":

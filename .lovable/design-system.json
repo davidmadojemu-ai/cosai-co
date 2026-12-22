@@ -521,6 +521,23 @@
         "Do not describe the walkthrough as live generation or active billing.",
         "Do not substitute invented waitlist counts."
       ]
+    },
+    {
+      "name": "GoogleSignInButton",
+      "file": "src/components/site/google-sign-in-button",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use wherever an account screen offers Google sign-in; it carries Google's required logo, colours and labels.",
+      "examples": [
+        {
+          "label": "Account entry",
+          "code": "<GoogleSignInButton variant=\"continue\" onClick={startGoogleSignIn} />"
+        }
+      ],
+      "antipatterns": [
+        "Do not recolour it with COSAi brand colours or swap the logo for an icon-library glyph.",
+        "Do not use it for non-Google providers."
+      ]
     }
   ],
   "assets": [
