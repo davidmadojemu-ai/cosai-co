@@ -2,12 +2,12 @@
 
 Owner chose to build the parts of the brief COSAi lacks, in stages. Owner confirmed Lovable Cloud stays for sign-in; the brief's Firebase and Firestore parts are not built. Waiting on one owner answer before starting: which stage comes first.
 
-- [ ] Credit packs and checkout with verified payments and credit delivery (monthly/annual plans in the brief are not yet owner-approved here)
+- [ ] Credit packs plus monthly and annual plans (owner approved both) with verified payments, credit delivery and 1-credit scripts after the free allowance
 - [ ] Workspace account settings (profile, picture, notifications, account controls)
 - [ ] Workspace support page with tickets and confirmations
 - [ ] Voice studio (text to speech, transcription)
 - [ ] Projects, analytics and billing pages in the workspace
-- [ ] Refund policy page (needs the owner's legal business name)
+- [ ] Refund policy page and payment terms using the legal name "COSAi"
 - [ ] Owner email announcements panel
 
 # Lovable Cloud sign-in — December 22

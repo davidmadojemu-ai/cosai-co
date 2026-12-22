@@ -138,7 +138,9 @@ export type Database = {
           currency: string
           enabled: boolean
           id: string
+          kind: string
           name: string
+          price_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -147,7 +149,9 @@ export type Database = {
           currency?: string
           enabled?: boolean
           id: string
+          kind?: string
           name: string
+          price_id?: string | null
         }
         Update: {
           amount_cents?: number
@@ -155,7 +159,9 @@ export type Database = {
           currency?: string
           enabled?: boolean
           id?: string
+          kind?: string
           name?: string
+          price_id?: string | null
         }
         Relationships: []
       }
@@ -189,10 +195,12 @@ export type Database = {
           created_at: string
           credits: number
           currency: string
+          environment: string
           package_id: string
           provider_transaction_id: string | null
           reference: string
           status: string
+          subscription_id: string | null
           user_id: string
           verified_at: string | null
         }
@@ -204,10 +212,12 @@ export type Database = {
           created_at?: string
           credits: number
           currency: string
+          environment?: string
           package_id: string
           provider_transaction_id?: string | null
           reference: string
           status?: string
+          subscription_id?: string | null
           user_id: string
           verified_at?: string | null
         }
@@ -218,10 +228,12 @@ export type Database = {
           created_at?: string
           credits?: number
           currency?: string
+          environment?: string
           package_id?: string
           provider_transaction_id?: string | null
           reference?: string
           status?: string
+          subscription_id?: string | null
           user_id?: string
           verified_at?: string | null
         }
@@ -284,6 +296,7 @@ export type Database = {
         Row: {
           created_at: string
           expires_at: string
+          funded_by: string
           id: string
           script_id: string | null
           status: string
@@ -294,6 +307,7 @@ export type Database = {
         Insert: {
           created_at?: string
           expires_at?: string
+          funded_by?: string
           id?: string
           script_id?: string | null
           status?: string
@@ -303,6 +317,7 @@ export type Database = {
         Update: {
           created_at?: string
           expires_at?: string
+          funded_by?: string
           id?: string
           script_id?: string | null
           status?: string
@@ -340,6 +355,85 @@ export type Database = {
           document?: NonNullable<Json>
           id?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cosai_subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          environment: string
+          package_id: string | null
+          status: string
+          subscription_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          environment: string
+          package_id?: string | null
+          status: string
+          subscription_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          environment?: string
+          package_id?: string | null
+          status?: string
+          subscription_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cosai_subscriptions_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "cosai_credit_packages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cosai_support_tickets: {
+        Row: {
+          category: string
+          created_at: string
+          email: string | null
+          id: string
+          message: string
+          status: string
+          subject: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          message: string
+          status?: string
+          subject: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string
+          status?: string
+          subject?: string
           user_id?: string
         }
         Relationships: []
@@ -393,6 +487,18 @@ export type Database = {
         Returns: Json
       }
       cosai_read_script_usage: { Args: { p_user_id: string }; Returns: Json }
+      cosai_record_verified_purchase: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_environment: string
+          p_price_id: string
+          p_subscription_id: string
+          p_transaction_id: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       join_waitlist: {
         Args: { _email: string; _source?: string }
         Returns: string

@@ -43,6 +43,13 @@
       "when": 1797975080172,
       "tag": "0005_script_owner_accepts_cloud_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797976364780,
+      "tag": "0006_credits_checkout_plans_and_support",
+      "breakpoints": true
     }
   ]
 }
