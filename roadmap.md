@@ -11,7 +11,8 @@ Owner chose to build every part of the brief COSAi lacks. Lovable Cloud stays fo
 - [ ] Refunds: automatic credit removal on provider refunds is not built (the provider does not send refund notices to the app yet); handle by support for now
 - [ ] Support and receipt emails: need a verified sender domain; none is set up
 - [ ] Onboarding for new users, based on the owner's six reference screenshots and COSAi features
-- [ ] Redesign the landing page using clipster.com/discover as reference, with more animation, and replace the showcase videos with real COSAi features
+- [x] Show the services used in the app and the payment provider, with their logos, at the bottom of the site; then publish so creators can use the app and pay
+- [x] Redesign the landing page using clipster.com/discover as reference, with more animation, and replace the showcase videos with real COSAi features
 - [ ] Voice page: one-credit voiceovers built; transcription and live translation wait on an owner-approved credit price
 - [ ] Projects with smart search: waits on the owner saying what a project should contain
 - [ ] Owner email announcements panel: marketing email needs a dedicated service the owner connects (Brevo connection was declined earlier)

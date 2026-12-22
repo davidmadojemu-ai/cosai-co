@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
 
 import { CosaiLogo, CosaiMark } from "@/components/brand/logo";
+import elevenLabsMark from "@/assets/logos/elevenlabs-mark.svg";
+import geminiMark from "@/assets/logos/gemini-mark.svg";
+import paddleMark from "@/assets/logos/paddle-mark.svg";
 import { SOCIAL_LINKS } from "@/lib/site";
 import { SocialIcon } from "./social-icons";
 
@@ -15,6 +18,13 @@ const FOOTER_LINKS = [
   { to: "/privacy", label: "Privacy Policy" },
   { to: "/terms", label: "Terms of Service" },
   { to: "/refund-policy", label: "Refund Policy" },
+] as const;
+
+/** Services that run inside COSAi today. Their marks belong to their owners. */
+const POWERED_BY = [
+  { name: "Gemini", role: "Scripts", mark: geminiMark },
+  { name: "ElevenLabs", role: "Voiceovers", mark: elevenLabsMark },
+  { name: "Paddle", role: "Secure payments", mark: paddleMark },
 ] as const;
 
 export function SiteFooter() {
@@ -66,6 +76,20 @@ export function SiteFooter() {
               ),
             )}
           </div>
+        </div>
+        <div className="mt-8 flex flex-col gap-4 border-t border-hairline pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="font-mono text-xs uppercase tracking-wider text-subtle">Available in COSAi</p>
+          <ul className="flex flex-wrap gap-x-8 gap-y-4" aria-label="Services used in COSAi">
+            {POWERED_BY.map((item) => (
+              <li key={item.name} className="flex items-center gap-3">
+                <img src={item.mark} alt="" width={24} height={24} loading="lazy" className="size-6 shrink-0" />
+                <span className="text-sm leading-tight">
+                  <span className="block font-semibold text-foreground">{item.name}</span>
+                  <span className="block text-xs text-muted-foreground">{item.role}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="relative border-t border-hairline">

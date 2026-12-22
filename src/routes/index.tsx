@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Benefits } from "@/components/sections/benefits";
 import { Ecosystem } from "@/components/sections/ecosystem";
+import { FeatureDiscover } from "@/components/sections/feature-discover";
 import { FeaturesList } from "@/components/sections/features-list";
 import { Hero } from "@/components/sections/hero";
 import { Pricing } from "@/components/sections/pricing";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "CreatorOS AI — One AI Operating System for Creators" },
       {
         property: "og:description",
-        content: "Scripts, voice, visuals, video, editing, sound and export — connected in one workspace. Join the waitlist.",
+        content: "Write scripts and create voiceovers in one creator workspace. Two scripts are free every month.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -38,6 +39,7 @@ function Index() {
   return (
     <>
       <Hero />
+      <FeatureDiscover />
       <Ecosystem />
       <StudioShowcase />
       <Workflow />

@@ -6,18 +6,12 @@
 /** `vertical` marks YouTube Shorts (9:16). */
 export type ShowcaseVideo = { id: string; label: string; title: string; vertical?: boolean };
 
-export const VIDEO_GENERATION_VIDEO: ShowcaseVideo | null = {
-  id: "V3jmmIqeX8s",
-  label: "AI video generation",
-  title: "This FREE AI video generator is actually insane — Kimball AI",
-  vertical: true,
-};
+// Third-party example videos were removed at the owner's request: the site shows COSAi's own
+// tools instead. Both slots are empty, so the interface previews are shown.
+export const VIDEO_GENERATION_VIDEO: ShowcaseVideo | null = null;
 
-/** Editing examples, e.g. Roblox gameplay, talking head, before/after. */
-export const EDITING_VIDEOS: ShowcaseVideo[] = [
-  { id: "WjaGEuCQYtM", label: "Roblox edit", title: "How to make a simple Roblox edit — itsuperr" },
-  { id: "FDE-7GPjuOE", label: "Talking head", title: "Professional talking head video editing — Rofiq", vertical: true },
-];
+/** Editing examples; empty until the owner approves COSAi's own recordings. */
+export const EDITING_VIDEOS: ShowcaseVideo[] = [];
 
 /** Extracts the 11-character video id from a YouTube URL or returns null. */
 export function youTubeId(url: string): string | null {

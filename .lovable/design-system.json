@@ -834,6 +834,28 @@
       "antipatterns": [
         "Do not mark a step done unless its saved state says so."
       ]
+    },
+    {
+      "name": "FeatureDiscover",
+      "file": "src/components/sections/feature-discover",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use on the landing page to present the tools that work in COSAi today as a browsable, animated board: filter tabs, a featured rail and a grid of workspace tools.",
+      "examples": [
+        {
+          "label": "Landing page",
+          "code": "<FeatureDiscover />"
+        },
+        {
+          "label": "Without heading",
+          "code": "<FeatureDiscover headline={false} />"
+        }
+      ],
+      "antipatterns": [
+        "Do not list a tool here until it works in the workspace.",
+        "Do not present the animated sketches as recordings or live results.",
+        "Do not add third-party videos."
+      ]
     }
   ],
   "assets": [
