@@ -538,6 +538,23 @@
         "Do not recolour it with COSAi brand colours or swap the logo for an icon-library glyph.",
         "Do not use it for non-Google providers."
       ]
+    },
+    {
+      "name": "AppleSignInButton",
+      "file": "src/components/site/apple-sign-in-button",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use beside Google and email account entry to start Firebase Apple sign-in. Requires owner-configured Apple provider credentials in Firebase.",
+      "examples": [
+        {
+          "label": "Firebase account entry",
+          "code": "<AppleSignInButton variant=\"continue\" disabled={busy} onClick={continueWithApple} />"
+        }
+      ],
+      "antipatterns": [
+        "Do not recolour Apple artwork or use an emoji or substitute logo.",
+        "Do not assume this button enables the Apple provider or automatically links legacy accounts."
+      ]
     }
   ],
   "assets": [

@@ -21,11 +21,11 @@ export function firebaseErrorMessage(error: unknown): string {
       return "Firebase could not validate this app’s configuration. Please contact COSAi support.";
     case "auth/popup-closed-by-user":
     case "auth/cancelled-popup-request":
-      return "Google sign-in was closed before it finished. Nothing was changed.";
+      return "The sign-in window was closed before it finished.";
     case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.";
+      return "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.";
     case "auth/account-exists-with-different-credential":
-      return "This email already uses a different sign-in method. Sign in with your email and password instead.";
+      return "This email already uses a different sign-in method. Use the method you originally signed up with. Accounts have not been linked.";
     case "auth/invalid-credential":
     case "auth/user-not-found":
     case "auth/wrong-password":

@@ -6,6 +6,8 @@
 - [x] Script Studio generation, saving, editing, history and 2-per-month allowance connected to private Cloud storage; verified with a real generation using a throwaway test owner (rows removed)
 - [x] Lovable Payments enabled (test + live accounts); checkout still disabled
 - [x] Continue with Google button added to sign-in and sign-up (Firebase)
+- [x] Apple sign-in added on sign-in/sign-up with original Apple artwork; desktop/mobile checks and 90 tests pass; provider setup remains owner-managed
+- [ ] Complete Firebase Apple provider setup (Apple Developer membership, Services ID, Team ID, Key ID and private key); real Apple sign-in remains unverified
 - [ ] Signed-in browser test of Script Studio (waits on owner enabling Email/Password and Google in Firebase project cosai-a7183 and adding the site domains)
 - [ ] Credit-pack products, checkout, verified fulfillment and refund handling on Lovable Payments (waits on working sign-in; needs owner's legal business name for required policy pages)
 - [ ] Decide whether remaining Cloud records (admin sessions, contact, financial/audit) move to Firestore; would need a private Firebase service credential from the owner

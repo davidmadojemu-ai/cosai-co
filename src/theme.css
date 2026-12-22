@@ -164,6 +164,12 @@
 }
 
 :root {
+  /* Apple mandates monochrome provider colours and system typography: brand-palette exception. */
+  --apple-sign-in-black: #000000;
+  --apple-sign-in-white: #ffffff;
+  --apple-sign-in-font: system-ui, sans-serif;
+  --apple-sign-in-text-size: calc(var(--spacing) * 11 * 0.43);
+  --apple-sign-in-min-width: 140px;
   /* The seven official brand colours */
   --glacier: oklch(0.8276 0.1013 230.32); /* #7DD3FC */
   --matte: oklch(0.1779 0.0064 271.04); /* #101114 */
