@@ -1,3 +1,15 @@
+# Build from the uploaded brief — December 22
+
+Owner chose to build the parts of the brief COSAi lacks, in stages. Waiting on two owner answers before starting: which sign-in stays (Lovable Cloud or Firebase) and which stage comes first.
+
+- [ ] Credit packs and checkout with verified payments and credit delivery (monthly/annual plans in the brief are not yet owner-approved here)
+- [ ] Workspace account settings (profile, picture, notifications, account controls)
+- [ ] Workspace support page with tickets and confirmations
+- [ ] Voice studio (text to speech, transcription)
+- [ ] Projects, analytics and billing pages in the workspace
+- [ ] Refund policy page (needs the owner's legal business name)
+- [ ] Owner email announcements panel
+
 # Lovable Cloud sign-in — December 22
 
 - [x] Firebase sign-in could not be enabled from here; owner approved Lovable Cloud instead. Email link, Google and Apple now run on Lovable Cloud; Firebase code and packages removed
