@@ -1,3 +1,11 @@
+# Email-only account entry — December 22
+
+- [x] Remove selected account write-up and match the uploaded reference with a focused dark panel, Volt accents and compact provider/email controls (desktop/mobile checks and 95 tests pass)
+
+- [x] Replace name/password fields with Firebase email-link requests and secure completion on Sign In; retain Google and Apple
+- [x] Check email-link success/failure logic and desktop/mobile forms without changing accounts (95 tests pass; browser requests intercepted; build OK)
+- [ ] Owner enables Email link (passwordless) alongside Email/Password in Firebase; real email delivery and signed-in flow remain owner-tested
+
 # Uploaded COSAi update — December 22
 
 - [x] Adapt the uploaded visual direction into the existing homepage and workspace presentation
@@ -8,7 +16,7 @@
 - [x] Continue with Google button added to sign-in and sign-up (Firebase)
 - [x] Apple sign-in added on sign-in/sign-up with original Apple artwork; desktop/mobile checks and 90 tests pass; provider setup remains owner-managed
 - [ ] Complete Firebase Apple provider setup (Apple Developer membership, Services ID, Team ID, Key ID and private key); real Apple sign-in remains unverified
-- [ ] Signed-in browser test of Script Studio (waits on owner enabling Email/Password and Google in Firebase project cosai-a7183 and adding the site domains)
+- [ ] Signed-in browser test of Script Studio (waits on owner enabling Email/Password + Email link, Google and authorized domains in Firebase project cosai-a7183)
 - [ ] Credit-pack products, checkout, verified fulfillment and refund handling on Lovable Payments (waits on working sign-in; needs owner's legal business name for required policy pages)
 - [ ] Decide whether remaining Cloud records (admin sessions, contact, financial/audit) move to Firestore; would need a private Firebase service credential from the owner
 - [x] Preserve accounts, existing records, admin access and current deployment

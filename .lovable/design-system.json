@@ -555,6 +555,29 @@
         "Do not recolour Apple artwork or use an emoji or substitute logo.",
         "Do not assume this button enables the Apple provider or automatically links legacy accounts."
       ]
+    },
+    {
+      "name": "AccountAuthPage",
+      "file": "src/components/site/account-auth-page",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use on the sign-in and sign-up pages for Firebase email-link, Google and Apple authentication in a focused dark COSAi panel. Email requests do not start a session; complete the received link with the recipient email before entering private tools.",
+      "examples": [
+        {
+          "label": "Email-only registration",
+          "code": "<AccountAuthPage mode=\"sign-up\" />"
+        },
+        {
+          "label": "Sign-in and email-link completion",
+          "code": "<AccountAuthPage mode=\"sign-in\" />"
+        }
+      ],
+      "antipatterns": [
+        "Do not add password or name fields to this email-link form.",
+        "Do not treat email request acceptance as delivery or authentication.",
+        "Do not trust an email from URL parameters, manually link accounts or bypass Firebase token verification.",
+        "Do not add explanatory Firebase/account write-up, a decorative side panel, unimplemented providers or bonus-credit promises."
+      ]
     }
   ],
   "assets": [

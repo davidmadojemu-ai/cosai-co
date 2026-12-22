@@ -26,10 +26,15 @@ export function firebaseErrorMessage(error: unknown): string {
       return "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.";
     case "auth/account-exists-with-different-credential":
       return "This email already uses a different sign-in method. Use the method you originally signed up with. Accounts have not been linked.";
+    case "auth/expired-action-code":
+    case "auth/invalid-action-code":
+      return "This sign-in link is invalid or expired. Open Sign In again to request a new link.";
+    case "auth/invalid-email":
+      return "Enter a valid email address.";
     case "auth/invalid-credential":
     case "auth/user-not-found":
     case "auth/wrong-password":
-      return "Unable to sign in. Check your email and password and try again.";
+      return "Unable to sign in. Check your email and sign-in method, or request a new email link.";
     case "auth/email-already-in-use": return "Unable to create an account with these details. Try signing in or resetting your password.";
     case "auth/weak-password": return "Choose a stronger password with at least six characters.";
     case "auth/too-many-requests": return "Too many attempts. Please try again later.";
