@@ -69,7 +69,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
         setMessage(`You have used both free scripts this month. Your allowance resets on ${result.usage.resetDate}.`);
         void refresh();
       } else {
-        setMessage("Script generation is unavailable. Your existing workspace storage needs configuration.");
+        setMessage("Script generation is unavailable right now. Nothing was generated or saved.");
       }
     },
   });
@@ -144,7 +144,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
           <h2 id="usage-title" className="font-display text-lg font-bold">Monthly allowance</h2>
           {snapshot.isPending ? <p role="status" className="mt-3 text-sm text-muted-foreground">Loading your scripts and allowance…</p> : null}
           {snapshot.isError ? <div role="alert" className="mt-3"><p>Your scripts and allowance could not be loaded. Check your account and workspace configuration. No generation was started.</p><Button variant="outline" className="mt-3" onClick={() => void snapshot.refetch()}>Retry workspace</Button></div> : null}
-          {snapshot.data && !storageReady ? <p role="alert" className="mt-3 text-sm text-muted-foreground">Your existing workspace storage is not available. Generation, saving and history remain unavailable until it is configured.</p> : null}
+          {snapshot.data && !storageReady ? <p role="alert" className="mt-3 text-sm text-muted-foreground">Script storage is not available right now. Generation, saving and history are paused.</p> : null}
           {usage ? <div className="mt-3 grid gap-2 sm:grid-cols-2"><p className="text-2xl font-semibold">{usage.remaining} of {usage.limit} free scripts remaining</p><p className="text-sm text-muted-foreground sm:text-right">Resets {usage.resetDate}<br />Failed generations do not use your allowance.</p></div> : null}
         </section>
         {message ? <p role="status" className="mb-5 rounded-xl border border-hairline bg-surface p-4 text-sm">{message}</p> : null}

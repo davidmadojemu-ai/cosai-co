@@ -1,6 +1,6 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { z } from "zod";
 
-import { scripts, scriptUsage } from "./db.schema";
+import type { Json } from "@/integrations/supabase/types";
 import {
   scriptContentSchema,
   scriptGenerationInput,
@@ -10,150 +10,157 @@ import {
   type UsageSummary,
 } from "./script-schema";
 
-const FREE_MONTHLY_GENERATIONS = 2 as const;
+/**
+ * New scripts and generation history live in the private Lovable Cloud tables
+ * `cosai_scripts` and `cosai_script_generations`. Both are service-role only,
+ * so every call here must receive an owner key already verified on the server.
+ * Earlier script records in the legacy store are never read or written.
+ */
 
-type ScriptRow = typeof scripts.$inferSelect;
+const documentSchema = scriptGenerationInput.merge(scriptContentSchema).extend({
+  title: z.string().trim().min(1).max(200),
+  humanizedScript: z.string().nullable().default(null),
+  translations: z.record(z.string(), z.string()).default({}),
+});
+type ScriptDocument = z.infer<typeof documentSchema>;
 
-function toScriptRecord(row: ScriptRow): ScriptRecord {
-  const generation = scriptGenerationInput.parse({
-    topic: row.topic,
-    platform: row.platform,
-    contentFormat: row.contentFormat,
-    audience: row.audience,
-    duration: row.duration,
-    tone: row.tone,
-    language: row.language,
-    additionalInstructions: row.additionalInstructions,
-  });
-  const content = scriptContentSchema.parse({
-    titleSuggestions: row.titleSuggestions,
-    hooks: row.hooks,
-    introduction: row.introduction,
-    script: row.script,
-    conclusion: row.conclusion,
-    callToAction: row.callToAction,
-  });
-  return {
-    ...generation,
-    ...content,
-    id: row.id,
-    userId: row.userId,
-    title: row.title,
-    humanizedScript: row.humanizedScript,
-    translations: row.translations,
-    createdAt: row.createdAt.toISOString(),
-    updatedAt: row.updatedAt.toISOString(),
-  };
-}
+const usageSchema = z.object({
+  used: z.number().int().min(0),
+  limit: z.literal(2),
+  remaining: z.number().int().min(0),
+  month: z.string(),
+  resetDate: z.string(),
+});
+
+const rowSchema = z.object({
+  id: z.string().uuid(),
+  user_id: z.string(),
+  document: z.unknown(),
+  created_at: z.string(),
+  updated_at: z.string(),
+});
+
+const reservationSchema = z.object({
+  allowed: z.boolean(),
+  reservationId: z.string().uuid().optional(),
+  usage: usageSchema,
+});
+
+export type ScriptReservation = { allowed: boolean; usage: UsageSummary; reservationId?: string };
 
 export function scriptDatabaseConfigured(): boolean {
-  return Boolean(process.env["DATABASE_URL"]?.trim());
+  return Boolean(process.env["SUPABASE_URL"]?.trim() && process.env["SUPABASE_SERVICE_ROLE_KEY"]?.trim());
 }
 
-async function database() {
-  const { db } = await import("./db.server");
-  return db;
+async function cloud() {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  return supabaseAdmin;
 }
 
-function usageSummary(used: number, month: string, resetDate: string): UsageSummary {
+function fail(action: string, error: { message: string }): never {
+  console.error(`Script storage ${action} failed`, error.message);
+  throw new Error(`Script storage could not ${action}.`);
+}
+
+function toScriptRecord(raw: unknown): ScriptRecord {
+  const row = rowSchema.parse(raw);
+  const document = documentSchema.parse(row.document);
   return {
-    used,
-    limit: FREE_MONTHLY_GENERATIONS,
-    remaining: Math.max(0, FREE_MONTHLY_GENERATIONS - used),
-    month,
-    resetDate,
+    ...document,
+    id: row.id,
+    userId: row.user_id,
+    createdAt: new Date(row.created_at).toISOString(),
+    updatedAt: new Date(row.updated_at).toISOString(),
   };
 }
 
 export async function readScriptUsage(userId: string): Promise<UsageSummary> {
-  const db = await database();
-  const result = await db.execute(sql`
-    WITH current_usage AS (
-      SELECT generations, usage_month
-      FROM public.script_usage
-      WHERE user_id = ${userId}
-        AND usage_month = date_trunc('month', now())::date
-    )
-    SELECT
-      COALESCE((SELECT generations FROM current_usage), 0)::int AS used,
-      date_trunc('month', now())::date::text AS month,
-      (date_trunc('month', now()) + interval '1 month')::date::text AS reset_date
-  `);
-  const row = result.rows[0] as { used: number; month: string; reset_date: string } | undefined;
-  if (!row) throw new Error("Usage could not be read.");
-  return usageSummary(row.used, row.month, row.reset_date);
+  const client = await cloud();
+  const { data, error } = await client.rpc("cosai_read_script_usage", { p_user_id: userId });
+  if (error) fail("read usage", error);
+  return usageSchema.parse(data);
 }
 
-export async function reserveScriptGeneration(
-  userId: string,
-): Promise<{ allowed: boolean; usage: UsageSummary }> {
-  const db = await database();
-  const result = await db.execute(sql`
-    INSERT INTO public.script_usage (user_id, usage_month, generations)
-    VALUES (${userId}, date_trunc('month', now())::date, 1)
-    ON CONFLICT (user_id, usage_month) DO UPDATE
-      SET generations = public.script_usage.generations + 1,
-          updated_at = now()
-      WHERE public.script_usage.generations < ${FREE_MONTHLY_GENERATIONS}
-    RETURNING
-      generations AS used,
-      usage_month::text AS month,
-      (usage_month + interval '1 month')::date::text AS reset_date
-  `);
-  const row = result.rows[0] as { used: number; month: string; reset_date: string } | undefined;
-  if (row) return { allowed: true, usage: usageSummary(row.used, row.month, row.reset_date) };
-  return { allowed: false, usage: await readScriptUsage(userId) };
+export async function reserveScriptGeneration(userId: string): Promise<ScriptReservation> {
+  const client = await cloud();
+  const { data, error } = await client.rpc("cosai_begin_script_generation", { p_user_id: userId });
+  if (error) fail("reserve a generation", error);
+  const parsed = reservationSchema.parse(data);
+  if (parsed.allowed && !parsed.reservationId) throw new Error("Script storage could not reserve a generation.");
+  return parsed.reservationId
+    ? { allowed: parsed.allowed, usage: parsed.usage, reservationId: parsed.reservationId }
+    : { allowed: parsed.allowed, usage: parsed.usage };
 }
 
-export async function releaseScriptGeneration(userId: string, month: string): Promise<void> {
-  const db = await database();
-  await db.execute(sql`
-    UPDATE public.script_usage
-    SET generations = GREATEST(0, generations - 1), updated_at = now()
-    WHERE user_id = ${userId} AND usage_month = ${month}::date AND generations > 0
-  `);
+export async function releaseScriptGeneration(userId: string, reservationId: string): Promise<void> {
+  const client = await cloud();
+  const { error } = await client.rpc("cosai_fail_script_generation", {
+    p_user_id: userId,
+    p_reservation_id: reservationId,
+  });
+  if (error) fail("release a generation", error);
 }
 
 export async function insertGeneratedScript(
   userId: string,
   input: ScriptGenerationInput,
   content: ScriptContent,
+  reservationId: string,
 ): Promise<ScriptRecord> {
-  const db = await database();
-  const [row] = await db
-    .insert(scripts)
-    .values({
-      userId,
-      title: content.titleSuggestions[0] ?? input.topic.slice(0, 200),
-      topic: input.topic,
-      platform: input.platform,
-      contentFormat: input.contentFormat,
-      audience: input.audience,
-      duration: input.duration,
-      tone: input.tone,
-      language: input.language,
-      additionalInstructions: input.additionalInstructions,
-      titleSuggestions: content.titleSuggestions,
-      hooks: content.hooks,
-      introduction: content.introduction,
-      script: content.script,
-      conclusion: content.conclusion,
-      callToAction: content.callToAction,
-    })
-    .returning();
-  if (!row) throw new Error("The generated script could not be saved.");
-  return toScriptRecord(row);
+  const document: ScriptDocument = documentSchema.parse({
+    ...input,
+    ...content,
+    title: (content.titleSuggestions[0] ?? input.topic).slice(0, 200),
+    humanizedScript: null,
+    translations: {},
+  });
+  const client = await cloud();
+  const { data, error } = await client.rpc("cosai_finish_script_generation", {
+    p_user_id: userId,
+    p_reservation_id: reservationId,
+    p_document: document as Json,
+  });
+  if (error) fail("save the generated script", error);
+  return toScriptRecord(data);
 }
 
 export async function listUserScripts(userId: string): Promise<ScriptRecord[]> {
-  const db = await database();
-  const rows = await db
-    .select()
-    .from(scripts)
-    .where(eq(scripts.userId, userId))
-    .orderBy(desc(scripts.updatedAt))
+  const client = await cloud();
+  const { data, error } = await client
+    .from("cosai_scripts")
+    .select("id, user_id, document, created_at, updated_at")
+    .eq("user_id", userId)
+    .order("updated_at", { ascending: false })
+    .order("id", { ascending: false })
     .limit(100);
-  return rows.map(toScriptRecord);
+  if (error) fail("list scripts", error);
+  return (data ?? []).map(toScriptRecord);
+}
+
+async function changeDocument(
+  userId: string,
+  id: string,
+  change: (document: ScriptDocument) => ScriptDocument,
+): Promise<ScriptRecord | null> {
+  const client = await cloud();
+  const current = await client
+    .from("cosai_scripts")
+    .select("id, user_id, document, created_at, updated_at")
+    .eq("id", id)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (current.error) fail("read the script", current.error);
+  if (!current.data) return null;
+  const next = documentSchema.parse(change(documentSchema.parse(current.data.document)));
+  const updated = await client
+    .from("cosai_scripts")
+    .update({ document: next as NonNullable<Json>, updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("user_id", userId)
+    .select("id, user_id, document, created_at, updated_at")
+    .maybeSingle();
+  if (updated.error) fail("save the script", updated.error);
+  return updated.data ? toScriptRecord(updated.data) : null;
 }
 
 export async function updateUserScript(
@@ -161,36 +168,31 @@ export async function updateUserScript(
   id: string,
   updates: { title: string; introduction: string; script: string; conclusion: string; callToAction: string },
 ): Promise<ScriptRecord | null> {
-  const db = await database();
-  const [row] = await db
-    .update(scripts)
-    .set({ ...updates, updatedAt: new Date() })
-    .where(and(eq(scripts.id, id), eq(scripts.userId, userId)))
-    .returning();
-  return row ? toScriptRecord(row) : null;
+  return changeDocument(userId, id, (document) => ({ ...document, ...updates }));
 }
 
 export async function deleteUserScript(userId: string, id: string): Promise<boolean> {
-  const db = await database();
-  const rows = await db
-    .delete(scripts)
-    .where(and(eq(scripts.id, id), eq(scripts.userId, userId)))
-    .returning({ id: scripts.id });
-  return rows.length === 1;
+  const client = await cloud();
+  // Keep the generation row so a deleted script still counts toward the month.
+  const detached = await client
+    .from("cosai_script_generations")
+    .update({ script_id: null })
+    .eq("script_id", id)
+    .eq("user_id", userId);
+  if (detached.error) fail("delete the script", detached.error);
+  const { data, error } = await client
+    .from("cosai_scripts")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", userId)
+    .select("id");
+  if (error) fail("delete the script", error);
+  return (data ?? []).length === 1;
 }
 
-export async function saveHumanizedScript(
-  userId: string,
-  id: string,
-  humanizedScript: string,
-): Promise<void> {
-  const db = await database();
-  const [row] = await db
-    .update(scripts)
-    .set({ humanizedScript, updatedAt: new Date() })
-    .where(and(eq(scripts.id, id), eq(scripts.userId, userId)))
-    .returning({ id: scripts.id });
-  if (!row) throw new Error("Script not found.");
+export async function saveHumanizedScript(userId: string, id: string, humanizedScript: string): Promise<void> {
+  const saved = await changeDocument(userId, id, (document) => ({ ...document, humanizedScript }));
+  if (!saved) throw new Error("Script not found.");
 }
 
 export async function saveScriptTranslation(
@@ -199,17 +201,9 @@ export async function saveScriptTranslation(
   language: string,
   translation: string,
 ): Promise<void> {
-  const db = await database();
-  await db.execute(sql`
-    UPDATE public.scripts
-    SET translations = jsonb_set(translations, ARRAY[${language}], to_jsonb(${translation}::text), true),
-        updated_at = now()
-    WHERE id = ${id}::uuid AND user_id = ${userId}
-  `);
-  const [owned] = await db
-    .select({ id: scripts.id })
-    .from(scripts)
-    .where(and(eq(scripts.id, id), eq(scripts.userId, userId)))
-    .limit(1);
-  if (!owned) throw new Error("Script not found.");
+  const saved = await changeDocument(userId, id, (document) => ({
+    ...document,
+    translations: { ...document.translations, [language]: translation },
+  }));
+  if (!saved) throw new Error("Script not found.");
 }

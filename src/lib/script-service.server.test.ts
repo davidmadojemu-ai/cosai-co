@@ -9,10 +9,11 @@ const content: ScriptContent = {
   introduction: "Choose a topic.", script: "Write a clear outline.", conclusion: "Keep it simple.", callToAction: "Try your outline today.",
 };
 const usage: UsageSummary = { used: 1, limit: 2, remaining: 1, month: "2026-12-01", resetDate: "2027-01-01" };
+const reservationId = "3f0f5f0e-6a53-4c8c-9d0f-0d5b6f0d7a11";
 const record: ScriptRecord = { ...input, ...content, id: "770cb9e8-90b0-4b6d-8d97-2e718265926a", userId: "existing-user", title: "Plan your video", humanizedScript: null, translations: {}, createdAt: "2026-12-10T00:00:00Z", updatedAt: "2026-12-10T00:00:00Z" };
 function dependencies(): GenerationDependencies {
   return {
-    reserve: vi.fn().mockResolvedValue({ allowed: true, usage }),
+    reserve: vi.fn().mockResolvedValue({ allowed: true, usage, reservationId }),
     release: vi.fn().mockResolvedValue(undefined),
     generate: vi.fn().mockResolvedValue(content),
     save: vi.fn().mockResolvedValue(record),
@@ -27,7 +28,7 @@ describe("existing complete-script allowance", () => {
     expect(result.status).toBe("success");
     expect(deps.reserve).toHaveBeenCalledExactlyOnceWith("existing-user");
     expect(deps.generate).toHaveBeenCalledExactlyOnceWith(brief);
-    expect(deps.save).toHaveBeenCalledExactlyOnceWith("existing-user", brief, content);
+    expect(deps.save).toHaveBeenCalledExactlyOnceWith("existing-user", brief, content, reservationId);
     expect(deps.release).not.toHaveBeenCalled();
   });
   it("blocks generation when both monthly scripts have been used", async () => {
@@ -42,13 +43,13 @@ describe("existing complete-script allowance", () => {
     const deps = dependencies();
     vi.mocked(deps.generate).mockRejectedValue(new Error("Generation failed"));
     await expect(generateAndSaveScript("existing-user", input, deps)).rejects.toThrow("Generation failed");
-    expect(deps.release).toHaveBeenCalledExactlyOnceWith("existing-user", "2026-12-01");
+    expect(deps.release).toHaveBeenCalledExactlyOnceWith("existing-user", reservationId);
     expect(deps.save).not.toHaveBeenCalled();
   });
   it("releases the allowance when saving the generated script fails", async () => {
     const deps = dependencies();
     vi.mocked(deps.save).mockRejectedValue(new Error("Storage failed"));
     await expect(generateAndSaveScript("existing-user", input, deps)).rejects.toThrow("Storage failed");
-    expect(deps.release).toHaveBeenCalledExactlyOnceWith("existing-user", "2026-12-01");
+    expect(deps.release).toHaveBeenCalledExactlyOnceWith("existing-user", reservationId);
   });
 });

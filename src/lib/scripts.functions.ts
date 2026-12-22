@@ -28,7 +28,7 @@ export const getWorkspaceSnapshot = createServerFn({ method: "GET" }).middleware
         databaseConfigured: false,
         scripts: [],
         usage: null,
-        message: "Workspace storage is not configured. Add DATABASE_URL and run the Creator Workspace schema before generating scripts.",
+        message: "Script storage is not available right now. No script was generated or saved.",
       };
     }
     try {
@@ -39,7 +39,7 @@ export const getWorkspaceSnapshot = createServerFn({ method: "GET" }).middleware
       return { databaseConfigured: true, scripts, usage };
     } catch (error) {
       console.error("Workspace data could not be loaded", error instanceof Error ? error.message : error);
-      throw new Error("Your scripts and usage could not be loaded. Check the workspace database setup and try again.");
+      throw new Error("Your scripts and usage could not be loaded. Please try again.");
     }
   },
 );
@@ -53,7 +53,7 @@ export const generateScript = createServerFn({ method: "POST" })
     if (!store.scriptDatabaseConfigured()) {
       return {
         status: "unavailable" as const,
-        message: "Script generation is unavailable until DATABASE_URL and the Creator Workspace tables are configured.",
+        message: "Script generation is unavailable because script storage is not available. Nothing was generated.",
       };
     }
     const { safeGeminiError, generateCompleteScript } = await import("./gemini-script.server");
