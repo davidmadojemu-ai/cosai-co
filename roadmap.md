@@ -1,3 +1,10 @@
+# Uploaded COSAi update — December 22
+
+- [x] Adapt the uploaded visual direction into the existing homepage and workspace presentation
+- [x] Check desktop/mobile homepage and menu; 87 tests pass, build OK; signed-in workspace styling not browser-verified
+- [ ] Confirm whether uploaded Firestore/Paddle replace approved Cloud/Paystack before importing service-dependent pages
+- [x] Preserve accounts, existing records, admin access and current deployment
+
 # COSAi current release and Firebase sign-in
 
 - [x] Re-run 87 application tests, production build and basic security scan

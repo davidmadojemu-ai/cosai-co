@@ -504,6 +504,23 @@
       "file": "src/components/admin/activity-globe",
       "import_path": "",
       "is_default": true
+    },
+    {
+      "name": "Hero",
+      "file": "src/components/sections/hero",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use for the COSAi landing introduction, registration navigation and explicitly illustrative product walkthrough.",
+      "examples": [
+        {
+          "label": "Landing introduction",
+          "code": "<Hero aria-label=\"COSAi introduction\" />"
+        }
+      ],
+      "antipatterns": [
+        "Do not describe the walkthrough as live generation or active billing.",
+        "Do not substitute invented waitlist counts."
+      ]
     }
   ],
   "assets": [

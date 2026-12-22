@@ -60,3 +60,28 @@ html.lenis body {
 .chat-markdown ul, .chat-markdown ol { padding-left: 1.4em; margin-block: .6em; list-style: revert; }
 .chat-markdown a { text-decoration: underline; }
 .chat-markdown pre { max-width: 100%; overflow-x: auto; }
+
+/* Workspace presentation follows the uploaded separated-panel layout without changing services. */
+#overview {
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: calc(var(--spacing) * 6);
+}
+#script-studio {
+  border-top-color: var(--orange);
+  box-shadow: var(--shadow-soft);
+}
+#generation-history, #support {
+  background: var(--surface);
+}
+nav[aria-label="Workspace"] {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
+  background: var(--surface);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+}
+nav[aria-label="Workspace"] a {
+  color: var(--muted-foreground);
+}
+nav[aria-label="Workspace"] a:hover, nav[aria-label="Workspace"] a:focus-visible {
+  color: var(--foreground);
+}

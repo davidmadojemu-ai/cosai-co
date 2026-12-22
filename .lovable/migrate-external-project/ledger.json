@@ -1,0 +1,69 @@
+{
+  "source": "creatoros-ai-2.zip",
+  "scope": "In-place UI update; service replacements held for owner confirmation",
+  "capabilities": [
+    {
+      "capability": "Public interface",
+      "source": "Uploaded homepage and studio screenshots",
+      "outcome": "Adapt into existing COSAi pages",
+      "status": "verified",
+      "next_action": "Desktop and 375px homepage/menu checks pass; 87 existing tests pass. Signed-in workspace presentation remains unverified."
+    },
+    {
+      "capability": "Workspace expansion",
+      "source": "Uploaded src/components/workspace",
+      "outcome": "Hold service-dependent pages",
+      "status": "pending",
+      "next_action": "Owner confirms Firestore/Paddle replacement or retaining Cloud/Paystack"
+    },
+    {
+      "capability": "Authentication and identities",
+      "source": "Firebase source",
+      "outcome": "Preserve existing Firebase integration and accounts",
+      "status": "preserved",
+      "next_action": "No account migration or writes"
+    },
+    {
+      "capability": "Database schema and records",
+      "source": "Firestore source and Cloud migration files",
+      "outcome": "Preserve current Cloud and legacy stores",
+      "status": "pending",
+      "next_action": "Confirm storage choice; do not copy migration history"
+    },
+    {
+      "capability": "Payments and refunds",
+      "source": "Paddle and Paystack source",
+      "outcome": "Preserve disabled Paystack checkout",
+      "status": "pending",
+      "next_action": "Confirm provider; verify authorization and fulfillment before activation"
+    },
+    {
+      "capability": "Email and support",
+      "source": "Brevo source",
+      "outcome": "Preserve existing email and support configuration",
+      "status": "preserved",
+      "next_action": "No email sends"
+    },
+    {
+      "capability": "Public endpoints and callbacks",
+      "source": "Uploaded server/functions files",
+      "outcome": "Do not replace current runtime",
+      "status": "pending",
+      "next_action": "Inspect during confirmed functional import"
+    },
+    {
+      "capability": "Assets",
+      "source": "Uploaded screenshots and src/assets",
+      "outcome": "Use screenshots as reference only",
+      "status": "preserved",
+      "next_action": "No new external uploads"
+    },
+    {
+      "capability": "Deployment",
+      "source": "Current COSAi deployment",
+      "outcome": "Preserve production",
+      "status": "pending",
+      "next_action": "Critical functional checks remain required"
+    }
+  ]
+}
