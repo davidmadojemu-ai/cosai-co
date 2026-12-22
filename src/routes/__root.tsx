@@ -150,11 +150,11 @@ function RootComponent() {
             Skip to content
           </a>
           <SmoothScroll />
-          {!isPrivateEnvironment && <SiteHeader />}
+          {(pathname === "/workspace" || pathname.startsWith("/workspace/")) && <SiteHeader />}
           <main
             id="main-content"
             tabIndex={-1}
-            className={isPrivateEnvironment ? "min-h-screen" : undefined}
+            className={pathname === "/workspace" || pathname.startsWith("/workspace/") ? "min-h-screen pt-16" : isPrivateEnvironment ? "min-h-screen" : undefined}
           >
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />

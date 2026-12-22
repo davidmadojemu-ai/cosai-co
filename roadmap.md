@@ -1,3 +1,8 @@
+# Workspace-only top navigation — December 22
+
+- [x] Hide the selected global navigation on every public page; show it only in the verified Creator Workspace
+- [x] Check public pages and workspace-only visibility without changing accounts (desktop/609px browser checks; 108 tests pass; verified-session display tested in isolation, not with a real account)
+
 # Email-only account entry — December 22
 
 - [x] Remove selected account write-up and match the uploaded reference with a focused dark panel, Volt accents and compact provider/email controls (desktop/mobile checks and 95 tests pass)

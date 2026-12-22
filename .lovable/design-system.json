@@ -578,6 +578,23 @@
         "Do not trust an email from URL parameters, manually link accounts or bypass Firebase token verification.",
         "Do not add explanatory Firebase/account write-up, a decorative side panel, unimplemented providers or bonus-credit promises."
       ]
+    },
+    {
+      "name": "SiteHeader",
+      "file": "src/components/site/site-header",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use only in the verified signed-in Creator Workspace. It returns nothing on public pages or before verified sign-in.",
+      "examples": [
+        {
+          "label": "Workspace navigation",
+          "code": "<SiteHeader />"
+        }
+      ],
+      "antipatterns": [
+        "Do not display the global navigation on the homepage, public content pages or account entry pages.",
+        "Do not treat header visibility as server-side authorization."
+      ]
     }
   ],
   "assets": [
