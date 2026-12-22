@@ -544,10 +544,10 @@
       "file": "src/components/site/apple-sign-in-button",
       "import_path": "",
       "is_default": false,
-      "usage": "Use beside Google and email account entry to start Firebase Apple sign-in. Requires owner-configured Apple provider credentials in Firebase.",
+      "usage": "Use beside Google and email account entry to start Apple sign-in through Lovable Cloud.",
       "examples": [
         {
-          "label": "Firebase account entry",
+          "label": "Account entry",
           "code": "<AppleSignInButton variant=\"continue\" disabled={busy} onClick={continueWithApple} />"
         }
       ],
@@ -561,22 +561,22 @@
       "file": "src/components/site/account-auth-page",
       "import_path": "",
       "is_default": false,
-      "usage": "Use on the sign-in and sign-up pages for Firebase email-link, Google and Apple authentication in a focused dark COSAi panel. Email requests do not start a session; complete the received link with the recipient email before entering private tools.",
+      "usage": "Use on the sign-in and sign-up pages for Lovable Cloud email-link, Google and Apple authentication in a focused dark COSAi panel. An email request does not start a session; the workspace opens only once a real session exists.",
       "examples": [
         {
           "label": "Email-only registration",
           "code": "<AccountAuthPage mode=\"sign-up\" />"
         },
         {
-          "label": "Sign-in and email-link completion",
+          "label": "Sign-in",
           "code": "<AccountAuthPage mode=\"sign-in\" />"
         }
       ],
       "antipatterns": [
         "Do not add password or name fields to this email-link form.",
         "Do not treat email request acceptance as delivery or authentication.",
-        "Do not trust an email from URL parameters, manually link accounts or bypass Firebase token verification.",
-        "Do not add explanatory Firebase/account write-up, a decorative side panel, unimplemented providers or bonus-credit promises."
+        "Do not trust an email from URL parameters, manually link accounts or bypass server-side account verification.",
+        "Do not add explanatory account write-up, a decorative side panel, unimplemented providers or bonus-credit promises."
       ]
     },
     {
@@ -594,6 +594,44 @@
       "antipatterns": [
         "Do not display the global navigation on the homepage, public content pages or account entry pages.",
         "Do not treat header visibility as server-side authorization."
+      ]
+    },
+    {
+      "name": "AccountControl",
+      "file": "src/components/site/account-control",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use wherever a signed-in person should be able to sign out. It renders nothing when signed out, clears private cached results and returns to Sign In.",
+      "examples": [
+        {
+          "label": "Sign out",
+          "code": "<AccountControl />"
+        },
+        {
+          "label": "Custom label",
+          "code": "<AccountControl>Log out</AccountControl>"
+        }
+      ],
+      "antipatterns": [
+        "Do not build a second sign-out button that skips clearing private cached results.",
+        "Do not treat its visibility as server-side authorization."
+      ]
+    },
+    {
+      "name": "AccountSessionProvider",
+      "file": "src/lib/account-session",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Wrap the app once so components can read the real Lovable Cloud account session with useAccountSession.",
+      "examples": [
+        {
+          "label": "App root",
+          "code": "<AccountSessionProvider><App /></AccountSessionProvider>"
+        }
+      ],
+      "antipatterns": [
+        "Do not mount more than one provider or add competing session listeners.",
+        "Do not synthesize a signed-in account for previews."
       ]
     }
   ],

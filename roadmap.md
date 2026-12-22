@@ -1,3 +1,11 @@
+# Lovable Cloud sign-in — December 22
+
+- [x] Firebase sign-in could not be enabled from here; owner approved Lovable Cloud instead. Email link, Google and Apple now run on Lovable Cloud; Firebase code and packages removed
+- [x] Signed-in browser test with a temporary test user: top navigation only in the workspace, real generation, edit, save, history after reload, sign out (test rows removed; 113 tests pass)
+- [x] Removed the duplicate logo/appearance/sign-out row inside the workspace and signed-out buttons from the workspace navigation
+- [ ] Owner tests real email-link delivery, Google and Apple sign-in with their own account (cannot be done without the owner's inbox or provider accounts)
+- [ ] Account management still missing: profile edits, email change, account deletion (support request path exists)
+
 # Workspace-only top navigation — December 22
 
 - [x] Hide the selected global navigation on every public page; show it only in the verified Creator Workspace
@@ -9,7 +17,6 @@
 
 - [x] Replace name/password fields with Firebase email-link requests and secure completion on Sign In; retain Google and Apple
 - [x] Check email-link success/failure logic and desktop/mobile forms without changing accounts (95 tests pass; browser requests intercepted; build OK)
-- [ ] Owner enables Email link (passwordless) alongside Email/Password in Firebase; real email delivery and signed-in flow remain owner-tested
 
 # Uploaded COSAi update — December 22
 
@@ -20,10 +27,7 @@
 - [x] Lovable Payments enabled (test + live accounts); checkout still disabled
 - [x] Continue with Google button added to sign-in and sign-up (Firebase)
 - [x] Apple sign-in added on sign-in/sign-up with original Apple artwork; desktop/mobile checks and 90 tests pass; provider setup remains owner-managed
-- [ ] Complete Firebase Apple provider setup (Apple Developer membership, Services ID, Team ID, Key ID and private key); real Apple sign-in remains unverified
-- [ ] Signed-in browser test of Script Studio (waits on owner enabling Email/Password + Email link, Google and authorized domains in Firebase project cosai-a7183)
 - [ ] Credit-pack products, checkout, verified fulfillment and refund handling on Lovable Payments (waits on working sign-in; needs owner's legal business name for required policy pages)
-- [ ] Decide whether remaining Cloud records (admin sessions, contact, financial/audit) move to Firestore; would need a private Firebase service credential from the owner
 - [x] Preserve accounts, existing records, admin access and current deployment
 
 # COSAi current release and Firebase sign-in
@@ -32,9 +36,7 @@
 - [x] Re-check Creator Workspace in the browser: account loading still blocks core acceptance
 - [ ] Publish current changes only after critical account/Script Studio checks pass; preserve the existing deployment meanwhile
 - [x] Confirm Firebase is for account sign-in and supersedes the Auth0 requirement
-- [ ] Obtain the owner's Firebase web-app configuration and enabled sign-in methods
 - [ ] Verify existing-account ownership mapping before switching sign-in; preserve existing data, waitlist and admin access
-- [ ] Implement and test Firebase sign-in, server authorization and account management after configuration and preservation checks
 
 ## Previous production requirements — December 11, 2026
 

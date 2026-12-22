@@ -43,10 +43,11 @@ use the editor.
 
 - Active admin reporting uses `admin-data.functions.ts` with the existing signed owner cookie on every request; only its server module reads authoritative waitlist, Neon contacts and Clerk accounts. Why: public user sessions cannot retrieve private operational records.
 - Admin reporting returns independent ready/unconfigured/error source results and derives charts and activity from returned records, never prototype state. Why: missing services cannot masquerade as real business data.
-- Public account forms use Clerk and finish only after provider completion, redirecting to `/workspace`; `/sign-in` and `/sign-up` share the existing account forms. Why: there is one ordinary-user authentication system and no public owner entry.
-- Creator Workspace presentation lives in `creator-workspace.tsx` and calls the existing Clerk-authorized script functions; scope query caches to the current account and never fabricate storage or allowance results. Why: launch repairs must preserve authentication and original data stores.
+- Public account forms finish only after a real provider session exists, then redirect to `/workspace`; `/sign-in` and `/sign-up` share the existing account forms. Why: there is one ordinary-user authentication system and no public owner entry.
+- Creator Workspace presentation lives in `creator-workspace.tsx` and calls the existing account-authorized script functions; scope query caches to the current account and never fabricate storage or allowance results. Why: launch repairs must preserve authentication and original data stores.
 - Keep reusable tokens, base styles, Tailwind mappings and shared utilities in `src/theme.css`, imported by `src/index.ts`; keep preview-only selectors in `src/styles.css`. Why: attached libraries must carry their theme without depending on the author's root route.
 - Keep new financial records private and isolated from legacy stores; checkout stays disabled until verified identity and fulfillment pass. Why: schema foundations must not accept money prematurely.
 - Disable companion inference until verified account authorization and usage accounting exist. Why: hiding its control alone does not block paid endpoint abuse.
 
 - Declare brand font faces in the shared theme using reachable font URLs; why: attached consumers do not inherit the preview document head.
+- Workspace accounts sign in through Lovable Cloud behind `account-session.tsx` (browser) and `account-identity.server.ts` (server); components never call the provider directly except the account page and sign-out control. Why: the provider can be swapped again without touching the workspace or script storage.

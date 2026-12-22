@@ -110,11 +110,8 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="container-page py-6 sm:py-8">
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-hairline pb-5 sm:flex sm:justify-between">
-          <Link to="/" aria-label="COSAi home" className="min-w-0"><CosaiLogo className="h-6 w-auto sm:h-7" /></Link>
-          <div className="flex shrink-0 items-center gap-3"><ThemeControl /><AccountControl /></div>
-        </header>
-        <nav aria-label="Workspace" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+        {/* Logo, appearance and sign-out live in the global top navigation shown above the workspace. */}
+        <nav aria-label="Workspace" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
           <a href="#overview" className="underline-offset-4 hover:underline">Overview</a>
           <a href="#script-studio" className="underline-offset-4 hover:underline">AI Script Studio</a>
           <a href="#generation-history" className="underline-offset-4 hover:underline">Generation history</a>
