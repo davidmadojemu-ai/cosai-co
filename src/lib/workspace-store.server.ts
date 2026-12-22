@@ -66,6 +66,10 @@ export async function deleteAccountData(ownerKey: string): Promise<void> {
     const { error } = await client.from(table).delete().eq("user_id", ownerKey);
     if (error) fail("remove your content", error);
   }
+  const profile = await client.from("cosai_creator_profiles").delete().eq("user_id", ownerKey);
+  if (profile.error) fail("remove your profile", profile.error);
+  const photo = await client.storage.from("creator-avatars").remove([`${accountId}/avatar`]);
+  if (photo.error) console.error("Profile photo removal failed", photo.error.message);
   const removed = await client.auth.admin.deleteUser(accountId);
   if (removed.error) fail("remove your account", removed.error);
   const audit = await client.from("cosai_audit_events").insert({ event_key: `account-deleted:${accountId}`, actor_id: ownerKey, action: "account_deleted", subject_id: accountId, outcome: "success" });

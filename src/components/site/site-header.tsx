@@ -68,7 +68,7 @@ export function SiteHeader() {
   }, [open]);
 
   // Public pages have no global navigation; retain it only for the verified workspace.
-  if (!user?.emailVerified || !(pathname === "/workspace" || pathname.startsWith("/workspace/"))) return null;
+  if (!user?.emailVerified || !(pathname === "/workspace" || pathname.startsWith("/workspace/")) || pathname === "/workspace/welcome") return null;
 
   return (
     <>

@@ -142,6 +142,8 @@ function RootComponent() {
     (basePath) => pathname === basePath || pathname.startsWith(`${basePath}/`),
   );
 
+  const inWorkspace = (pathname === "/workspace" || pathname.startsWith("/workspace/")) && pathname !== "/workspace/welcome";
+
   const page = (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
@@ -150,11 +152,11 @@ function RootComponent() {
             Skip to content
           </a>
           <SmoothScroll />
-          {(pathname === "/workspace" || pathname.startsWith("/workspace/")) && <SiteHeader />}
+          {inWorkspace && <SiteHeader />}
           <main
             id="main-content"
             tabIndex={-1}
-            className={pathname === "/workspace" || pathname.startsWith("/workspace/") ? "min-h-screen pt-16" : isPrivateEnvironment ? "min-h-screen" : undefined}
+            className={inWorkspace ? "min-h-screen pt-16" : isPrivateEnvironment ? "min-h-screen" : undefined}
           >
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />

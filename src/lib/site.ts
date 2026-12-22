@@ -28,6 +28,7 @@ export const SOCIAL_LINKS: {
 /** Sections of the signed-in Creator Workspace, shown in its top navigation. */
 export const WORKSPACE_LINKS = [
   { to: "/workspace", label: "Scripts" },
+  { to: "/workspace/voice", label: "Voice" },
   { to: "/workspace/billing", label: "Billing" },
   { to: "/workspace/analytics", label: "Analytics" },
   { to: "/workspace/support", label: "Support" },

@@ -89,6 +89,49 @@ export type Database = {
         }
         Relationships: []
       }
+      cosai_creator_profiles: {
+        Row: {
+          checklist_dismissed_at: string | null
+          content_type: string | null
+          created_at: string
+          display_name: string | null
+          has_photo: boolean
+          niches: string[]
+          onboarding_completed_at: string | null
+          platforms: string[]
+          tour_completed_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          checklist_dismissed_at?: string | null
+          content_type?: string | null
+          created_at?: string
+          display_name?: string | null
+          has_photo?: boolean
+          niches?: string[]
+          onboarding_completed_at?: string | null
+          platforms?: string[]
+          tour_completed_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          checklist_dismissed_at?: string | null
+          content_type?: string | null
+          created_at?: string
+          display_name?: string | null
+          has_photo?: boolean
+          niches?: string[]
+          onboarding_completed_at?: string | null
+          platforms?: string[]
+          tour_completed_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       cosai_credit_ledger: {
         Row: {
           actor_id: string
@@ -498,6 +541,20 @@ export type Database = {
           p_user_id: string
         }
         Returns: Json
+      }
+      cosai_refund_spent_credits: {
+        Args: { p_event_key: string; p_reason: string; p_user_id: string }
+        Returns: boolean
+      }
+      cosai_spend_credits: {
+        Args: {
+          p_actor: string
+          p_amount: number
+          p_event_key: string
+          p_reason: string
+          p_user_id: string
+        }
+        Returns: boolean
       }
       join_waitlist: {
         Args: { _email: string; _source?: string }

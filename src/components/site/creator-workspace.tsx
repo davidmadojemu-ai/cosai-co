@@ -22,21 +22,25 @@ import {
 const selectClass = "h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 const panelClass = "min-w-0 rounded-2xl border border-hairline-strong bg-card p-5 sm:p-7";
 
-export function CreatorWorkspace() {
+export interface CreatorWorkspaceProps {
+  /** Starting Script Studio choices, such as the platform a creator said they post on. */
+  initialBrief?: Partial<ScriptGenerationInput>;
+}
+export function CreatorWorkspace({ initialBrief }: CreatorWorkspaceProps = {}) {
   const { isLoaded, user } = useAccountSession();
   if (!isLoaded || !user) return <PrivateEnvironmentGate environment="creator" />;
   if (!user.emailVerified) return <section className="container-page py-16"><h1 className="font-display text-3xl font-bold">Verify your email</h1><p className="mt-4 text-muted-foreground">Open the link in your COSAi email to verify your address, then sign in again to reach your private scripts.</p><div className="mt-6"><AccountControl /></div></section>;
-  return <SignedInWorkspace key={user.id} userId={`cloud:${user.id}`} firstName={user.displayName?.split(" ")[0] ?? null} />;
+  return <SignedInWorkspace key={user.id} userId={`cloud:${user.id}`} firstName={user.displayName?.split(" ")[0] ?? null} {...(initialBrief ? { initialBrief } : {})} />;
 }
 
-function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: string | null }) {
+function SignedInWorkspace({ userId, firstName, initialBrief }: { userId: string; firstName: string | null; initialBrief?: Partial<ScriptGenerationInput> }) {
   const queryClient = useQueryClient();
   const readSnapshot = useServerFn(getWorkspaceSnapshot);
   const generate = useServerFn(generateScript);
   const save = useServerFn(updateScript);
   const queryKey = ["creator-workspace", userId];
   const snapshot = useQuery({ queryKey, queryFn: () => readSnapshot(), retry: false, refetchOnWindowFocus: false });
-  const [brief, setBrief] = useState<ScriptGenerationInput>({ ...DEFAULT_SCRIPT_INPUT });
+  const [brief, setBrief] = useState<ScriptGenerationInput>({ ...DEFAULT_SCRIPT_INPUT, ...initialBrief });
   const [editor, setEditor] = useState<ScriptRecord | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [validation, setValidation] = useState<string | null>(null);

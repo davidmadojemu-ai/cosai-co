@@ -57,6 +57,20 @@
       "when": 1797977348858,
       "tag": "0007_billing_index_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797977804464,
+      "tag": "0008_credit_spend_for_voice",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797977920418,
+      "tag": "0009_creator_profiles_onboarding",
+      "breakpoints": true
     }
   ]
 }

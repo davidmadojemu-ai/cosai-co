@@ -1,5 +1,5 @@
 import { forwardRef, useState, type ComponentPropsWithoutRef, type FormEvent } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
@@ -7,8 +7,11 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { accountErrorMessage } from "@/lib/account-errors";
 import { deleteMyAccount } from "@/lib/workspace.functions";
+import { getCreatorProfile, updateCreatorProfile } from "@/lib/onboarding.functions";
 import type { AccountUser } from "@/lib/account-session";
 import { AccountControl } from "./account-control";
+import { CreatorAvatar } from "./creator-avatar";
+import { creatorProfileKey } from "./workspace-onboarding";
 import { ThemeControl } from "./theme-control";
 import { WorkspaceFrame, workspacePanel } from "./workspace-frame";
 
@@ -28,6 +31,11 @@ function SettingsContent({ user }: { user: AccountUser }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const remove = useServerFn(deleteMyAccount);
+  const readProfile = useServerFn(getCreatorProfile);
+  const saveProfile = useServerFn(updateCreatorProfile);
+  const profileKey = creatorProfileKey(user.id);
+  const profile = useQuery({ queryKey: profileKey, queryFn: () => readProfile(), retry: false, staleTime: 60_000 });
+  const keepProfile = (changes: { displayName?: string; hasPhoto?: boolean }) => saveProfile({ data: changes }).then((result) => queryClient.setQueryData(profileKey, result)).catch(() => undefined);
   const [name, setName] = useState(user.displayName ?? "");
   const [email, setEmail] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -40,6 +48,7 @@ function SettingsContent({ user }: { user: AccountUser }) {
     if (busy) return;
     setBusy("name");
     const { error } = await supabase.auth.updateUser({ data: { full_name: name.trim() } });
+    if (!error && name.trim()) await keepProfile({ displayName: name.trim() });
     setResult({ area: "name", notice: error ? null : "Your name was saved.", problem: error ? accountErrorMessage(error) : null });
     setBusy(null);
   };
@@ -79,6 +88,7 @@ function SettingsContent({ user }: { user: AccountUser }) {
   return <>
     <section aria-labelledby="profile-title" className={workspacePanel}>
       <h2 id="profile-title" className="font-display text-lg font-bold">Profile</h2>
+      {profile.data ? <CreatorAvatar className="mt-4 items-start" size="md" accountId={user.id} name={name || user.email} hasPhoto={profile.data.profile.hasPhoto} onPhotoSaved={() => void keepProfile({ hasPhoto: true })} disabled={busy !== null} /> : null}
       <form onSubmit={saveName} className="mt-4 flex flex-col gap-4">
         <label htmlFor="settings-name" className="block text-sm font-medium">Name<Input id="settings-name" className="mt-2" maxLength={80} autoComplete="name" value={name} disabled={busy !== null} onChange={(event) => setName(event.target.value)} /></label>
         {outcome("name")}
@@ -93,6 +103,11 @@ function SettingsContent({ user }: { user: AccountUser }) {
         {outcome("email")}
         <Button type="submit" variant="outline" className="w-full sm:w-fit" disabled={busy !== null}>{busy === "email" ? "Requesting…" : "Change email"}</Button>
       </form>
+    </section>
+    <section aria-labelledby="setup-settings-title" className={workspacePanel}>
+      <h2 id="setup-settings-title" className="font-display text-lg font-bold">Creator setup</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{profile.data?.profile.niches.length ? `Topics: ${profile.data.profile.niches.join(", ")}.` : "No topics chosen yet."} Change what you create, your topics and where you post.</p>
+      <Button asChild variant="outline" className="mt-4"><Link to="/workspace/welcome">Redo setup</Link></Button>
     </section>
     <section aria-labelledby="appearance-title" className={workspacePanel}>
       <h2 id="appearance-title" className="font-display text-lg font-bold">Appearance</h2>

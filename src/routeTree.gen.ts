@@ -29,6 +29,8 @@ import { Route as WorkspaceAnalyticsRouteImport } from './routes/workspace.analy
 import { Route as WorkspaceBillingRouteImport } from './routes/workspace.billing'
 import { Route as WorkspaceSettingsRouteImport } from './routes/workspace.settings'
 import { Route as WorkspaceSupportRouteImport } from './routes/workspace.support'
+import { Route as WorkspaceVoiceRouteImport } from './routes/workspace.voice'
+import { Route as WorkspaceWelcomeRouteImport } from './routes/workspace.welcome'
 import { Route as AccountSignInSplatRouteImport } from './routes/account.sign-in.$'
 import { Route as AccountSignUpSplatRouteImport } from './routes/account.sign-up.$'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -133,6 +135,16 @@ const WorkspaceSupportRoute = WorkspaceSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => WorkspaceRoute,
 } as any)
+const WorkspaceVoiceRoute = WorkspaceVoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceWelcomeRoute = WorkspaceWelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
 const AccountSignInSplatRoute = AccountSignInSplatRouteImport.update({
   id: '/account/sign-in/$',
   path: '/account/sign-in/$',
@@ -170,6 +182,8 @@ export interface FileRoutesByFullPath {
   '/workspace/billing': typeof WorkspaceBillingRoute
   '/workspace/settings': typeof WorkspaceSettingsRoute
   '/workspace/support': typeof WorkspaceSupportRoute
+  '/workspace/voice': typeof WorkspaceVoiceRoute
+  '/workspace/welcome': typeof WorkspaceWelcomeRoute
   '/workspace/': typeof WorkspaceIndexRoute
   '/account/sign-in/$': typeof AccountSignInSplatRoute
   '/account/sign-up/$': typeof AccountSignUpSplatRoute
@@ -194,6 +208,8 @@ export interface FileRoutesByTo {
   '/workspace/billing': typeof WorkspaceBillingRoute
   '/workspace/settings': typeof WorkspaceSettingsRoute
   '/workspace/support': typeof WorkspaceSupportRoute
+  '/workspace/voice': typeof WorkspaceVoiceRoute
+  '/workspace/welcome': typeof WorkspaceWelcomeRoute
   '/workspace': typeof WorkspaceIndexRoute
   '/account/sign-in/$': typeof AccountSignInSplatRoute
   '/account/sign-up/$': typeof AccountSignUpSplatRoute
@@ -220,6 +236,8 @@ export interface FileRoutesById {
   '/workspace/billing': typeof WorkspaceBillingRoute
   '/workspace/settings': typeof WorkspaceSettingsRoute
   '/workspace/support': typeof WorkspaceSupportRoute
+  '/workspace/voice': typeof WorkspaceVoiceRoute
+  '/workspace/welcome': typeof WorkspaceWelcomeRoute
   '/workspace/': typeof WorkspaceIndexRoute
   '/account/sign-in/$': typeof AccountSignInSplatRoute
   '/account/sign-up/$': typeof AccountSignUpSplatRoute
@@ -247,6 +265,8 @@ export interface FileRouteTypes {
     | '/workspace/billing'
     | '/workspace/settings'
     | '/workspace/support'
+    | '/workspace/voice'
+    | '/workspace/welcome'
     | '/workspace/'
     | '/account/sign-in/$'
     | '/account/sign-up/$'
@@ -271,6 +291,8 @@ export interface FileRouteTypes {
     | '/workspace/billing'
     | '/workspace/settings'
     | '/workspace/support'
+    | '/workspace/voice'
+    | '/workspace/welcome'
     | '/workspace'
     | '/account/sign-in/$'
     | '/account/sign-up/$'
@@ -296,6 +318,8 @@ export interface FileRouteTypes {
     | '/workspace/billing'
     | '/workspace/settings'
     | '/workspace/support'
+    | '/workspace/voice'
+    | '/workspace/welcome'
     | '/workspace/'
     | '/account/sign-in/$'
     | '/account/sign-up/$'
@@ -465,6 +489,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceSupportRouteImport
       parentRoute: typeof WorkspaceRoute
     }
+    '/workspace/voice': {
+      id: '/workspace/voice'
+      path: '/voice'
+      fullPath: '/workspace/voice'
+      preLoaderRoute: typeof WorkspaceVoiceRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/workspace/welcome': {
+      id: '/workspace/welcome'
+      path: '/welcome'
+      fullPath: '/workspace/welcome'
+      preLoaderRoute: typeof WorkspaceWelcomeRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
     '/account/sign-in/$': {
       id: '/account/sign-in/$'
       path: '/account/sign-in/$'
@@ -494,6 +532,8 @@ interface WorkspaceRouteChildren {
   WorkspaceBillingRoute: typeof WorkspaceBillingRoute
   WorkspaceSettingsRoute: typeof WorkspaceSettingsRoute
   WorkspaceSupportRoute: typeof WorkspaceSupportRoute
+  WorkspaceVoiceRoute: typeof WorkspaceVoiceRoute
+  WorkspaceWelcomeRoute: typeof WorkspaceWelcomeRoute
   WorkspaceIndexRoute: typeof WorkspaceIndexRoute
 }
 
@@ -502,6 +542,8 @@ const WorkspaceRouteChildren: WorkspaceRouteChildren = {
   WorkspaceBillingRoute: WorkspaceBillingRoute,
   WorkspaceSettingsRoute: WorkspaceSettingsRoute,
   WorkspaceSupportRoute: WorkspaceSupportRoute,
+  WorkspaceVoiceRoute: WorkspaceVoiceRoute,
+  WorkspaceWelcomeRoute: WorkspaceWelcomeRoute,
   WorkspaceIndexRoute: WorkspaceIndexRoute,
 }
 

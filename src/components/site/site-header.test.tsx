@@ -14,7 +14,7 @@ beforeEach(() => { state.pathname = "/workspace"; state.user = { emailVerified: 
 afterEach(cleanup);
 
 describe("Workspace-only global navigation", () => {
-  it.each(["/", "/sign-in", "/sign-up", "/features", "/pricing", "/about", "/contact", "/admin", "/workspace-other"])("does not show the global header on %s", (pathname) => {
+  it.each(["/", "/sign-in", "/sign-up", "/features", "/pricing", "/about", "/contact", "/admin", "/workspace-other", "/workspace/welcome"])("does not show the global header on %s", (pathname) => {
     state.pathname = pathname;
     render(<SiteHeader />);
     expect(screen.queryByRole("banner")).not.toBeInTheDocument();

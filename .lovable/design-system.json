@@ -762,6 +762,78 @@
         "Do not add password fields; accounts sign in with an email link, Google or Apple.",
         "Do not delete an account without the typed confirmation."
       ]
+    },
+    {
+      "name": "WorkspaceVoice",
+      "file": "src/components/site/workspace-voice",
+      "import_path": "",
+      "is_default": false,
+      "usage": "The signed-in Voice page: turns pasted script text into a spoken voiceover to play and download. Each voiceover uses 1 credit, returned if it fails.",
+      "examples": [
+        {
+          "label": "Voice page",
+          "code": "<WorkspaceVoice />"
+        }
+      ],
+      "antipatterns": [
+        "Do not generate without taking the credit on the server first.",
+        "Do not add a timeout that abandons a running generation; it still bills.",
+        "Do not invent names or descriptions for the voices."
+      ]
+    },
+    {
+      "name": "CreatorAvatar",
+      "file": "src/components/site/creator-avatar",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Shows the signed-in creator's private profile photo with an upload button, or their initial until a photo exists.",
+      "examples": [
+        {
+          "label": "Onboarding",
+          "code": "<CreatorAvatar accountId={user.id} name={name} hasPhoto={hasPhoto} onPhotoSaved={() => setHasPhoto(true)} />"
+        },
+        {
+          "label": "Compact",
+          "code": "<CreatorAvatar size=\"md\" accountId={user.id} name={name} hasPhoto />"
+        }
+      ],
+      "antipatterns": [
+        "Do not pass another account's id; a creator can only reach their own photo.",
+        "Do not accept files other than PNG, JPEG or WebP under 2 MB."
+      ]
+    },
+    {
+      "name": "WorkspaceOnboarding",
+      "file": "src/components/site/workspace-onboarding",
+      "import_path": "",
+      "is_default": false,
+      "usage": "The four-step setup shown to new creators before the workspace: profile, what they create, up to three topics and where they post.",
+      "examples": [
+        {
+          "label": "Welcome page",
+          "code": "<WorkspaceOnboarding />"
+        }
+      ],
+      "antipatterns": [
+        "Do not label platform choices as connecting accounts; COSAi does not post to social accounts.",
+        "Do not let the browser decide whether setup is complete; it is saved on the server."
+      ]
+    },
+    {
+      "name": "WorkspaceGettingStarted",
+      "file": "src/components/site/workspace-getting-started",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Place above the workspace home. After setup it shows a short tour, then a \"finish setting up\" list with a progress ring built from real saved progress.",
+      "examples": [
+        {
+          "label": "Workspace home",
+          "code": "<><WorkspaceGettingStarted /><CreatorWorkspace /></>"
+        }
+      ],
+      "antipatterns": [
+        "Do not mark a step done unless its saved state says so."
+      ]
     }
   ],
   "assets": [
