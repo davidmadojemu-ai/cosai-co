@@ -1,6 +1,6 @@
 # Build from the uploaded brief — December 22
 
-Owner chose to build the parts of the brief COSAi lacks, in stages. Waiting on two owner answers before starting: which sign-in stays (Lovable Cloud or Firebase) and which stage comes first.
+Owner chose to build the parts of the brief COSAi lacks, in stages. Owner confirmed Lovable Cloud stays for sign-in; the brief's Firebase and Firestore parts are not built. Waiting on one owner answer before starting: which stage comes first.
 
 - [ ] Credit packs and checkout with verified payments and credit delivery (monthly/annual plans in the brief are not yet owner-approved here)
 - [ ] Workspace account settings (profile, picture, notifications, account controls)
