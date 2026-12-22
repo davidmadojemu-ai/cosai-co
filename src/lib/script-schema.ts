@@ -96,6 +96,8 @@ export type UsageSummary = {
   used: number;
   limit: 2;
   remaining: number;
+  /** Paid credits available once the free monthly scripts are used. */
+  credits: number;
   month: string;
   resetDate: string;
 };

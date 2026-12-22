@@ -24,3 +24,16 @@ export const SOCIAL_LINKS: {
   { label: "X", icon: "x", href: "https://x.com/creatoros_ai" },
   { label: "Email", icon: "email", href: "mailto:creatorosaisupport@gmail.com" },
 ];
+
+/** Sections of the signed-in Creator Workspace, shown in its top navigation. */
+export const WORKSPACE_LINKS = [
+  { to: "/workspace", label: "Scripts" },
+  { to: "/workspace/billing", label: "Billing" },
+  { to: "/workspace/analytics", label: "Analytics" },
+  { to: "/workspace/support", label: "Support" },
+  { to: "/workspace/settings", label: "Settings" },
+] as const;
+
+/** Legal seller name confirmed by the owner for the Terms, Privacy and Refund pages. */
+export const LEGAL_NAME = "COSAi";
+export const SUPPORT_EMAIL = "creatorosaisupport@gmail.com";

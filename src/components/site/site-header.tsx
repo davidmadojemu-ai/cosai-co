@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { CosaiLogo } from "@/components/brand/logo";
 import { ThemeControl } from "./theme-control";
 import { Button } from "@/components/ui/button";
-import { NAV_LINKS } from "@/lib/site";
+import { WORKSPACE_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { EASE } from "./reveal";
 
@@ -82,15 +82,15 @@ export function SiteHeader() {
       >
         <div className="container-page grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
           <Link
-            to="/"
+            to="/workspace"
             className="flex min-w-0 items-center text-foreground"
-            aria-label="CreatorOS AI home"
+            aria-label="COSAi workspace home"
           >
             <CosaiLogo className="h-6 md:h-7" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-            {NAV_LINKS.map((l) => (
+            {WORKSPACE_LINKS.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
@@ -142,7 +142,7 @@ export function SiteHeader() {
           >
             <div className="container-page flex h-full flex-col pb-10">
               <nav className="flex flex-col" aria-label="Mobile">
-                {NAV_LINKS.map((l, i) => (
+                {WORKSPACE_LINKS.map((l, i) => (
                   <motion.div
                     key={l.to}
                     initial={{ opacity: 0, y: 24 }}

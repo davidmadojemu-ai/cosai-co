@@ -28,6 +28,7 @@ const usageSchema = z.object({
   used: z.number().int().min(0),
   limit: z.literal(2),
   remaining: z.number().int().min(0),
+  credits: z.number().int().min(0).default(0),
   month: z.string(),
   resetDate: z.string(),
 });

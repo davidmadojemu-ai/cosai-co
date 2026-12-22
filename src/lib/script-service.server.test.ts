@@ -8,7 +8,7 @@ const content: ScriptContent = {
   hooks: ["Start here", "Make a plan", "Try this"],
   introduction: "Choose a topic.", script: "Write a clear outline.", conclusion: "Keep it simple.", callToAction: "Try your outline today.",
 };
-const usage: UsageSummary = { used: 1, limit: 2, remaining: 1, month: "2026-12-01", resetDate: "2027-01-01" };
+const usage: UsageSummary = { used: 1, limit: 2, remaining: 1, credits: 0, month: "2026-12-01", resetDate: "2027-01-01" };
 const reservationId = "3f0f5f0e-6a53-4c8c-9d0f-0d5b6f0d7a11";
 const record: ScriptRecord = { ...input, ...content, id: "770cb9e8-90b0-4b6d-8d97-2e718265926a", userId: "existing-user", title: "Plan your video", humanizedScript: null, translations: {}, createdAt: "2026-12-10T00:00:00Z", updatedAt: "2026-12-10T00:00:00Z" };
 function dependencies(): GenerationDependencies {

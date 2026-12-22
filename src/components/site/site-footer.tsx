@@ -14,6 +14,7 @@ const FOOTER_LINKS = [
   { to: "/contact", label: "Contact" },
   { to: "/privacy", label: "Privacy Policy" },
   { to: "/terms", label: "Terms of Service" },
+  { to: "/refund-policy", label: "Refund Policy" },
 ] as const;
 
 export function SiteFooter() {

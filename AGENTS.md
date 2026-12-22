@@ -51,3 +51,6 @@ use the editor.
 
 - Declare brand font faces in the shared theme using reachable font URLs; why: attached consumers do not inherit the preview document head.
 - Workspace accounts sign in through Lovable Cloud behind `account-session.tsx` (browser) and `account-identity.server.ts` (server); components never call the provider directly except the account page and sign-out control. Why: the provider can be swapped again without touching the workspace or script storage.
+- Only the signature-verified route `/api/public/payments/webhook` credits accounts, once per payment; test-mode purchases use a non-spendable `test:` owner key. Why: payments are verified before delivery and preview shares the live database.
+- Offers live in `billing-catalog.ts`, the database package list and the provider's prices; change all three together. Why: checkout charges the provider's price.
+- Workspace sections are `/workspace` child routes in `WorkspaceFrame`; their server functions call `requireAccountUserId`. Why: private access is verified on the server.

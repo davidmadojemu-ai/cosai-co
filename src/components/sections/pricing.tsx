@@ -1,24 +1,18 @@
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, Coins } from "lucide-react";
+import { Coins } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { BillingOffers } from "@/components/site/billing-offers";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
-
-const CREDIT_PACKS = [
-  { name: "Starter", price: "$4.99", credits: 20 },
-  { name: "Creator", price: "$9.99", credits: 50 },
-  { name: "Pro", price: "$19.99", credits: 120 },
-  { name: "Studio", price: "$39.99", credits: 280 },
-] as const;
 
 export interface PricingProps extends ComponentPropsWithoutRef<"section"> {
   /** Show the section heading; omit it when the page already has a title. */
   headline?: boolean;
 }
 
-/** Approved USD credit packs. Displays prices without claiming checkout is available. */
+/** Approved USD credit packs and plans. Buying happens on the signed-in Billing page. */
 export const Pricing = forwardRef<HTMLElement, PricingProps>(function Pricing(
   { headline = true, className, children, ...props },
   ref,
@@ -40,38 +34,19 @@ export const Pricing = forwardRef<HTMLElement, PricingProps>(function Pricing(
           </Reveal>
         )}
 
-        <p
-          role="note"
-          className="mx-auto mb-10 max-w-xl rounded-2xl border border-signal bg-signal/30 px-5 py-3 text-center text-sm text-foreground"
-        >
-          All prices are in USD. Credit-pack purchases are not available yet.
+        <p className="mx-auto mb-8 max-w-xl text-center text-sm text-muted-foreground">
+          All prices are in USD. After your two free scripts each month, a script uses 1 credit.
         </p>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {CREDIT_PACKS.map((pack, i) => (
-            <Reveal key={pack.name} delay={i * 0.08}>
-              <article className="relative flex h-full min-w-0 flex-col rounded-3xl border border-hairline-strong bg-surface p-7 md:p-8">
-                <h3 className="font-display text-2xl font-bold">{pack.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">Credit pack</p>
-                <div className="my-8">
-                  <span className="block font-display text-4xl font-extrabold tracking-tight">
-                    {pack.price}
-                  </span>
-                  <p className="mt-1 text-xs text-muted-foreground">USD per pack</p>
-                </div>
-                <ul className="flex flex-col gap-3 text-sm">
-                  <li className="flex gap-3">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden="true" />
-                    {pack.credits} credits
-                  </li>
-                </ul>
-                <Button variant="outline-pill" size="pill" className="mt-8 w-full" disabled>
-                  Checkout coming soon
-                </Button>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <BillingOffers
+          renderAction={(offer) => (
+            <Button asChild variant="outline-pill" size="pill" className="w-full">
+              <Link to="/workspace/billing" aria-label={`${offer.kind === "pack" ? "Buy" : "Start"} ${offer.tier} ${offer.kind === "pack" ? "pack" : `${offer.kind} plan`}`}>
+                {offer.kind === "pack" ? "Buy pack" : "Start plan"}
+              </Link>
+            </Button>
+          )}
+        />
 
         <Reveal className="mt-10 flex flex-col gap-4 rounded-3xl border border-hairline-strong bg-surface p-7 md:flex-row md:items-center md:p-10">
           <Coins className="h-7 w-7 shrink-0 text-orange" aria-hidden="true" />

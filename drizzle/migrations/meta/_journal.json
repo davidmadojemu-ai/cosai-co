@@ -50,6 +50,13 @@
       "when": 1797976364780,
       "tag": "0006_credits_checkout_plans_and_support",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797977348858,
+      "tag": "0007_billing_index_cleanup",
+      "breakpoints": true
     }
   ]
 }

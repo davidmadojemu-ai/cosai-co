@@ -19,12 +19,19 @@ import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
+import { Route as WorkspaceIndexRouteImport } from './routes/workspace.index'
+import { Route as WorkspaceAnalyticsRouteImport } from './routes/workspace.analytics'
+import { Route as WorkspaceBillingRouteImport } from './routes/workspace.billing'
+import { Route as WorkspaceSettingsRouteImport } from './routes/workspace.settings'
+import { Route as WorkspaceSupportRouteImport } from './routes/workspace.support'
 import { Route as AccountSignInSplatRouteImport } from './routes/account.sign-in.$'
 import { Route as AccountSignUpSplatRouteImport } from './routes/account.sign-up.$'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +83,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -96,6 +108,31 @@ const WorkspaceRoute = WorkspaceRouteImport.update({
   path: '/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkspaceIndexRoute = WorkspaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceAnalyticsRoute = WorkspaceAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceBillingRoute = WorkspaceBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceSettingsRoute = WorkspaceSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceSupportRoute = WorkspaceSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
 const AccountSignInSplatRoute = AccountSignInSplatRouteImport.update({
   id: '/account/sign-in/$',
   path: '/account/sign-in/$',
@@ -106,6 +143,12 @@ const AccountSignUpSplatRoute = AccountSignUpSplatRouteImport.update({
   path: '/account/sign-up/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -118,12 +161,19 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/terms': typeof TermsRoute
-  '/workspace': typeof WorkspaceRoute
+  '/workspace': typeof WorkspaceRouteWithChildren
+  '/workspace/analytics': typeof WorkspaceAnalyticsRoute
+  '/workspace/billing': typeof WorkspaceBillingRoute
+  '/workspace/settings': typeof WorkspaceSettingsRoute
+  '/workspace/support': typeof WorkspaceSupportRoute
+  '/workspace/': typeof WorkspaceIndexRoute
   '/account/sign-in/$': typeof AccountSignInSplatRoute
   '/account/sign-up/$': typeof AccountSignUpSplatRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -136,12 +186,18 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/terms': typeof TermsRoute
-  '/workspace': typeof WorkspaceRoute
+  '/workspace/analytics': typeof WorkspaceAnalyticsRoute
+  '/workspace/billing': typeof WorkspaceBillingRoute
+  '/workspace/settings': typeof WorkspaceSettingsRoute
+  '/workspace/support': typeof WorkspaceSupportRoute
+  '/workspace': typeof WorkspaceIndexRoute
   '/account/sign-in/$': typeof AccountSignInSplatRoute
   '/account/sign-up/$': typeof AccountSignUpSplatRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -155,12 +211,19 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/terms': typeof TermsRoute
-  '/workspace': typeof WorkspaceRoute
+  '/workspace': typeof WorkspaceRouteWithChildren
+  '/workspace/analytics': typeof WorkspaceAnalyticsRoute
+  '/workspace/billing': typeof WorkspaceBillingRoute
+  '/workspace/settings': typeof WorkspaceSettingsRoute
+  '/workspace/support': typeof WorkspaceSupportRoute
+  '/workspace/': typeof WorkspaceIndexRoute
   '/account/sign-in/$': typeof AccountSignInSplatRoute
   '/account/sign-up/$': typeof AccountSignUpSplatRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -175,12 +238,19 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
+    | '/refund-policy'
     | '/sign-in'
     | '/sign-up'
     | '/terms'
     | '/workspace'
+    | '/workspace/analytics'
+    | '/workspace/billing'
+    | '/workspace/settings'
+    | '/workspace/support'
+    | '/workspace/'
     | '/account/sign-in/$'
     | '/account/sign-up/$'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -193,12 +263,18 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
+    | '/refund-policy'
     | '/sign-in'
     | '/sign-up'
     | '/terms'
+    | '/workspace/analytics'
+    | '/workspace/billing'
+    | '/workspace/settings'
+    | '/workspace/support'
     | '/workspace'
     | '/account/sign-in/$'
     | '/account/sign-up/$'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -211,12 +287,19 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
+    | '/refund-policy'
     | '/sign-in'
     | '/sign-up'
     | '/terms'
     | '/workspace'
+    | '/workspace/analytics'
+    | '/workspace/billing'
+    | '/workspace/settings'
+    | '/workspace/support'
+    | '/workspace/'
     | '/account/sign-in/$'
     | '/account/sign-up/$'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -230,12 +313,14 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
   TermsRoute: typeof TermsRoute
-  WorkspaceRoute: typeof WorkspaceRoute
+  WorkspaceRoute: typeof WorkspaceRouteWithChildren
   AccountSignInSplatRoute: typeof AccountSignInSplatRoute
   AccountSignUpSplatRoute: typeof AccountSignUpSplatRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -310,6 +395,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-in': {
       id: '/sign-in'
       path: '/sign-in'
@@ -338,6 +430,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workspace/': {
+      id: '/workspace/'
+      path: '/'
+      fullPath: '/workspace/'
+      preLoaderRoute: typeof WorkspaceIndexRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/workspace/analytics': {
+      id: '/workspace/analytics'
+      path: '/analytics'
+      fullPath: '/workspace/analytics'
+      preLoaderRoute: typeof WorkspaceAnalyticsRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/workspace/billing': {
+      id: '/workspace/billing'
+      path: '/billing'
+      fullPath: '/workspace/billing'
+      preLoaderRoute: typeof WorkspaceBillingRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/workspace/settings': {
+      id: '/workspace/settings'
+      path: '/settings'
+      fullPath: '/workspace/settings'
+      preLoaderRoute: typeof WorkspaceSettingsRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/workspace/support': {
+      id: '/workspace/support'
+      path: '/support'
+      fullPath: '/workspace/support'
+      preLoaderRoute: typeof WorkspaceSupportRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
     '/account/sign-in/$': {
       id: '/account/sign-in/$'
       path: '/account/sign-in/$'
@@ -352,8 +479,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountSignUpSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface WorkspaceRouteChildren {
+  WorkspaceAnalyticsRoute: typeof WorkspaceAnalyticsRoute
+  WorkspaceBillingRoute: typeof WorkspaceBillingRoute
+  WorkspaceSettingsRoute: typeof WorkspaceSettingsRoute
+  WorkspaceSupportRoute: typeof WorkspaceSupportRoute
+  WorkspaceIndexRoute: typeof WorkspaceIndexRoute
+}
+
+const WorkspaceRouteChildren: WorkspaceRouteChildren = {
+  WorkspaceAnalyticsRoute: WorkspaceAnalyticsRoute,
+  WorkspaceBillingRoute: WorkspaceBillingRoute,
+  WorkspaceSettingsRoute: WorkspaceSettingsRoute,
+  WorkspaceSupportRoute: WorkspaceSupportRoute,
+  WorkspaceIndexRoute: WorkspaceIndexRoute,
+}
+
+const WorkspaceRouteWithChildren = WorkspaceRoute._addFileChildren(
+  WorkspaceRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -366,12 +520,14 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
   TermsRoute: TermsRoute,
-  WorkspaceRoute: WorkspaceRoute,
+  WorkspaceRoute: WorkspaceRouteWithChildren,
   AccountSignInSplatRoute: AccountSignInSplatRoute,
   AccountSignUpSplatRoute: AccountSignUpSplatRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

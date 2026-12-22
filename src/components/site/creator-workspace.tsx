@@ -52,7 +52,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
         setMessage("Your script was generated and saved. You can edit it below.");
         void refresh();
       } else if (result.status === "limit") {
-        setMessage(`You have used both free scripts this month. Your allowance resets on ${result.usage.resetDate}.`);
+        setMessage(`You have used both free scripts this month and have no credits. Buy credits on the Billing page, or wait until ${result.usage.resetDate}.`);
         void refresh();
       } else {
         setMessage("Script generation is unavailable right now. Nothing was generated or saved.");
@@ -75,7 +75,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
 
   const submitBrief = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (busy || !storageReady || !usage || usage.remaining < 1) return;
+    if (busy || !storageReady || !usage || (usage.remaining < 1 && usage.credits < 1)) return;
     if (dirty && !window.confirm("Discard unsaved edits and generate a new script?")) return;
     const parsed = scriptGenerationInput.safeParse(brief);
     setMessage(null);
@@ -128,7 +128,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
           {snapshot.isPending ? <p role="status" className="mt-3 text-sm text-muted-foreground">Loading your scripts and allowance…</p> : null}
           {snapshot.isError ? <div role="alert" className="mt-3"><p>Your scripts and allowance could not be loaded. Check your account and workspace configuration. No generation was started.</p><Button variant="outline" className="mt-3" onClick={() => void snapshot.refetch()}>Retry workspace</Button></div> : null}
           {snapshot.data && !storageReady ? <p role="alert" className="mt-3 text-sm text-muted-foreground">Script storage is not available right now. Generation, saving and history are paused.</p> : null}
-          {usage ? <div className="mt-3 grid gap-2 sm:grid-cols-2"><p className="text-2xl font-semibold">{usage.remaining} of {usage.limit} free scripts remaining</p><p className="text-sm text-muted-foreground sm:text-right">Resets {usage.resetDate}<br />Failed generations do not use your allowance.</p></div> : null}
+          {usage ? <div className="mt-3 grid gap-2 sm:grid-cols-2"><p className="text-2xl font-semibold">{usage.remaining} of {usage.limit} free scripts remaining</p><p className="text-sm text-muted-foreground sm:text-right">Resets {usage.resetDate}<br />Failed generations do not use your allowance.</p><p className="text-sm text-muted-foreground sm:col-span-2">{usage.credits} {usage.credits === 1 ? "credit" : "credits"} available. After your free scripts, each script uses 1 credit, returned automatically if it fails. <Link to="/workspace/billing" className="font-medium text-foreground underline underline-offset-4">Buy credits</Link></p></div> : null}
         </section>
         {message ? <p role="status" className="mb-5 rounded-xl border border-hairline bg-surface p-4 text-sm">{message}</p> : null}
         {validation || error ? <p role="alert" className="mb-5 rounded-xl border border-orange p-4 text-sm">{validation ?? (error instanceof Error ? error.message : "This request could not complete. Your edits are still here.")}</p> : null}
@@ -149,7 +149,7 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
                 <label htmlFor="script-tone" className="block text-sm font-medium">Tone<Input id="script-tone" className="mt-2" required minLength={2} maxLength={80} value={brief.tone} onChange={(e) => setBrief({ ...brief, tone: e.target.value })} /></label>
                 <label htmlFor="script-instructions" className="block text-sm font-medium">Additional instructions (optional)<Textarea id="script-instructions" className="mt-2" maxLength={2000} value={brief.additionalInstructions} onChange={(e) => setBrief({ ...brief, additionalInstructions: e.target.value })} /></label>
               </fieldset>
-              <Button type="submit" variant="hero" className="w-full" disabled={busy || !storageReady || !usage || usage.remaining < 1}>{generation.isPending ? <><LoaderCircle className="animate-spin" aria-hidden="true" />Generating script…</> : "Generate script"}</Button>
+              <Button type="submit" variant="hero" className="w-full" disabled={busy || !storageReady || !usage || (usage.remaining < 1 && usage.credits < 1)}>{generation.isPending ? <><LoaderCircle className="animate-spin" aria-hidden="true" />Generating script…</> : "Generate script"}</Button>
               {generation.isPending ? <p role="status" className="text-sm text-muted-foreground">Gemini is writing your script. Keep this page open; it may take a little while.</p> : null}
             </form>
           </section>
@@ -184,12 +184,13 @@ function SignedInWorkspace({ userId, firstName }: { userId: string; firstName: s
           <h2 id="support-title" className="font-display text-xl font-bold">Support & personal data</h2>
           <p className="mt-2 text-sm text-muted-foreground">Contact COSAi about your account, a payment, or a request to access or delete your personal data. Never send passwords, card details or verification codes.</p>
           <div className="mt-4 flex flex-wrap gap-3">
+            <Button asChild variant="outline"><Link to="/workspace/support">Open Support</Link></Button>
             <Button asChild variant="outline"><a href="mailto:creatorosaisupport@gmail.com?subject=COSAi%20support%20enquiry">Email support</a></Button>
             <Button asChild variant="outline"><a href="mailto:creatorosaisupport@gmail.com?subject=COSAi%20personal%20data%20request">Request personal data</a></Button>
           </div>
           <p className="mt-3 break-all text-sm text-muted-foreground">creatorosaisupport@gmail.com</p>
         </section>
-        <footer className="mt-8 flex flex-wrap gap-5 border-t border-hairline py-5 text-sm"><Link to="/" className="underline-offset-4 hover:underline">Back to COSAi</Link><Link to="/privacy" className="underline-offset-4 hover:underline">Privacy Policy</Link><Link to="/terms" className="underline-offset-4 hover:underline">Terms of Service</Link></footer>
+        <footer className="mt-8 flex flex-wrap gap-5 border-t border-hairline py-5 text-sm"><Link to="/" className="underline-offset-4 hover:underline">Back to COSAi</Link><Link to="/privacy" className="underline-offset-4 hover:underline">Privacy Policy</Link><Link to="/terms" className="underline-offset-4 hover:underline">Terms of Service</Link><Link to="/refund-policy" className="underline-offset-4 hover:underline">Refund Policy</Link></footer>
       </div>
     </div>
   );

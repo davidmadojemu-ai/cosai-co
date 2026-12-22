@@ -1,14 +1,19 @@
 # Build from the uploaded brief — December 22
 
-Owner chose to build the parts of the brief COSAi lacks, in stages. Owner confirmed Lovable Cloud stays for sign-in; the brief's Firebase and Firestore parts are not built. Waiting on one owner answer before starting: which stage comes first.
+Owner chose to build every part of the brief COSAi lacks. Lovable Cloud stays for sign-in (no Firebase/Firestore); legal name is "COSAi"; packs plus monthly and annual plans are approved.
 
-- [ ] Credit packs plus monthly and annual plans (owner approved both) with verified payments, credit delivery and 1-credit scripts after the free allowance
-- [ ] Workspace account settings (profile, picture, notifications, account controls)
-- [ ] Workspace support page with tickets and confirmations
-- [ ] Voice studio (text to speech, transcription)
-- [ ] Projects, analytics and billing pages in the workspace
-- [ ] Refund policy page and payment terms using the legal name "COSAi"
-- [ ] Owner email announcements panel
+- [x] Credit packs plus monthly and annual plans on Lovable Payments: checkout, verified payment notices, once-only credit delivery, plan status and cancellation. Test-mode pack and plan purchases verified end to end with a temporary test user (rows removed)
+- [x] After the two free scripts, a script uses 1 credit, returned automatically on failure (database rules verified with a self-cleaning check)
+- [x] Workspace sections: Billing, Analytics (real figures only), Support requests, Settings (name, email change, sign out everywhere, delete account); top navigation now links them
+- [x] Refund Policy page; Terms and Privacy rewritten for payments with the legal name "COSAi"
+- [ ] Publish, then confirm the payment notices reach the published site (the test-mode notice could not reach the unpublished handler, so it was replayed locally with its real signature)
+- [ ] Real (live) payments: need the owner to complete payment-provider verification; not tested with real money
+- [ ] Refunds: automatic credit removal on provider refunds is not built (the provider does not send refund notices to the app yet); handle by support for now
+- [ ] Support and receipt emails: need a verified sender domain; none is set up
+- [ ] Voice studio (text to speech, transcription): waits on the owner enabling the speech provider
+- [ ] Projects with smart search: waits on the owner saying what a project should contain
+- [ ] Owner email announcements panel: marketing email needs a dedicated service the owner connects (Brevo connection was declined earlier)
+- [ ] Profile picture upload and notification switches in Settings (no app emails exist yet to switch)
 
 # Lovable Cloud sign-in — December 22
 

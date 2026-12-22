@@ -22,7 +22,7 @@ const saved: ScriptRecord = {
   introduction: "Choose a topic.", script: "Write your outline.", conclusion: "Finish your plan.", callToAction: "Try it today.",
   humanizedScript: null, translations: {}, createdAt: "2026-12-10T00:00:00Z", updatedAt: "2026-12-10T00:00:00Z",
 };
-const snapshot: WorkspaceSnapshot = { databaseConfigured: true, scripts: [saved], usage: { used: 1, limit: 2, remaining: 1, month: "2026-12-01", resetDate: "2027-01-01" } };
+const snapshot: WorkspaceSnapshot = { databaseConfigured: true, scripts: [saved], usage: { used: 1, limit: 2, remaining: 1, credits: 0, month: "2026-12-01", resetDate: "2027-01-01" } };
 function mount() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   render(<QueryClientProvider client={client}><CreatorWorkspace /></QueryClientProvider>);
@@ -44,7 +44,13 @@ describe("workspace launch controls with isolated services", () => {
     await waitFor(() => expect(services.generate).toHaveBeenCalledWith({ data: expect.objectContaining({ topic: "Plan an educational video", duration: "1 minute", language: "Yoruba" }) }));
     await waitFor(() => expect(screen.getByLabelText("Script text")).toHaveValue(saved.script));
   });
-  it("does not allow generation when the two free scripts have been used", async () => {
+  it("allows a paid script when the free scripts are used and credits remain", async () => {
+    services.read.mockResolvedValue({ ...snapshot, usage: { ...snapshot.usage, used: 2, remaining: 0, credits: 3 } });
+    mount();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Generate script" })).toBeEnabled());
+    expect(screen.getByText(/3 credits available/)).toBeVisible();
+  });
+  it("does not allow generation when the two free scripts are used and no credits remain", async () => {
     services.read.mockResolvedValue({ ...snapshot, usage: { ...snapshot.usage, used: 2, remaining: 0 } });
     mount();
     await waitFor(() => expect(services.read).toHaveBeenCalledOnce());

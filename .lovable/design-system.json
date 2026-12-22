@@ -584,7 +584,7 @@
       "file": "src/components/site/site-header",
       "import_path": "",
       "is_default": false,
-      "usage": "Use only in the verified signed-in Creator Workspace. It returns nothing on public pages or before verified sign-in.",
+      "usage": "Use only in the verified signed-in Creator Workspace, where it links the workspace sections (Scripts, Billing, Analytics, Support, Settings). It returns nothing on public pages or before verified sign-in.",
       "examples": [
         {
           "label": "Workspace navigation",
@@ -632,6 +632,135 @@
       "antipatterns": [
         "Do not mount more than one provider or add competing session listeners.",
         "Do not synthesize a signed-in account for previews."
+      ]
+    },
+    {
+      "name": "BillingOffers",
+      "file": "src/components/site/billing-offers",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use to show the approved USD credit packs and plans with a switch between one-time, monthly and annual. Pass the action for each offer, such as a buy button or a link.",
+      "examples": [
+        {
+          "label": "Pricing page link",
+          "code": "<BillingOffers renderAction={(offer) => <Button asChild variant=\"outline-pill\"><Link to=\"/workspace/billing\">{offer.kind === \"pack\" ? \"Buy pack\" : \"Start plan\"}</Link></Button>} />"
+        },
+        {
+          "label": "Open on monthly plans",
+          "code": "<BillingOffers defaultKind=\"monthly\" renderAction={(offer) => <Button onClick={() => buy(offer)}>Start plan</Button>} />"
+        }
+      ],
+      "antipatterns": [
+        "Do not hardcode prices or credits beside it; they come from the billing catalog.",
+        "Do not add credits from a button press; credits arrive only after a verified payment."
+      ]
+    },
+    {
+      "name": "PaymentTestModeBanner",
+      "file": "src/components/site/payment-test-mode-banner",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Place above any checkout surface. It appears only while payments run in test mode and renders nothing on the published site.",
+      "examples": [
+        {
+          "label": "Above checkout",
+          "code": "<PaymentTestModeBanner />"
+        }
+      ],
+      "antipatterns": [
+        "Do not hide it in test mode or show it conditionally yourself."
+      ]
+    },
+    {
+      "name": "WorkspaceFrame",
+      "file": "src/components/site/workspace-frame",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Wrap every signed-in workspace section. It shows the sign-in gate to signed-out visitors and passes the verified account to its children.",
+      "examples": [
+        {
+          "label": "Workspace section",
+          "code": "<WorkspaceFrame title=\"Billing\" description=\"Buy credits and review payments.\">{(user) => <BillingContent user={user} />}</WorkspaceFrame>"
+        }
+      ],
+      "antipatterns": [
+        "Do not render private content outside its children function.",
+        "Do not treat it as server-side authorization; every server call verifies the account itself."
+      ]
+    },
+    {
+      "name": "WorkspaceBilling",
+      "file": "src/components/site/workspace-billing",
+      "import_path": "",
+      "is_default": false,
+      "usage": "The signed-in Billing page: credit balance, current plan, checkout for packs and plans, payments and credit history.",
+      "examples": [
+        {
+          "label": "Billing page",
+          "code": "<WorkspaceBilling />"
+        },
+        {
+          "label": "After returning from checkout",
+          "code": "<WorkspaceBilling justPurchased />"
+        }
+      ],
+      "antipatterns": [
+        "Do not show invented balances, orders or history.",
+        "Do not credit an account from the browser."
+      ]
+    },
+    {
+      "name": "WorkspaceAnalyticsPage",
+      "file": "src/components/site/workspace-analytics",
+      "import_path": "",
+      "is_default": false,
+      "usage": "The signed-in Analytics page, showing figures counted from the account's own scripts and credit history.",
+      "examples": [
+        {
+          "label": "Analytics page",
+          "code": "<WorkspaceAnalyticsPage />"
+        }
+      ],
+      "antipatterns": [
+        "Do not add sample, estimated or placeholder figures."
+      ]
+    },
+    {
+      "name": "WorkspaceSupport",
+      "file": "src/components/site/workspace-support",
+      "import_path": "",
+      "is_default": false,
+      "usage": "The signed-in Support page: quick answers, a private request form and the account's own requests.",
+      "examples": [
+        {
+          "label": "Support page",
+          "code": "<WorkspaceSupport />"
+        },
+        {
+          "label": "Open on a topic",
+          "code": "<WorkspaceSupport defaultCategory=\"personal-data\" />"
+        }
+      ],
+      "antipatterns": [
+        "Do not promise an email confirmation the app does not send.",
+        "Do not ask for passwords, card details or sign-in links."
+      ]
+    },
+    {
+      "name": "WorkspaceSettings",
+      "file": "src/components/site/workspace-settings",
+      "import_path": "",
+      "is_default": false,
+      "usage": "The signed-in Settings page: name, email change, appearance, sessions, personal-data request and account deletion.",
+      "examples": [
+        {
+          "label": "Settings page",
+          "code": "<WorkspaceSettings />"
+        }
+      ],
+      "antipatterns": [
+        "Do not add password fields; accounts sign in with an email link, Google or Apple.",
+        "Do not delete an account without the typed confirmation."
       ]
     }
   ],
