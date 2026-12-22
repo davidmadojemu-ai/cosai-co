@@ -2,14 +2,14 @@ import { forwardRef, useState, type ComponentPropsWithoutRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { getFirebaseAuth } from "@/lib/firebase-browser";
-import { useFirebaseSession } from "@/lib/firebase-session";
-import { firebaseErrorMessage } from "@/lib/firebase-config";
+import { supabase } from "@/integrations/supabase/client";
+import { useAccountSession } from "@/lib/account-session";
+import { accountErrorMessage } from "@/lib/account-errors";
 
-export interface FirebaseAccountControlProps extends ComponentPropsWithoutRef<"button"> {}
-/** Sign out the current Firebase session and clear private query results. */
-export const FirebaseAccountControl = forwardRef<HTMLButtonElement, FirebaseAccountControlProps>(function FirebaseAccountControl({ children = "Sign out", ...props }, ref) {
-  const { user } = useFirebaseSession();
+export interface AccountControlProps extends ComponentPropsWithoutRef<"button"> {}
+/** Sign out the current account session and clear private query results. */
+export const AccountControl = forwardRef<HTMLButtonElement, AccountControlProps>(function AccountControl({ children = "Sign out", ...props }, ref) {
+  const { user } = useAccountSession();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -20,11 +20,12 @@ export const FirebaseAccountControl = forwardRef<HTMLButtonElement, FirebaseAcco
     if (event.defaultPrevented) return;
     setBusy(true); setError(null);
     try {
-      const [auth, sdk] = await Promise.all([getFirebaseAuth(), import("firebase/auth")]);
-      await sdk.signOut(auth);
+      await queryClient.cancelQueries();
       queryClient.clear();
-      await navigate({ to: "/sign-in" });
-    } catch (error) { setError(firebaseErrorMessage(error)); }
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) throw signOutError;
+      await navigate({ to: "/sign-in", replace: true });
+    } catch (error) { setError(accountErrorMessage(error)); }
     finally { setBusy(false); }
   }}>{busy ? "Signing out…" : children}</Button>{error ? <p role="alert" className="mt-2 text-sm text-destructive">{error}</p> : null}</div>;
 });

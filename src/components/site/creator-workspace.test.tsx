@@ -6,10 +6,10 @@ import { DEFAULT_SCRIPT_INPUT, type ScriptRecord, type WorkspaceSnapshot } from 
 import { CreatorWorkspace } from "./creator-workspace";
 
 const services = vi.hoisted(() => ({ read: vi.fn(), generate: vi.fn(), save: vi.fn() }));
-vi.mock("@/lib/firebase-session", () => ({
-  useFirebaseSession: () => ({ isLoaded: true, user: { uid: "existing-user", displayName: "Creator", emailVerified: true } }),
+vi.mock("@/lib/account-session", () => ({
+  useAccountSession: () => ({ isLoaded: true, user: { id: "existing-user", displayName: "Creator", emailVerified: true } }),
 }));
-vi.mock("./firebase-account-control", () => ({ FirebaseAccountControl: () => null }));
+vi.mock("./account-control", () => ({ AccountControl: () => null }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock("@tanstack/react-router", () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span> }));
 vi.mock("@/lib/scripts.functions", () => ({ getWorkspaceSnapshot: services.read, generateScript: services.generate, updateScript: services.save }));

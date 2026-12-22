@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/react";
-import { FirebaseSessionProvider } from "@/lib/firebase-session";
+import { AccountSessionProvider } from "@/lib/account-session";
 import { MotionConfig } from "motion/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -169,6 +169,6 @@ function RootComponent() {
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return page;
 
   return (
-    <FirebaseSessionProvider>{page}</FirebaseSessionProvider>
+    <AccountSessionProvider>{page}</AccountSessionProvider>
   );
 }

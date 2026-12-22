@@ -59,8 +59,8 @@ export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 export { Textarea } from "./components/ui/textarea"
 export { Constants } from "./integrations/supabase/types"
 
-export { FirebaseAccountControl } from "./components/site/firebase-account-control"
-export type { FirebaseAccountControlProps } from "./components/site/firebase-account-control"
-export { FirebaseSessionProvider } from "./lib/firebase-session"
-export type { FirebaseSessionProviderProps } from "./lib/firebase-session"
+export { AccountControl } from "./components/site/account-control"
+export type { AccountControlProps } from "./components/site/account-control"
+export { AccountSessionProvider } from "./lib/account-session"
+export type { AccountSessionProviderProps } from "./lib/account-session"
 export type { AccountAuthPageProps } from "./components/site/account-auth-page"

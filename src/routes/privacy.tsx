@@ -21,7 +21,7 @@ export const Route = createFileRoute("/privacy")({
           h: "What we collect",
           body: (
             <p>
-              Account sign-in information is handled by the account provider. The current application code uses Clerk; Auth0 integration is under verification and accounts are not being migrated. Saved scripts include your brief and generated or edited content. Existing waitlist records include email addresses; contact submissions include name, email and message.
+              Account sign-in information is handled by the account provider. Workspace accounts sign in through Lovable Cloud with an email link, Google or Apple; earlier accounts are not being migrated. Saved scripts include your brief and generated or edited content. Existing waitlist records include email addresses; contact submissions include name, email and message.
             </p>
           ),
         },

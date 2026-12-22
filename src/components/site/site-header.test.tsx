@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "./site-header";
 
 const state = vi.hoisted(() => ({ pathname: "/workspace", user: { emailVerified: true } as { emailVerified: boolean } | null }));
-vi.mock("@/lib/firebase-session", () => ({ useFirebaseSession: () => ({ user: state.user }) }));
+vi.mock("@/lib/account-session", () => ({ useAccountSession: () => ({ user: state.user }) }));
 vi.mock("@tanstack/react-router", () => ({
   useRouterState: () => state.pathname,
   Link: ({ children, to, activeProps: _activeProps, activeOptions: _activeOptions, ...props }: React.PropsWithChildren<{ to: string; activeProps?: unknown; activeOptions?: unknown }>) => <a href={to} {...props}>{children}</a>,
 }));
-vi.mock("./firebase-account-control", () => ({ FirebaseAccountControl: () => <button>Account</button> }));
+vi.mock("./account-control", () => ({ AccountControl: () => <button>Account</button> }));
 vi.mock("./theme-control", () => ({ ThemeControl: () => <button>Appearance</button> }));
 beforeEach(() => { state.pathname = "/workspace"; state.user = { emailVerified: true }; });
 afterEach(cleanup);

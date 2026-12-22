@@ -1,5 +1,5 @@
-import { useFirebaseSession } from "@/lib/firebase-session";
-import { FirebaseAccountControl } from "./firebase-account-control";
+import { useAccountSession } from "@/lib/account-session";
+import { AccountControl } from "./account-control";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { EASE } from "./reveal";
 
 export function SiteHeader() {
-  const { user } = useFirebaseSession();
+  const { user } = useAccountSession();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
@@ -106,22 +106,9 @@ export function SiteHeader() {
 
           <div className="flex items-center justify-end gap-2">
             <ThemeControl />
-            {!user && (
-              <a
-                href="/account/sign-in"
-                className="hidden min-h-11 items-center rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-              >
-                Sign in
-              </a>
-            )}
-            {user && (
-              <div className="hidden sm:block">
-                <FirebaseAccountControl />
-              </div>
-            )}
-            <Button asChild variant="pill" size="pill" className="hidden sm:inline-flex">
-              <Link to="/sign-up">Get Started for Free</Link>
-            </Button>
+            <div className="hidden sm:block">
+              <AccountControl />
+            </div>
             <Button
               ref={menuTriggerRef}
               variant="ghost"
@@ -179,31 +166,10 @@ export function SiteHeader() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
               >
-                {!user && (
-                  <div className="grid grid-cols-2 gap-3">
-                    <Button asChild variant="outline-pill" size="lg" className="w-full">
-                      <a href="/account/sign-in" onClick={() => setOpen(false)}>
-                        Sign in
-                      </a>
-                    </Button>
-                    <Button asChild variant="hero" size="lg" className="w-full">
-                      <a href="/account/sign-up" onClick={() => setOpen(false)}>
-                        Sign Up
-                      </a>
-                    </Button>
-                  </div>
-                )}
-                {user && (
-                  <div className="flex items-center justify-between rounded-2xl border border-hairline bg-surface px-4 py-3">
-                    <span className="text-sm font-medium text-foreground">Your COSAi account</span>
-                    <FirebaseAccountControl />
-                  </div>
-                )}
-                <Button asChild variant="hero" size="xl" className="w-full">
-                  <Link to="/sign-up" onClick={() => setOpen(false)}>
-                    Get Started for Free
-                  </Link>
-                </Button>
+                <div className="flex items-center justify-between rounded-2xl border border-hairline bg-surface px-4 py-3">
+                  <span className="text-sm font-medium text-foreground">Your COSAi account</span>
+                  <AccountControl />
+                </div>
               </motion.div>
             </div>
           </motion.div>

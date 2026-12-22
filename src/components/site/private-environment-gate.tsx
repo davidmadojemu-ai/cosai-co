@@ -1,5 +1,5 @@
-import { useFirebaseSession } from "@/lib/firebase-session";
-import { FirebaseAccountControl } from "./firebase-account-control";
+import { useAccountSession } from "@/lib/account-session";
+import { AccountControl } from "./account-control";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, LockKeyhole, ShieldAlert } from "lucide-react";
 
@@ -40,11 +40,11 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
       "Create a COSAi account now, while the creator environment is being prepared. Projects, credits, and generated content are not available in this preview yet.",
     accessTitle: "Workspace content is not enabled yet",
     accessDescription:
-      "Firebase handles public account sign-in. Existing records are preserved; earlier-provider accounts require a reviewed ownership link before they can access earlier content.",
+      "Sign in with an email link, Google or Apple. Existing records are preserved; earlier-provider accounts require a reviewed ownership link before they can access earlier content.",
     statuses: [
       {
         label: "Authentication",
-        description: "Firebase verifies account identity and sessions",
+        description: "COSAi verifies account identity and sessions",
         value: "Configured",
       },
       {
@@ -54,8 +54,8 @@ const ENVIRONMENTS: Record<Environment, EnvironmentContent> = {
       },
       {
         label: "Public registration",
-        description: "Enable Email/Password in Firebase Authentication",
-        value: "Dashboard setup",
+        description: "Email link, Google or Apple",
+        value: "Open",
       },
     ],
     primaryLabel: "Create an account",
@@ -103,7 +103,7 @@ export function PrivateEnvironmentGate({ environment }: { environment: Environme
 }
 
 function CreatorEnvironment() {
-  const { user, isLoaded, error } = useFirebaseSession();
+  const { user, isLoaded, error } = useAccountSession();
   const isSignedIn = user !== null;
   if (!isLoaded) return <p role="status" className="grid min-h-screen place-items-center text-sm text-muted-foreground">Checking your COSAi account…</p>;
   const content = ENVIRONMENTS.creator;
@@ -148,7 +148,7 @@ function CreatorEnvironment() {
             </Alert>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {isSignedIn ? <FirebaseAccountControl /> : <>
+              {isSignedIn ? <AccountControl /> : <>
               <Button asChild variant="hero" size="lg">
                 <a href={content.primaryTo}>{content.primaryLabel}</a>
               </Button>
@@ -189,7 +189,7 @@ function CreatorEnvironment() {
                         </p>
                       </div>
                       <Badge variant="secondary" className="shrink-0">
-                        {status.label === "Authentication" ? (isSignedIn ? "Signed in" : "Sign in required") : status.label === "Public registration" ? "Firebase account" : status.value}
+                        {status.label === "Authentication" ? (isSignedIn ? "Signed in" : "Sign in required") : status.value}
                       </Badge>
                     </div>
                     {index < content.statuses.length - 1 && <Separator />}

@@ -36,6 +36,13 @@
       "when": 1797310870159,
       "tag": "0004_private_cloud_script_studio",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797975080172,
+      "tag": "0005_script_owner_accepts_cloud_accounts",
+      "breakpoints": true
     }
   ]
 }

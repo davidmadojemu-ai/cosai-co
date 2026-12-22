@@ -6,7 +6,7 @@ export const Route = createFileRoute("/account/sign-up/$")({
   head: () => ({
     meta: [
       { title: "Create Account — COSAi" },
-      { name: "description", content: "Create a COSAi account with secure Clerk authentication." },
+      { name: "description", content: "Create a COSAi account." },
       { property: "og:title", content: "Create Account — COSAi" },
       { property: "og:description", content: "Create a secure COSAi account and enter the Creator Workspace." },
       { property: "og:type", content: "website" },
