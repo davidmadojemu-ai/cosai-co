@@ -117,3 +117,5 @@ Latest target (05:53 UTC): Lovable hosting/authentication/custom domain, Supabas
 - [ ] Repeat full registration/login/dashboard/generate/edit/save/history/payment/email checks before deployment
 
 Deferred: new unrelated features, marketing redesign, PR #21 and unreviewed destructive data changes.
+- [x] Build the Projects page so creators can group and reopen saved scripts
+- [ ] Live payments: waits on the owner completing the verification form in the Payments tab and its approval (clear on-page message added meanwhile; untested on the live site)

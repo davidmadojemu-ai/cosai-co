@@ -88,3 +88,5 @@ export { WorkspaceGettingStarted } from "./components/site/workspace-getting-sta
 export type { WorkspaceGettingStartedProps } from "./components/site/workspace-getting-started"
 export { FeatureDiscover } from "./components/sections/feature-discover"
 export type { FeatureDiscoverProps } from "./components/sections/feature-discover"
+export { WorkspaceProjects } from "./components/site/workspace-projects"
+export type { WorkspaceProjectsProps } from "./components/site/workspace-projects"

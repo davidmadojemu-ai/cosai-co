@@ -62,7 +62,7 @@ export async function readWorkspaceAnalytics(ownerKey: string): Promise<Workspac
 export async function deleteAccountData(ownerKey: string): Promise<void> {
   const client = await cloud();
   const accountId = ownerKey.slice("cloud:".length);
-  for (const table of ["cosai_script_generations", "cosai_scripts", "cosai_support_tickets"] as const) {
+  for (const table of ["cosai_script_generations", "cosai_scripts", "cosai_projects", "cosai_support_tickets"] as const) {
     const { error } = await client.from(table).delete().eq("user_id", ownerKey);
     if (error) fail("remove your content", error);
   }

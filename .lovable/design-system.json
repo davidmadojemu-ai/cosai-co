@@ -856,6 +856,23 @@
         "Do not present the animated sketches as recordings or live results.",
         "Do not add third-party videos."
       ]
+    },
+    {
+      "name": "WorkspaceProjects",
+      "file": "src/components/site/workspace-projects",
+      "import_path": "",
+      "is_default": false,
+      "usage": "Use as the signed-in Projects page: creators create, edit and delete projects, move saved scripts between them, and reopen a script in Script Studio.",
+      "examples": [
+        {
+          "label": "Projects route",
+          "code": "<WorkspaceProjects />"
+        }
+      ],
+      "antipatterns": [
+        "Do not render outside a signed-in workspace route.",
+        "Do not delete scripts when a project is deleted; they return to \"Not in a project\"."
+      ]
     }
   ],
   "assets": [

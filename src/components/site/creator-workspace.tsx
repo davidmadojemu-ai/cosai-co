@@ -3,7 +3,7 @@ import { AccountControl } from "./account-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FileText, LoaderCircle, Sparkles } from "lucide-react";
 
 import { CosaiLogo } from "@/components/brand/logo";
@@ -25,15 +25,17 @@ const panelClass = "min-w-0 rounded-2xl border border-hairline-strong bg-card p-
 export interface CreatorWorkspaceProps {
   /** Starting Script Studio choices, such as the platform a creator said they post on. */
   initialBrief?: Partial<ScriptGenerationInput>;
+  /** A saved script to open in the editor once the workspace has loaded. */
+  openScriptId?: string;
 }
-export function CreatorWorkspace({ initialBrief }: CreatorWorkspaceProps = {}) {
+export function CreatorWorkspace({ initialBrief, openScriptId }: CreatorWorkspaceProps = {}) {
   const { isLoaded, user } = useAccountSession();
   if (!isLoaded || !user) return <PrivateEnvironmentGate environment="creator" />;
   if (!user.emailVerified) return <section className="container-page py-16"><h1 className="font-display text-3xl font-bold">Verify your email</h1><p className="mt-4 text-muted-foreground">Open the link in your COSAi email to verify your address, then sign in again to reach your private scripts.</p><div className="mt-6"><AccountControl /></div></section>;
-  return <SignedInWorkspace key={user.id} userId={`cloud:${user.id}`} firstName={user.displayName?.split(" ")[0] ?? null} {...(initialBrief ? { initialBrief } : {})} />;
+  return <SignedInWorkspace key={user.id} userId={`cloud:${user.id}`} firstName={user.displayName?.split(" ")[0] ?? null} {...(initialBrief ? { initialBrief } : {})} {...(openScriptId ? { openScriptId } : {})} />;
 }
 
-function SignedInWorkspace({ userId, firstName, initialBrief }: { userId: string; firstName: string | null; initialBrief?: Partial<ScriptGenerationInput> }) {
+function SignedInWorkspace({ userId, firstName, initialBrief, openScriptId }: { userId: string; firstName: string | null; initialBrief?: Partial<ScriptGenerationInput>; openScriptId?: string }) {
   const queryClient = useQueryClient();
   const readSnapshot = useServerFn(getWorkspaceSnapshot);
   const generate = useServerFn(generateScript);
@@ -45,6 +47,17 @@ function SignedInWorkspace({ userId, firstName, initialBrief }: { userId: string
   const [message, setMessage] = useState<string | null>(null);
   const [validation, setValidation] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
+  const editorPanel = useRef<HTMLElement>(null);
+  const openedId = useRef<string | null>(null);
+  // Opens the script a Projects link asked for, once per link.
+  useEffect(() => {
+    if (!openScriptId || openedId.current === openScriptId || !snapshot.data) return;
+    openedId.current = openScriptId;
+    const found = snapshot.data.scripts.find((script) => script.id === openScriptId);
+    if (!found) { setMessage("That script could not be found. It may have been deleted."); return; }
+    setEditor(found); setDirty(false);
+    editorPanel.current?.scrollIntoView({ block: "start" });
+  }, [openScriptId, snapshot.data]);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey });
   const generation = useMutation({
@@ -157,7 +170,7 @@ function SignedInWorkspace({ userId, firstName, initialBrief }: { userId: string
               {generation.isPending ? <p role="status" className="text-sm text-muted-foreground">Gemini is writing your script. Keep this page open; it may take a little while.</p> : null}
             </form>
           </section>
-          <section aria-labelledby="result-title" className={panelClass}>
+          <section ref={editorPanel} aria-labelledby="result-title" className={`${panelClass} scroll-mt-24`}>
             <h2 id="result-title" className="font-display text-xl font-bold">Your script</h2>
             {!editor ? <div className="py-14 text-center text-muted-foreground"><FileText className="mx-auto mb-4 size-8" aria-hidden="true" /><p>Generate a script or open one from your history.</p><p className="mt-2 text-sm">Your result and editing controls will appear here.</p></div> : <>
               <p className="mt-2 text-xs text-muted-foreground">{editor.language} · {editor.duration} · {dirty ? "Unsaved changes" : "Saved"}</p>

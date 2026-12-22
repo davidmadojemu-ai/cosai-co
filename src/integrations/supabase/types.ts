@@ -290,6 +290,34 @@ export type Database = {
           },
         ]
       }
+      cosai_projects: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       cosai_refund_records: {
         Row: {
           amount_cents: number
@@ -382,6 +410,7 @@ export type Database = {
           created_at: string
           document: NonNullable<Json>
           id: string
+          project_id: string | null
           updated_at: string
           user_id: string
         }
@@ -390,6 +419,7 @@ export type Database = {
           created_at?: string
           document: NonNullable<Json>
           id?: string
+          project_id?: string | null
           updated_at?: string
           user_id: string
         }
@@ -397,10 +427,19 @@ export type Database = {
           created_at?: string
           document?: NonNullable<Json>
           id?: string
+          project_id?: string | null
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "cosai_scripts_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "cosai_projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       cosai_subscriptions: {
         Row: {

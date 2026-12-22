@@ -27,6 +27,7 @@ import { Route as WorkspaceRouteImport } from './routes/workspace'
 import { Route as WorkspaceIndexRouteImport } from './routes/workspace.index'
 import { Route as WorkspaceAnalyticsRouteImport } from './routes/workspace.analytics'
 import { Route as WorkspaceBillingRouteImport } from './routes/workspace.billing'
+import { Route as WorkspaceProjectsRouteImport } from './routes/workspace.projects'
 import { Route as WorkspaceSettingsRouteImport } from './routes/workspace.settings'
 import { Route as WorkspaceSupportRouteImport } from './routes/workspace.support'
 import { Route as WorkspaceVoiceRouteImport } from './routes/workspace.voice'
@@ -125,6 +126,11 @@ const WorkspaceBillingRoute = WorkspaceBillingRouteImport.update({
   path: '/billing',
   getParentRoute: () => WorkspaceRoute,
 } as any)
+const WorkspaceProjectsRoute = WorkspaceProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
 const WorkspaceSettingsRoute = WorkspaceSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/workspace': typeof WorkspaceRouteWithChildren
   '/workspace/analytics': typeof WorkspaceAnalyticsRoute
   '/workspace/billing': typeof WorkspaceBillingRoute
+  '/workspace/projects': typeof WorkspaceProjectsRoute
   '/workspace/settings': typeof WorkspaceSettingsRoute
   '/workspace/support': typeof WorkspaceSupportRoute
   '/workspace/voice': typeof WorkspaceVoiceRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/workspace/analytics': typeof WorkspaceAnalyticsRoute
   '/workspace/billing': typeof WorkspaceBillingRoute
+  '/workspace/projects': typeof WorkspaceProjectsRoute
   '/workspace/settings': typeof WorkspaceSettingsRoute
   '/workspace/support': typeof WorkspaceSupportRoute
   '/workspace/voice': typeof WorkspaceVoiceRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   '/workspace': typeof WorkspaceRouteWithChildren
   '/workspace/analytics': typeof WorkspaceAnalyticsRoute
   '/workspace/billing': typeof WorkspaceBillingRoute
+  '/workspace/projects': typeof WorkspaceProjectsRoute
   '/workspace/settings': typeof WorkspaceSettingsRoute
   '/workspace/support': typeof WorkspaceSupportRoute
   '/workspace/voice': typeof WorkspaceVoiceRoute
@@ -263,6 +272,7 @@ export interface FileRouteTypes {
     | '/workspace'
     | '/workspace/analytics'
     | '/workspace/billing'
+    | '/workspace/projects'
     | '/workspace/settings'
     | '/workspace/support'
     | '/workspace/voice'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/workspace/analytics'
     | '/workspace/billing'
+    | '/workspace/projects'
     | '/workspace/settings'
     | '/workspace/support'
     | '/workspace/voice'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/workspace'
     | '/workspace/analytics'
     | '/workspace/billing'
+    | '/workspace/projects'
     | '/workspace/settings'
     | '/workspace/support'
     | '/workspace/voice'
@@ -475,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceBillingRouteImport
       parentRoute: typeof WorkspaceRoute
     }
+    '/workspace/projects': {
+      id: '/workspace/projects'
+      path: '/projects'
+      fullPath: '/workspace/projects'
+      preLoaderRoute: typeof WorkspaceProjectsRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
     '/workspace/settings': {
       id: '/workspace/settings'
       path: '/settings'
@@ -530,6 +549,7 @@ declare module '@tanstack/react-router' {
 interface WorkspaceRouteChildren {
   WorkspaceAnalyticsRoute: typeof WorkspaceAnalyticsRoute
   WorkspaceBillingRoute: typeof WorkspaceBillingRoute
+  WorkspaceProjectsRoute: typeof WorkspaceProjectsRoute
   WorkspaceSettingsRoute: typeof WorkspaceSettingsRoute
   WorkspaceSupportRoute: typeof WorkspaceSupportRoute
   WorkspaceVoiceRoute: typeof WorkspaceVoiceRoute
@@ -540,6 +560,7 @@ interface WorkspaceRouteChildren {
 const WorkspaceRouteChildren: WorkspaceRouteChildren = {
   WorkspaceAnalyticsRoute: WorkspaceAnalyticsRoute,
   WorkspaceBillingRoute: WorkspaceBillingRoute,
+  WorkspaceProjectsRoute: WorkspaceProjectsRoute,
   WorkspaceSettingsRoute: WorkspaceSettingsRoute,
   WorkspaceSupportRoute: WorkspaceSupportRoute,
   WorkspaceVoiceRoute: WorkspaceVoiceRoute,

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cancelPlan, getBillingSnapshot, prepareCheckout } from "@/lib/billing.functions";
 import { BILLING_KIND_UNIT, formatCredits, formatUsd, type BillingKind, type BillingOffer } from "@/lib/billing-catalog";
-import { getPaddleEnvironment, openPaddleCheckout, paymentsConfigured } from "@/lib/paddle";
+import { getPaddleEnvironment, openPaddleCheckout, paymentsConfigured, CHECKOUT_UNAVAILABLE } from "@/lib/paddle";
 import type { AccountUser } from "@/lib/account-session";
 import { BillingOffers } from "./billing-offers";
 import { PaymentTestModeBanner } from "./payment-test-mode-banner";
@@ -54,7 +54,7 @@ function BillingContent({ user, justPurchased }: { user: AccountUser; justPurcha
     try {
       const prepared = await prepare({ data: { priceId: offer.priceId, environment } });
       if (!prepared.ok) { setProblem(prepared.message); return; }
-      await openPaddleCheckout({ providerPriceId: prepared.providerPriceId, accountId: prepared.accountId, email: user.email, successUrl: `${window.location.origin}/workspace/billing?purchase=done` });
+      await openPaddleCheckout({ providerPriceId: prepared.providerPriceId, accountId: prepared.accountId, email: user.email, successUrl: `${window.location.origin}/workspace/billing?purchase=done`, onError: () => setProblem(CHECKOUT_UNAVAILABLE) });
     } catch { setProblem("Checkout could not open. You have not been charged."); }
     finally { setOpening(null); }
   };

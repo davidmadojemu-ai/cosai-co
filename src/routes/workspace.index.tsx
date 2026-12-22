@@ -8,7 +8,13 @@ import { useAccountSession } from "@/lib/account-session";
 import { getCreatorProfile } from "@/lib/onboarding.functions";
 import { scriptDefaultsFor } from "@/lib/onboarding";
 
+const SCRIPT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export const Route = createFileRoute("/workspace/")({
+  validateSearch: (search: Record<string, unknown>): { script?: string } => {
+    const script = search["script"];
+    return typeof script === "string" && SCRIPT_ID.test(script) ? { script } : {};
+  },
   head: () => ({ meta: [
     { title: "Creator Workspace — COSAi" },
     { name: "description", content: "Generate, edit and save private scripts in your COSAi Creator Workspace." },
@@ -23,9 +29,10 @@ export const Route = createFileRoute("/workspace/")({
 
 function WorkspaceHome() {
   const { user } = useAccountSession();
+  const { script } = Route.useSearch();
   const read = useServerFn(getCreatorProfile);
   // Already loaded by the workspace layout; read here to start Script Studio on the creator's own choices.
   const profile = useQuery({ queryKey: creatorProfileKey(user?.id), queryFn: () => read(), enabled: Boolean(user?.emailVerified), retry: false, staleTime: 60_000 });
   const defaults = profile.data ? scriptDefaultsFor(profile.data.profile) : null;
-  return <><WorkspaceGettingStarted />{defaults ? <CreatorWorkspace initialBrief={defaults} /> : <CreatorWorkspace />}</>;
+  return <><WorkspaceGettingStarted /><CreatorWorkspace {...(defaults ? { initialBrief: defaults } : {})} {...(script ? { openScriptId: script } : {})} /></>;
 }

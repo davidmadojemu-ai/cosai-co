@@ -71,6 +71,13 @@
       "when": 1797977920418,
       "tag": "0009_creator_profiles_onboarding",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797979093947,
+      "tag": "0010_creator_projects",
+      "breakpoints": true
     }
   ]
 }
