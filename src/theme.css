@@ -240,13 +240,13 @@
   --surface-2: color-mix(in oklab, var(--glacier) 8%, var(--matte));
   --hairline: color-mix(in oklab, var(--glacier) 13%, var(--matte));
   --hairline-strong: color-mix(in oklab, var(--glacier) 26%, var(--matte));
-  --subtle: color-mix(in oklab, var(--glacier) 42%, var(--matte));
+  --subtle: color-mix(in oklab, var(--glacier) 72%, var(--matte));
   --background: var(--matte);
   --foreground: var(--glacier);
   --card: var(--surface);
   --card-foreground: var(--glacier);
   --muted: var(--surface);
-  --muted-foreground: color-mix(in oklab, var(--glacier) 64%, var(--matte));
+  --muted-foreground: color-mix(in oklab, var(--glacier) 72%, var(--matte));
   --border: var(--hairline);
   --input: var(--hairline-strong);
   --primary: var(--orange);
@@ -477,6 +477,12 @@ footer.theme-dark {
   --foreground: var(--glacier);
   --muted-foreground: color-mix(in oklab, var(--glacier) 72%, var(--matte));
   --hairline: color-mix(in oklab, var(--glacier) 18%, var(--matte));
+  --border: var(--hairline);
   --card: var(--surface);
+}
+:root.dark .highlight-volt {
+  /* Keep the entire dark headline word readable, not just its underlined portion. */
+  background-image: linear-gradient(var(--volt), var(--volt));
+  color: var(--matte);
 }
 :root.dark { color-scheme: dark; background: var(--background); }

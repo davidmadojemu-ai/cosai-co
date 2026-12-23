@@ -3,6 +3,7 @@
 - [x] Landing page rebuilt: new opening with animated workspace preview, tool board led by Script Studio, three steps, pricing, questions and a closing invitation; older sections and the waitlist form left the homepage (their own pages are unchanged)
 - [x] Workspace reshaped into a dashboard: side navigation on wide screens, top bar plus bottom tab row on phones, allowance/credits/saved-scripts tiles and shortcuts above Script Studio
 - [x] Checked at 1280 and 375 wide with a temporary test account (row removed); not published
+- [x] Dark-mode review: fixed headline highlight and faint secondary labels; checked all landing sections, FAQ, dashboard, mobile menu and remembered appearance at desktop/phone widths without overflow; 150 tests passed
 
 # Build from the uploaded brief — December 22
 
