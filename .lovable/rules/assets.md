@@ -12,6 +12,10 @@ The full machine-readable catalog lives in this library's `design-system.json` (
 
 ## Logos
 
+- `@/design-system/{slug}/assets/logos/apple-sign-in-black.svg` (svg)
+- `@/design-system/{slug}/assets/logos/apple-sign-in-white.svg` (svg)
+- `@/design-system/{slug}/assets/logos/elevenlabs-mark.svg` (svg)
+- `@/design-system/{slug}/assets/logos/gemini-mark.svg` (svg)
 - `@/design-system/{slug}/assets/logos/google-flow-mark.png` (png)
 - `@/design-system/{slug}/assets/logos/google-flow-mark.png.asset.json` (png, R2 pointer)
 - `@/design-system/{slug}/assets/logos/hailuo-mark.png` (png)
@@ -22,6 +26,7 @@ The full machine-readable catalog lives in this library's `design-system.json` (
 - `@/design-system/{slug}/assets/logos/humanizer-mark.png.asset.json` (png, R2 pointer)
 - `@/design-system/{slug}/assets/logos/kling-mark.png` (png)
 - `@/design-system/{slug}/assets/logos/kling-mark.png.asset.json` (png, R2 pointer)
+- `@/design-system/{slug}/assets/logos/paddle-mark.svg` (svg)
 - `@/design-system/{slug}/assets/logos/runway-mark.png` (png)
 - `@/design-system/{slug}/assets/logos/runway-mark.png.asset.json` (png, R2 pointer)
 

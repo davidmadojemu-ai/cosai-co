@@ -8,6 +8,8 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 
 | Name | CSS variable |
 |---|---|
+| `apple-sign-in-black` | `--apple-sign-in-black` |
+| `apple-sign-in-white` | `--apple-sign-in-white` |
 | `glacier` | `--glacier` |
 | `matte` | `--matte` |
 | `orange` | `--orange` |
@@ -17,11 +19,38 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `lilac` | `--lilac` |
 | `paper` | `--paper` |
 | `mist` | `--mist` |
+| `surface` | `--surface` |
+| `background` | `--background` |
+| `foreground` | `--foreground` |
+| `card` | `--card` |
+| `card-foreground` | `--card-foreground` |
+| `popover` | `--popover` |
+| `popover-foreground` | `--popover-foreground` |
+| `primary` | `--primary` |
+| `primary-foreground` | `--primary-foreground` |
+| `secondary` | `--secondary` |
+| `secondary-foreground` | `--secondary-foreground` |
 | `muted` | `--muted` |
 | `muted-foreground` | `--muted-foreground` |
+| `accent` | `--accent` |
+| `accent-foreground` | `--accent-foreground` |
+| `destructive` | `--destructive` |
+| `destructive-foreground` | `--destructive-foreground` |
 | `border` | `--border` |
-| `card` | `--card` |
-| `background` | `--background` |
+| `ring` | `--ring` |
+| `chart-1` | `--chart-1` |
+| `chart-2` | `--chart-2` |
+| `chart-3` | `--chart-3` |
+| `chart-4` | `--chart-4` |
+| `chart-5` | `--chart-5` |
+| `sidebar` | `--sidebar` |
+| `sidebar-foreground` | `--sidebar-foreground` |
+| `sidebar-primary` | `--sidebar-primary` |
+| `sidebar-primary-foreground` | `--sidebar-primary-foreground` |
+| `sidebar-accent` | `--sidebar-accent` |
+| `sidebar-accent-foreground` | `--sidebar-accent-foreground` |
+| `sidebar-border` | `--sidebar-border` |
+| `sidebar-ring` | `--sidebar-ring` |
 
 ## Typography
 
@@ -32,6 +61,8 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | `font-display` | `--font-display` |
 | `font-sans` | `--font-sans` |
 | `font-mono` | `--font-mono` |
+| — | `--apple-sign-in-font` |
+| — | `--apple-sign-in-text-size` |
 
 ## Border Radius
 
@@ -74,11 +105,12 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--animate-orbit-reverse` |
 | `--animate-bob` |
 | `--animate-sway` |
+| `--apple-sign-in-min-width` |
 | `--surface-2` |
 | `--hairline` |
 | `--hairline-strong` |
 | `--subtle` |
+| `--input` |
 | `--glow-orange` |
 | `--glow-glacier` |
-| `--surface` |
 
