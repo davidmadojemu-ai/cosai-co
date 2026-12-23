@@ -28,6 +28,19 @@ html.lenis body {
   scroll-margin-top: 5rem;
 }
 
+/* Room for the workspace navigation: top bar and tab row on phones, side rail on wide screens. */
+[data-workspace-nav] ~ #main-content {
+  padding-top: 4rem;
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 64rem) {
+  [data-workspace-nav] ~ #main-content {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 16rem;
+  }
+}
+
 .companion-body {
   background: radial-gradient(circle at 28% 22%, color-mix(in oklab, var(--glacier) 25%, var(--paper)), var(--glacier) 50%, color-mix(in oklab, var(--matte) 32%, var(--glacier)));
   box-shadow: inset -5px -8px 12px color-mix(in oklab, var(--matte) 20%, transparent), inset 3px 3px 8px var(--paper), var(--shadow-bubble);

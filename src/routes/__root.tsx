@@ -162,7 +162,7 @@ function RootComponent() {
           <main
             id="main-content"
             tabIndex={-1}
-            className={inWorkspace ? "min-h-screen pt-16" : isPrivateEnvironment ? "min-h-screen" : undefined}
+            className={isPrivateEnvironment ? "min-h-screen" : undefined}
           >
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />

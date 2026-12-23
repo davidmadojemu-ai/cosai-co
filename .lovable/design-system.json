@@ -733,6 +733,51 @@
       "file": "src/components/admin/activity-globe",
       "import_path": "",
       "is_default": true
+    },
+    {
+      "name": "LandingSteps",
+      "file": "src/components/sections/landing-steps",
+      "import_path": "",
+      "usage": "A numbered, animated path of steps on a public page. Use it to explain a short process that works today.",
+      "examples": [
+        {
+          "label": "Default",
+          "code": "<LandingSteps />"
+        }
+      ],
+      "antipatterns": [
+        "Do not list steps for tools that are not built yet."
+      ]
+    },
+    {
+      "name": "LandingFaq",
+      "file": "src/components/sections/landing-faq",
+      "import_path": "",
+      "usage": "Short questions and answers near the end of a public page. Pass `items` to replace the default answers.",
+      "examples": [
+        {
+          "label": "Default",
+          "code": "<LandingFaq items={[{ question: \"Is it free?\", answer: \"Two scripts are free every month.\" }]} />"
+        }
+      ],
+      "antipatterns": [
+        "Do not put prices, statistics or promises in answers unless the owner has confirmed them."
+      ]
+    },
+    {
+      "name": "LandingCta",
+      "file": "src/components/sections/landing-cta",
+      "import_path": "",
+      "usage": "The closing invitation panel at the end of a public page, with sign-up and pricing actions by default.",
+      "examples": [
+        {
+          "label": "Default",
+          "code": "<LandingCta title=\"Your first two scripts are free.\" />"
+        }
+      ],
+      "antipatterns": [
+        "Do not use more than one per page."
+      ]
     }
   ],
   "assets": [

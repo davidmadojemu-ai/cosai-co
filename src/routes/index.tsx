@@ -1,29 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Benefits } from "@/components/sections/benefits";
-import { Ecosystem } from "@/components/sections/ecosystem";
 import { FeatureDiscover } from "@/components/sections/feature-discover";
-import { FeaturesList } from "@/components/sections/features-list";
 import { Hero } from "@/components/sections/hero";
+import { LandingCta } from "@/components/sections/landing-cta";
+import { LandingFaq } from "@/components/sections/landing-faq";
+import { LandingSteps } from "@/components/sections/landing-steps";
 import { Pricing } from "@/components/sections/pricing";
-import { StudioShowcase } from "@/components/sections/studio-showcase";
-import { Testimonials } from "@/components/sections/testimonials";
-import { SocialDistribution } from "@/components/sections/social-distribution";
-import { Waitlist } from "@/components/sections/waitlist";
-import { Workflow } from "@/components/sections/workflow";
-import { waitlistCountQuery } from "@/lib/waitlist.functions";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.prefetchQuery(waitlistCountQuery),
   head: () => ({
     meta: [
-      { title: "CreatorOS AI — Your Entire Creator Business. One AI Operating System." },
+      { title: "COSAi — From idea to script to voice" },
       {
         name: "description",
         content:
-          "From ideas and scripts to voiceovers, visuals and finished videos — plan, create and grow in one intelligent creator workspace.",
+          "Give COSAi a topic and get a complete video script you can edit, save and turn into a voiceover. Two scripts are free every month.",
       },
-      { property: "og:title", content: "CreatorOS AI — One AI Operating System for Creators" },
+      { property: "og:title", content: "COSAi — From idea to script to voice" },
       {
         property: "og:description",
         content: "Write scripts and create voiceovers in one creator workspace. Two scripts are free every month.",
@@ -40,15 +33,10 @@ function Index() {
     <>
       <Hero />
       <FeatureDiscover />
-      <Ecosystem />
-      <StudioShowcase />
-      <Workflow />
-      <SocialDistribution />
-      <Benefits />
-      <FeaturesList />
-      <Testimonials />
-      <Pricing />
-      <Waitlist source="home" />
+      <LandingSteps />
+      <Pricing className="border-t-0" />
+      <LandingFaq />
+      <LandingCta />
     </>
   );
 }

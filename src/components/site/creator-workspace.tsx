@@ -4,14 +4,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { FileText, LoaderCircle, Sparkles } from "lucide-react";
+import { ArrowUpRight, BarChart3, FileText, FolderOpen, LoaderCircle, Mic, Plus, Sparkles } from "lucide-react";
 
-import { CosaiLogo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PrivateEnvironmentGate } from "./private-environment-gate";
-import { ThemeControl } from "./theme-control";
 import { generateScript, getWorkspaceSnapshot, updateScript } from "@/lib/scripts.functions";
 import {
   DEFAULT_SCRIPT_INPUT, SCRIPT_FORMATS, SCRIPT_LANGUAGES, SCRIPT_PLATFORMS,
@@ -19,8 +17,14 @@ import {
   type ScriptGenerationInput, type ScriptRecord,
 } from "@/lib/script-schema";
 
+const SHORTCUTS = [
+  { to: "/workspace/voice", label: "Voice", text: "Turn a script into a voiceover", icon: Mic },
+  { to: "/workspace/projects", label: "Projects", text: "Group and reopen your scripts", icon: FolderOpen },
+  { to: "/workspace/analytics", label: "Analytics", text: "See your real activity", icon: BarChart3 },
+] as const;
+const tileClass = "flex min-w-0 flex-col rounded-3xl border border-hairline-strong bg-card p-5";
 const selectClass = "h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring";
-const panelClass = "min-w-0 rounded-2xl border border-hairline-strong bg-card p-5 sm:p-7";
+const panelClass = "min-w-0 rounded-3xl border border-hairline-strong bg-card p-5 sm:p-7";
 
 export interface CreatorWorkspaceProps {
   /** Starting Script Studio choices, such as the platform a creator said they post on. */
@@ -126,31 +130,52 @@ function SignedInWorkspace({ userId, firstName, initialBrief, openScriptId }: { 
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="container-page py-6 sm:py-8">
-        {/* Logo, appearance and sign-out live in the global top navigation shown above the workspace. */}
-        <nav aria-label="Workspace" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
-          <a href="#overview" className="underline-offset-4 hover:underline">Overview</a>
-          <a href="#script-studio" className="underline-offset-4 hover:underline">AI Script Studio</a>
-          <a href="#generation-history" className="underline-offset-4 hover:underline">Generation history</a>
-          <a href="#usage" className="underline-offset-4 hover:underline">Monthly allowance</a>
-          <a href="#support" className="underline-offset-4 hover:underline">Support</a>
+      <div className="container-page py-6 sm:py-10">
+        <section id="overview" className="grid scroll-mt-24 gap-5 pb-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+          <div className="min-w-0">
+            <p className="eyebrow">Creator Workspace</p>
+            <h1 className="mt-3 text-display text-4xl sm:text-5xl">Welcome{firstName ? `, ${firstName}` : ""}.</h1>
+            <p className="mt-3 text-muted-foreground">Write, edit and keep your scripts in one private workspace.</p>
+          </div>
+          <Button asChild variant="hero" size="pill" className="lg:hidden"><a href="#script-studio"><Plus aria-hidden="true" />New script</a></Button>
+        </section>
+        <section id="usage" aria-labelledby="usage-title" className="mb-6 scroll-mt-24">
+          <h2 id="usage-title" className="sr-only">Monthly allowance</h2>
+          {snapshot.isPending ? <p role="status" className={`${panelClass} text-sm text-muted-foreground`}>Loading your scripts and allowance…</p> : null}
+          {snapshot.isError ? <div role="alert" className={panelClass}><p>Your scripts and allowance could not be loaded. Check your account and workspace configuration. No generation was started.</p><Button variant="outline" className="mt-3" onClick={() => void snapshot.refetch()}>Retry workspace</Button></div> : null}
+          {snapshot.data && !storageReady ? <p role="alert" className={`${panelClass} text-sm text-muted-foreground`}>Script storage is not available right now. Generation, saving and history are paused.</p> : null}
+          {usage ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className={`${tileClass} theme-dark bg-background text-foreground sm:col-span-2`}>
+              <p className="text-sm text-muted-foreground">Free scripts this month</p>
+              <p className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{usage.remaining} of {usage.limit} free scripts remaining</p>
+              <span className="mt-5 block h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true"><span className="block h-full rounded-full bg-volt transition-[width] duration-500" style={{ width: `${usage.limit > 0 ? (usage.remaining / usage.limit) * 100 : 0}%` }} /></span>
+              <p className="mt-4 text-sm text-muted-foreground">Resets {usage.resetDate}. Failed generations do not use your allowance.</p>
+            </div>
+            <div className={tileClass}>
+              <p className="text-sm text-muted-foreground">Credits</p>
+              <p className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{usage.credits} {usage.credits === 1 ? "credit" : "credits"} available</p>
+              <p className="mt-3 text-sm text-muted-foreground">After your free scripts, each script uses 1 credit, returned automatically if it fails.</p>
+              <Link to="/workspace/billing" className="mt-auto inline-flex min-h-11 items-center pt-3 font-medium text-foreground underline underline-offset-4">Buy credits</Link>
+            </div>
+            <div className={tileClass}>
+              <p className="text-sm text-muted-foreground">Saved scripts</p>
+              <p className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{snapshot.data?.scripts.length ?? 0}</p>
+              <p className="mt-3 text-sm text-muted-foreground">Private to your account.</p>
+              <a href="#generation-history" className="mt-auto inline-flex min-h-11 items-center pt-3 font-medium text-foreground underline underline-offset-4">View history</a>
+            </div>
+          </div> : null}
+        </section>
+        <nav aria-label="Shortcuts" className="mb-6 grid gap-3 sm:grid-cols-3">
+          {SHORTCUTS.map(({ to, label, text, icon: Icon }) => <Link key={to} to={to} className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-hairline-strong bg-card p-4 transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-ring">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-muted"><Icon className="size-4 text-orange" aria-hidden="true" /></span>
+            <span className="min-w-0"><span className="block font-semibold">{label}</span><span className="block truncate text-sm text-muted-foreground">{text}</span></span>
+            <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>)}
         </nav>
-        <section id="overview" className="scroll-mt-6 py-8 sm:py-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-orange">Creator Workspace</p>
-          <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Welcome{firstName ? `, ${firstName}` : ""}.</h1>
-          <p className="mt-3 text-muted-foreground">Write, edit and keep your scripts in one private workspace.</p>
-        </section>
-        <section id="usage" aria-labelledby="usage-title" className={`${panelClass} mb-6 scroll-mt-6`}>
-          <h2 id="usage-title" className="font-display text-lg font-bold">Monthly allowance</h2>
-          {snapshot.isPending ? <p role="status" className="mt-3 text-sm text-muted-foreground">Loading your scripts and allowance…</p> : null}
-          {snapshot.isError ? <div role="alert" className="mt-3"><p>Your scripts and allowance could not be loaded. Check your account and workspace configuration. No generation was started.</p><Button variant="outline" className="mt-3" onClick={() => void snapshot.refetch()}>Retry workspace</Button></div> : null}
-          {snapshot.data && !storageReady ? <p role="alert" className="mt-3 text-sm text-muted-foreground">Script storage is not available right now. Generation, saving and history are paused.</p> : null}
-          {usage ? <div className="mt-3 grid gap-2 sm:grid-cols-2"><p className="text-2xl font-semibold">{usage.remaining} of {usage.limit} free scripts remaining</p><p className="text-sm text-muted-foreground sm:text-right">Resets {usage.resetDate}<br />Failed generations do not use your allowance.</p><p className="text-sm text-muted-foreground sm:col-span-2">{usage.credits} {usage.credits === 1 ? "credit" : "credits"} available. After your free scripts, each script uses 1 credit, returned automatically if it fails. <Link to="/workspace/billing" className="font-medium text-foreground underline underline-offset-4">Buy credits</Link></p></div> : null}
-        </section>
         {message ? <p role="status" className="mb-5 rounded-xl border border-hairline bg-surface p-4 text-sm">{message}</p> : null}
         {validation || error ? <p role="alert" className="mb-5 rounded-xl border border-orange p-4 text-sm">{validation ?? (error instanceof Error ? error.message : "This request could not complete. Your edits are still here.")}</p> : null}
         <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <section id="script-studio" aria-labelledby="studio-title" className={`${panelClass} scroll-mt-6`}>
+          <section id="script-studio" aria-labelledby="studio-title" className={`${panelClass} scroll-mt-24`}>
             <div className="flex items-center gap-2"><Sparkles aria-hidden="true" className="size-5 shrink-0 text-orange" /><h2 id="studio-title" className="font-display text-xl font-bold">AI Script Studio</h2></div>
             <p className="mt-2 text-sm text-muted-foreground">Choose your topic, length and language. Gemini creates a complete script with title suggestions and hooks.</p>
             <form onSubmit={submitBrief} className="mt-6 space-y-4">
@@ -188,7 +213,7 @@ function SignedInWorkspace({ userId, firstName, initialBrief, openScriptId }: { 
             </>}
           </section>
         </div>
-        <section id="generation-history" aria-labelledby="history-title" className={`${panelClass} mt-6 scroll-mt-6`}>
+        <section id="generation-history" aria-labelledby="history-title" className={`${panelClass} mt-6 scroll-mt-24`}>
           <h2 id="history-title" className="font-display text-xl font-bold">Generation history</h2>
           <p className="mt-2 text-sm text-muted-foreground">Scripts are private to your account. Open a saved script to view or edit it.</p>
           {snapshot.data && storageReady && snapshot.data.scripts.length === 0 ? <p className="mt-5 text-sm text-muted-foreground">No saved scripts yet. Your first successful generation will appear here.</p> : null}
@@ -197,7 +222,7 @@ function SignedInWorkspace({ userId, firstName, initialBrief, openScriptId }: { 
             setEditor(script); setDirty(false); setMessage(null); setValidation(null); generation.reset(); saving.reset();
           }}>Open</Button></div>)}
         </section>
-        <section id="support" aria-labelledby="support-title" className={`${panelClass} mt-6 scroll-mt-6`}>
+        <section id="support" aria-labelledby="support-title" className={`${panelClass} mt-6 scroll-mt-24`}>
           <h2 id="support-title" className="font-display text-xl font-bold">Support & personal data</h2>
           <p className="mt-2 text-sm text-muted-foreground">Contact COSAi about your account, a payment, or a request to access or delete your personal data. Never send passwords, card details or verification codes.</p>
           <div className="mt-4 flex flex-wrap gap-3">

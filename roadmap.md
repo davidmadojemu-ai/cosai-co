@@ -1,3 +1,9 @@
+# Landing page and dashboard redesign — December 23
+
+- [x] Landing page rebuilt: new opening with animated workspace preview, tool board led by Script Studio, three steps, pricing, questions and a closing invitation; older sections and the waitlist form left the homepage (their own pages are unchanged)
+- [x] Workspace reshaped into a dashboard: side navigation on wide screens, top bar plus bottom tab row on phones, allowance/credits/saved-scripts tiles and shortcuts above Script Studio
+- [x] Checked at 1280 and 375 wide with a temporary test account (row removed); not published
+
 # Build from the uploaded brief — December 22
 
 Owner chose to build every part of the brief COSAi lacks. Lovable Cloud stays for sign-in (no Firebase/Firestore); legal name is "COSAi"; packs plus monthly and annual plans are approved.
