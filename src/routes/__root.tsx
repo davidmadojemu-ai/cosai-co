@@ -20,6 +20,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { ThemeProvider } from "@/components/site/theme-control";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { isPageModuleLoadError, retryPageLoad } from "../lib/page-load-recovery";
 
 function NotFoundComponent() {
   return (
@@ -46,6 +47,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const moduleFailed = isPageModuleLoadError(error);
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -57,13 +59,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          {moduleFailed
+            ? "A file needed for this page could not be downloaded. Try again to load a fresh copy."
+            : "Something went wrong on our end. You can try refreshing or head back home."}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
-              router.invalidate();
-              reset();
+              retryPageLoad(error, () => window.location.reload(), () => {
+                void router.invalidate();
+                reset();
+              });
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
