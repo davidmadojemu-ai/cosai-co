@@ -2,7 +2,7 @@
   "meta": {
     "name": "COSAi",
     "package": "@ws-ef23cc37e51c30c2ecec/cef467cc-63ca-4c95-8e7e-b793f95c9a39",
-    "version": "6.0.0",
+    "version": "6.1.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system_tailwind",
@@ -64,7 +64,7 @@
       "public/cosai-product-walkthrough.mp4": "72e58b214c3322aaea5ae7f29ac4f04c",
       "public/favicon.png": "c7e117f7cabe4e0d3956aae82a448960",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "60a12828964c171492580319415d97a5",
+      "roadmap.md": "b53b3872c3a11440eef58ed4d670ba6c",
       "src/ai-gateway.types.ts": "052c89f386ce8f08143cd377e5f3f7fc",
       "src/assets/logos/apple-sign-in-black.svg": "adfa799577dddaf1e3103ea9adbcf16f",
       "src/assets/logos/apple-sign-in-white.svg": "28d74c081171f8310c65cf4c1da48aab",
@@ -102,10 +102,13 @@
       "src/components/sections/benefits.tsx": "b045574e328b18b318619b9d1475a69e",
       "src/components/sections/countdown.tsx": "fce243c7c958275d5f8e354357d61d0c",
       "src/components/sections/ecosystem.tsx": "6173d0cad2b93ae2682549247a306aa5",
-      "src/components/sections/feature-discover.tsx": "76ce31a3628f370280d7ad02da9890af",
+      "src/components/sections/feature-discover.tsx": "adbd2d06c0c0294419f08b16c285e991",
       "src/components/sections/features-list.tsx": "a08839f91523ab10809c63f616dc993e",
-      "src/components/sections/hero.tsx": "377978147847c300535b3030647e3195",
+      "src/components/sections/hero.tsx": "4543d3c9a72e54441d3b45c78ec3f6c9",
       "src/components/sections/hub-parts.tsx": "9794d5df3fb8db2c2841ac960bd731cb",
+      "src/components/sections/landing-cta.tsx": "53258b52dc34e2438581d84de38e71ad",
+      "src/components/sections/landing-faq.tsx": "df7f4c688601d46eb9ea052d9f2ff486",
+      "src/components/sections/landing-steps.tsx": "88ccae0e6f04a7dd69a46dd1934a3780",
       "src/components/sections/legal-page.tsx": "bb3cbcd55584ab8c3a159fa7fcf124ea",
       "src/components/sections/page-hero.tsx": "e89953dfc1ffef69cd7b80b17187541c",
       "src/components/sections/pricing.tsx": "73b5b043247a8a9253df395ec13fedc9",
@@ -127,7 +130,7 @@
       "src/components/site/billing-offers.tsx": "ac2c2eae20b9f1e5c15ea7163cf42369",
       "src/components/site/creator-avatar.tsx": "76d9aeb9822dc12a04813bc922de295d",
       "src/components/site/creator-workspace.test.tsx": "f0f99a096eb46401858b6568fb5df45e",
-      "src/components/site/creator-workspace.tsx": "b1b60aa7fb261b5e610c7a1be5e15b5a",
+      "src/components/site/creator-workspace.tsx": "44ab43f9847dc1b0c942b4d242bf6bd0",
       "src/components/site/google-sign-in-button.tsx": "4d77efbabc0956efce32990e038555d0",
       "src/components/site/owner-sign-in-form.tsx": "9a89ed2287755b64802d996c1d6817f3",
       "src/components/site/payment-test-mode-banner.tsx": "b196187d2a331e0789c06a0c40662d34",
@@ -136,13 +139,13 @@
       "src/components/site/scene-3d.tsx": "03b986f403b5711056ba47675d755983",
       "src/components/site/site-footer.tsx": "19ae11ab942b7a24ca03a2fa2e5dbe3f",
       "src/components/site/site-header.test.tsx": "9d36717e50d83cf2f538d8e001bd10ab",
-      "src/components/site/site-header.tsx": "41f8c991aa89959bf447168f1c6b4a15",
+      "src/components/site/site-header.tsx": "0d26d8486a34b4ae164c04fb7b652035",
       "src/components/site/smooth-scroll.tsx": "2149a36479522b2b5452c144565f5ab1",
       "src/components/site/social-icons.tsx": "e185426baea023297d4b589ed3c414cd",
       "src/components/site/theme-control.tsx": "e75610a2ca714bb4062c1a69f124026d",
       "src/components/site/workspace-analytics.tsx": "f163e2c4da0b866863d0d706daba92d7",
       "src/components/site/workspace-billing.tsx": "1311df6d69a1aed46a77901b5dfd6e5c",
-      "src/components/site/workspace-frame.tsx": "3332bde98cbf42ee1c921b6ddde40671",
+      "src/components/site/workspace-frame.tsx": "47f4e0bf7250635e0d8dfc76909dfab4",
       "src/components/site/workspace-getting-started.tsx": "3bac606594d49e456a1bbbedcd5b5aa8",
       "src/components/site/workspace-onboarding.tsx": "cffdb83635b2b101d5271b35050ff4d3",
       "src/components/site/workspace-projects.tsx": "f8783542bec089c1745b57f46a5af7e6",
@@ -200,7 +203,7 @@
       "src/generated/ai-gateway/models.d.ts": "ab90ccd692a6f2c119de0247b6d1e196",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/hooks/use-waitlist-count.ts": "cfc6732d2fd6d4a8c55070f53070407c",
-      "src/index.ts": "033780c53fd7457263b0ac9434c230ef",
+      "src/index.ts": "64395b9f56eeefe29117159e0277f13d",
       "src/integrations/lovable/index.ts": "e9cf6e6968dd0392b2222ee0745ecece",
       "src/integrations/supabase/auth-attacher.ts": "dad043cda134d909e52de0346c16625e",
       "src/integrations/supabase/auth-middleware.ts": "eabaf8c8ba32205717921ce5f255185e",
@@ -254,6 +257,8 @@
       "src/lib/owner.server.ts": "575ea788b8e7012a4757cd5915f72e74",
       "src/lib/paddle.server.ts": "d8ad7c3fcdec0ca1f352b5b89a581e43",
       "src/lib/paddle.ts": "85544c8b5bf23f40f3218535838a95cb",
+      "src/lib/page-load-recovery.test.ts": "e819c2c8f5fca018e24965841b720af2",
+      "src/lib/page-load-recovery.ts": "9d2fdf7105a324dddfad0b3b105c3f06",
       "src/lib/payment-verification.test.ts": "1a8a6a63542b3006f7ca75390341d3c7",
       "src/lib/payment-verification.ts": "cad648c0353772a454b5676538019d67",
       "src/lib/payment-webhook.server.test.ts": "84491f40bd1e09f0109a3987dd17bab2",
@@ -290,7 +295,7 @@
       "src/routeTree.gen.ts": "123da43836d4cba60e99bc7c8806f25f",
       "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
-      "src/routes/__root.tsx": "3bab06e1155236ff0d9253073397a38b",
+      "src/routes/__root.tsx": "7fa3a7dc77387c5bab43408481aea38c",
       "src/routes/about.tsx": "883b8614ce537c36f09e2cf6592d569d",
       "src/routes/account.sign-in.$.tsx": "e19f3e0193d018c5b01a7c9cceb75bc7",
       "src/routes/account.sign-up.$.tsx": "27c167656cc5a35b9c8a690eaecb0c90",
@@ -301,7 +306,7 @@
       "src/routes/ecosystem.tsx": "4bc8f5fa5d6acff2f325e973bcb5c09e",
       "src/routes/features.tsx": "cebc4a8490f81b8d2171b26d58e1ca22",
       "src/routes/how-it-works.tsx": "091ec557f73e0c39a8ed491a75ccfed4",
-      "src/routes/index.tsx": "571e47153e4fff46d601c43900f9ae89",
+      "src/routes/index.tsx": "6235e46809214bee1832022267d3165a",
       "src/routes/pricing.tsx": "c04e8db4f2106f24d819a4ac954f71da",
       "src/routes/privacy.tsx": "6fdad3e97840816afe98bae5efebadb1",
       "src/routes/refund-policy.tsx": "895bd38862765787d579d779a88b516f",
@@ -319,7 +324,7 @@
       "src/routes/workspace.welcome.tsx": "2acfa8c66823f3fa5c2a240769d8f65d",
       "src/server.ts": "f7ca129c82f16d20b51caae04fe2146d",
       "src/start.ts": "0a88d922d050aa89f52e4aaa1bdb7214",
-      "src/styles.css": "f9dc01773f479b18b3f085a02459689c",
+      "src/styles.css": "3541cda8a94b27eb461d1cf2bf96afc8",
       "src/test/app-routing.test.tsx": "af12a1ddc57883285422aeb4bd76f0ac",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
       "src/theme.css": "53b10c65a0ce7b6eb27a71de210c7277",
@@ -733,51 +738,6 @@
       "file": "src/components/admin/activity-globe",
       "import_path": "",
       "is_default": true
-    },
-    {
-      "name": "LandingSteps",
-      "file": "src/components/sections/landing-steps",
-      "import_path": "",
-      "usage": "A numbered, animated path of steps on a public page. Use it to explain a short process that works today.",
-      "examples": [
-        {
-          "label": "Default",
-          "code": "<LandingSteps />"
-        }
-      ],
-      "antipatterns": [
-        "Do not list steps for tools that are not built yet."
-      ]
-    },
-    {
-      "name": "LandingFaq",
-      "file": "src/components/sections/landing-faq",
-      "import_path": "",
-      "usage": "Short questions and answers near the end of a public page. Pass `items` to replace the default answers.",
-      "examples": [
-        {
-          "label": "Default",
-          "code": "<LandingFaq items={[{ question: \"Is it free?\", answer: \"Two scripts are free every month.\" }]} />"
-        }
-      ],
-      "antipatterns": [
-        "Do not put prices, statistics or promises in answers unless the owner has confirmed them."
-      ]
-    },
-    {
-      "name": "LandingCta",
-      "file": "src/components/sections/landing-cta",
-      "import_path": "",
-      "usage": "The closing invitation panel at the end of a public page, with sign-up and pricing actions by default.",
-      "examples": [
-        {
-          "label": "Default",
-          "code": "<LandingCta title=\"Your first two scripts are free.\" />"
-        }
-      ],
-      "antipatterns": [
-        "Do not use more than one per page."
-      ]
     }
   ],
   "assets": [
